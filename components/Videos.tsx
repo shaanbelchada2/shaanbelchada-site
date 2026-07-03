@@ -1,0 +1,65 @@
+import { links } from '@/lib/content';
+import type { Video } from '@/lib/youtube';
+
+function timeAgo(iso: string): string {
+  if (!iso) return '';
+  const then = new Date(iso).getTime();
+  if (Number.isNaN(then)) return '';
+  const days = Math.floor((Date.now() - then) / 86_400_000);
+  if (days <= 0) return 'today';
+  if (days < 30) return `${days}d ago`;
+  const months = Math.floor(days / 30);
+  if (months < 12) return `${months}mo ago`;
+  return `${Math.floor(months / 12)}y ago`;
+}
+
+function views(n?: number): string {
+  if (!n) return '';
+  if (n >= 1000) return `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}K views`;
+  return `${n} views`;
+}
+
+export default function Videos({ videos }: { videos: Video[] }) {
+  return (
+    <section id="videos" className="vid-band">
+      <div className="wrap">
+        <div className="vid-head">
+          <div>
+            <div className="chapter rv" style={{ marginBottom: 8 }}>
+              <span className="chapter-n">03</span>
+              <span className="chapter-l">Videos</span>
+            </div>
+            <h2 className="h2 display rv" style={{ marginBottom: 0 }}>
+              Watch <em>Shaan play</em>
+            </h2>
+          </div>
+          <a className="btn btn-ghost rv" href={links.youtube} target="_blank" rel="noopener">
+            All videos on YouTube →
+          </a>
+        </div>
+
+        <div className="vid-grid">
+          {videos.map((v) => (
+            <a className="vcard rv" key={v.id} href={v.url} target="_blank" rel="noopener">
+              <div className="vthumb">
+                {/* Remote YouTube thumbnails use a plain img for reliability */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={v.thumb} alt={v.title} loading="lazy" />
+                <div className="vplay">
+                  <span />
+                </div>
+              </div>
+              <div className="vmeta">
+                <div className="vtitle">{v.title}</div>
+                <div className="vsub">
+                  {v.views ? <b>{views(v.views)}</b> : <b>YouTube</b>}
+                  {v.published && <span>{timeAgo(v.published)}</span>}
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

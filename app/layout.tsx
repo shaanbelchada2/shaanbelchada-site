@@ -1,0 +1,90 @@
+import type { Metadata } from 'next';
+import { Anton, Instrument_Serif, Space_Grotesk } from 'next/font/google';
+import { site, artist, links } from '@/lib/content';
+import './globals.css';
+
+const display = Anton({ weight: '400', subsets: ['latin'], variable: '--font-display', display: 'swap' });
+const serif = Instrument_Serif({ weight: '400', style: ['normal', 'italic'], subsets: ['latin'], variable: '--font-serif', display: 'swap' });
+const body = Space_Grotesk({ weight: ['300', '400', '500', '600', '700'], subsets: ['latin'], variable: '--font-body', display: 'swap' });
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: {
+    default: 'Shaan Belchada — Singer-Songwriter · Composer · Multi-Instrumentalist',
+    template: '%s — Shaan Belchada',
+  },
+  description: site.description,
+  keywords: [
+    'Shaan Belchada',
+    'Bengaluru musician',
+    'singer-songwriter India',
+    'multi-instrumentalist',
+    'progressive metal',
+    'jazz',
+    'alternative rock',
+    'Sansona Music',
+    'Echoes of the Undiscovered Earth',
+    'The Harrowing',
+    'Words on a Paper',
+  ],
+  authors: [{ name: 'Shaan Belchada' }],
+  creator: 'Shaan Belchada',
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'profile',
+    title: 'Shaan Belchada — Official Website',
+    description:
+      '13-year-old singer-songwriter, composer & multi-instrumentalist from Bengaluru. Alternative rock × jazz × progressive metal — every note by one artist.',
+    url: site.url,
+    siteName: 'Shaan Belchada',
+    images: [{ url: '/images/shaan-hero.jpg', width: 1400, height: 2489, alt: 'Shaan Belchada' }],
+    locale: 'en_IN',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Shaan Belchada — Official Website',
+    description:
+      '13-year-old singer-songwriter & multi-instrumentalist. Alternative rock × jazz × progressive metal.',
+    images: ['/images/shaan-hero.jpg'],
+  },
+  robots: { index: true, follow: true },
+  icons: {
+    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
+  },
+};
+
+// JSON-LD structured data for rich results.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'MusicGroup',
+  name: 'Shaan Belchada',
+  alternateName: 'Shaan Belchada',
+  url: site.url,
+  image: `${site.url}/images/shaan-hero.jpg`,
+  genre: artist.genres,
+  foundingLocation: { '@type': 'Place', name: 'Bengaluru, India' },
+  recordLabel: { '@type': 'Organization', name: artist.label },
+  member: {
+    '@type': 'Person',
+    name: 'Shaan Belchada',
+    jobTitle: 'Singer-Songwriter, Composer, Producer, Multi-Instrumentalist',
+    birthPlace: { '@type': 'Place', name: 'Bengaluru, India' },
+  },
+  album: [
+    { '@type': 'MusicAlbum', name: 'Echoes of the Undiscovered Earth', datePublished: '2025-07' },
+    { '@type': 'MusicAlbum', name: 'The Harrowing', datePublished: '2025-10' },
+    { '@type': 'MusicAlbum', name: 'Words on a Paper', datePublished: '2026' },
+  ],
+  sameAs: [links.spotify, links.appleMusic, links.youtube, links.instagram, links.facebook, links.linktree],
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${display.variable} ${serif.variable} ${body.variable}`}>
+      <body>
+        {children}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      </body>
+    </html>
+  );
+}
