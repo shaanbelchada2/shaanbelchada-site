@@ -1,6 +1,8 @@
 import { artist } from '@/lib/content';
+import type { SiteText } from '@/lib/cms';
 
-export default function About() {
+export default function About({ text }: { text: SiteText }) {
+  const custom = [text.about1, text.about2, text.about3].some((t) => t.trim() !== '');
   return (
     <section id="about">
       <div className="wrap">
@@ -14,6 +16,14 @@ export default function About() {
 
         <div className="story-grid">
           <div className="story-text rv">
+            {custom ? (
+              <>
+                {[text.about1, text.about2, text.about3].filter(Boolean).map((t, i) => (
+                  <p key={i}>{t}</p>
+                ))}
+              </>
+            ) : (
+              <>
             <p>
               Shaan Belchada sat down at a drum kit at the <strong>age of three</strong> — and never really stood up.
               That first rhythmic obsession has grown into command of <span className="hl">more than twenty instruments</span>,
@@ -33,10 +43,9 @@ export default function About() {
               record, <em>Words on a Paper</em>, is the turn inward —{' '}
               <strong>every lyric, melody and part written, performed and produced by Shaan alone.</strong>
             </p>
-            <div className="pull">
-              &ldquo;At {artist.age}, he plays more than twenty instruments, writes his own songs, and sounds like no one
-              else.&rdquo;
-            </div>
+              </>
+            )}
+            <div className="pull">&ldquo;{text.quote}&rdquo;</div>
           </div>
 
           <aside className="facts rv">

@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { artist, site, stats, bios, releases, instruments, pillars, genreTags, pressAssets, links, contact } from '@/lib/content';
 import CopyButton from '@/components/CopyButton';
+import { getContent } from '@/lib/cms';
 import PrintButton from '@/components/PrintButton';
 
 export const metadata: Metadata = {
@@ -37,7 +38,10 @@ const linkRows = [
   { p: 'Linktree', u: 'linktr.ee/ShaanBelchada', href: links.linktree },
 ];
 
-export default function PressKit() {
+export const revalidate = 3600;
+
+export default async function PressKit() {
+  const c = await getContent();
   return (
     <>
       <div className="pk-toolbar">
@@ -114,7 +118,7 @@ export default function PressKit() {
                 His debut album <em>Echoes of the Undiscovered Earth</em> and solo-piano EP <em>The Harrowing</em> introduced an instrumental voice already fully formed. His next record, <em>Words on a Paper</em>, is the turn inward — <strong>every lyric, melody and part written, performed and produced by Shaan alone.</strong> <span className="hl">One artist. One vision. No compromises.</span>
               </p>
               <div className="pk-quote">
-                &ldquo;At thirteen, he plays more than twenty instruments, writes his own songs, and sounds like no one else.&rdquo;
+                &ldquo;{c.text.quote}&rdquo;
               </div>
             </div>
             <aside className="facts">
@@ -150,9 +154,9 @@ export default function PressKit() {
             Ready-to-use <em>bios</em>
           </h2>
           {[
-            { label: 'Short Bio · One Line', text: bios.short },
-            { label: 'Full Bio · ~100 Words', text: bios.full },
-            { label: 'Caption Bio · Social / Programmes', text: bios.caption },
+            { label: 'Short Bio · One Line', text: c.text.bioShort },
+            { label: 'Full Bio · ~100 Words', text: c.text.bioFull },
+            { label: 'Caption Bio · Social / Programmes', text: c.text.bioCaption },
           ].map((b) => (
             <div className="pk-bio-card" key={b.label}>
               <div className="pk-bio-head">
@@ -177,7 +181,7 @@ export default function PressKit() {
             <div className="pk-disc" key={r.slug}>
               <div className="pk-disc-art">
                 {r.cover ? (
-                  <Image src={r.cover} alt={`${r.title} cover`} width={420} height={420} />
+                  <Image src={r.slug === 'echoes-of-the-undiscovered-earth' ? c.images.coverEchoes : r.slug === 'the-harrowing' ? c.images.coverHarrowing : r.cover} alt={`${r.title} cover`} width={420} height={420} />
                 ) : (
                   <div className="pk-wp-mini">
                     <div className="t">Words<br />on a Paper</div>
@@ -269,9 +273,9 @@ export default function PressKit() {
             Photos, logos &amp; <em>artwork</em>
           </h2>
           <div className="pk-assets">
-            <a className="pk-asset" href={pressAssets[0].file} download>
+            <a className="pk-asset" href={c.images.pressPhoto} download>
               <div className="pk-asset-img">
-                <Image src="/images/shaan-hero.jpg" alt="Studio press photo" width={300} height={300} style={{ objectPosition: '50% 12%' }} />
+                <Image src={c.images.pressPhoto} alt="Studio press photo" width={300} height={300} style={{ objectPosition: '50% 12%' }} />
               </div>
               <div className="pk-asset-cap">
                 <div className="pk-asset-name">
@@ -304,7 +308,7 @@ export default function PressKit() {
             </a>
             <a className="pk-asset" href={pressAssets[3].file} download>
               <div className="pk-asset-img">
-                <Image src="/images/cover-echoes.jpg" alt="Echoes album art" width={300} height={300} />
+                <Image src={c.images.coverEchoes} alt="Echoes album art" width={300} height={300} />
               </div>
               <div className="pk-asset-cap">
                 <div className="pk-asset-name">
@@ -315,7 +319,7 @@ export default function PressKit() {
             </a>
             <a className="pk-asset" href={pressAssets[4].file} download>
               <div className="pk-asset-img">
-                <Image src="/images/cover-harrowing.jpg" alt="The Harrowing EP art" width={300} height={300} />
+                <Image src={c.images.coverHarrowing} alt="The Harrowing EP art" width={300} height={300} />
               </div>
               <div className="pk-asset-cap">
                 <div className="pk-asset-name">
@@ -391,17 +395,17 @@ export default function PressKit() {
             </div>
             <div>
               <div className="mgr-l">{contact.managerRole}</div>
-              <div className="mgr-n">{contact.managerName}</div>
+              <div className="mgr-n">{c.contact.managerName}</div>
               <div className="mgr-row">
                 <span className="mgr-k">Phone / WhatsApp</span>
                 <span className="mgr-v">
-                  <a href={contact.phoneHref}>{contact.phone}</a>
+                  <a href={`tel:${c.contact.phone.replace(/[^+\d]/g, "")}`}>{c.contact.phone}</a>
                 </span>
               </div>
               <div className="mgr-row">
                 <span className="mgr-k">Email</span>
                 <span className="mgr-v">
-                  <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                  <a href={`mailto:${c.contact.email}`}>{c.contact.email}</a>
                 </span>
               </div>
               <div className="mgr-scope">{contact.scope}</div>

@@ -1,6 +1,7 @@
 import Image from 'next/image';
-import { artist, site, stats, links } from '@/lib/content';
+import { artist, stats, links } from '@/lib/content';
 import HeroStage from './HeroStage';
+import type { SiteImages } from '@/lib/cms';
 
 const STAT_TIPS = [
   'Drums, piano, guitar, bass, synths, vocals — and 14 more',
@@ -9,10 +10,10 @@ const STAT_TIPS = [
   'First place in a national solo-instrumentalist competition',
 ];
 
-export default function Hero() {
+export default function Hero({ tagline, images }: { tagline: string; images: SiteImages }) {
   return (
     <header className="hero" id="hero">
-      <HeroStage />
+      <HeroStage images={images} />
       <div className="hero-shade" />
       <div className="hero-frame" />
 
@@ -28,7 +29,7 @@ export default function Hero() {
           Shaan<span className="row2">Belchada</span>
         </h1>
         <div className="hero-sub">
-          <p className="serif-i">{site.tagline}</p>
+          <p className="serif-i">{tagline}</p>
         </div>
         <p className="hero-roles">
           {artist.roles.map((r, i) => (

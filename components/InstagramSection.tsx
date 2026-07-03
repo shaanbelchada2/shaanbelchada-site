@@ -15,8 +15,8 @@ function embedUrl(permalink: string): string {
   return `${clean}/embed/captioned/`;
 }
 
-export default function InstagramSection() {
-  const hasReels = instagram.reels.length > 0;
+export default function InstagramSection({ reels }: { reels: string[] }) {
+  const hasReels = reels.length > 0;
 
   return (
     <section id="latest">
@@ -39,7 +39,7 @@ export default function InstagramSection() {
 
         {hasReels ? (
           <div className="ig-embeds rv">
-            {instagram.reels.slice(0, 6).map((r) => (
+            {reels.slice(0, 6).map((r) => (
               <div className="ig-embed" key={r}>
                 <iframe
                   src={embedUrl(r)}

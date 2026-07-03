@@ -1,36 +1,19 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { ADMIN_COOKIE, isAuthed } from '@/lib/adminAuth';
 
-/**
- * Gate /admin behind a password (set as ADMIN_PASSWORD in env).
- * The session cookie stores a SHA-256 digest of the password + salt,
- * so the raw password never lives in the browser.
- */
-
-const COOKIE = 'sb_admin';
-const SALT = 'sb-epk-2026';
-
-async function expectedToken(): Promise<string | null> {
-  const pw = process.env.ADMIN_PASSWORD;
-  if (!pw) return null;
-  const data = new TextEncoder().encode(`${pw}:${SALT}`);
-  const digest = await crypto.subtle.digest('SHA-256', data);
-  return Array.from(new Uint8Array(digest))
-    .map((b) => b.toString(16).padStart(2, '0'))
-    .join('');
-}
-
+/** Gate /admin behind the team username + password (env: ADMIN_USERNAME / ADMIN_PASSWORD). */
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
   // login page + auth endpoints stay reachable
-  if (pathname === '/admin/login' || pathname.startsWith('/api/admin/')) {
+  if (pathname === '/admin/login' || pathname.startsWith('/api/admin/login') || pathname.startsWith('/api/admin/logout')) {
     return NextResponse.next();
   }
 
-  const expected = await expectedToken();
-  const got = req.cookies.get(COOKIE)?.value;
-
-  if (!expected || got !== expected) {
+  if (!(await isAuthed(req.cookies.get(ADMIN_COOKIE)?.value))) {
+    if (pathname.startsWith('/api/')) {
+      return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
+    }
     const url = req.nextUrl.clone();
     url.pathname = '/admin/login';
     url.search = '';
@@ -40,5 +23,5 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/admin'],
+  matcher: ['/admin', '/admin/:path*', '/api/admin/:path*'],
 };

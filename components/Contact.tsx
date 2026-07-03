@@ -1,6 +1,8 @@
-import { contact, artist } from '@/lib/content';
+import { contact as base, artist } from '@/lib/content';
+import type { SiteContact } from '@/lib/cms';
 
-export default function Contact() {
+export default function Contact({ contact: c }: { contact: SiteContact }) {
+  const phoneHref = `tel:${c.phone.replace(/[^+\d]/g, '')}`;
   return (
     <section id="contact" className="contact">
       <div className="wrap">
@@ -18,38 +20,38 @@ export default function Contact() {
               artist management.
             </p>
             <div className="contact-ctas">
-              <a className="btn btn-red" href={contact.phoneHref}>
+              <a className="btn btn-red" href={phoneHref}>
                 Call / WhatsApp
               </a>
-              <a className="btn btn-ghost" href={`mailto:${contact.email}`}>
+              <a className="btn btn-ghost" href={`mailto:${c.email}`}>
                 Email
               </a>
             </div>
           </div>
           <div className="mgr rv">
-            <div className="mgr-l">{contact.managerRole}</div>
-            <div className="mgr-n">{contact.managerName}</div>
+            <div className="mgr-l">{base.managerRole}</div>
+            <div className="mgr-n">{c.managerName}</div>
             <div className="mgr-row">
               <span className="mgr-k">Phone / WhatsApp</span>
               <span className="mgr-v">
-                <a href={contact.phoneHref}>{contact.phone}</a>
+                <a href={phoneHref}>{c.phone}</a>
               </span>
             </div>
             <div className="mgr-row">
               <span className="mgr-k">Email</span>
               <span className="mgr-v">
-                <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                <a href={`mailto:${c.email}`}>{c.email}</a>
               </span>
             </div>
             <div className="mgr-row">
               <span className="mgr-k">Instagram DM</span>
               <span className="mgr-v">
                 <a href="https://www.instagram.com/shaanbelchada.official/" target="_blank" rel="noopener">
-                  {contact.instagramDm}
+                  {base.instagramDm}
                 </a>
               </span>
             </div>
-            <div className="mgr-scope">{contact.scope}</div>
+            <div className="mgr-scope">{base.scope}</div>
           </div>
         </div>
       </div>

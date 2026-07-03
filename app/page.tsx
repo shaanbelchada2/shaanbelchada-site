@@ -13,28 +13,29 @@ import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import ClientFX from '@/components/ClientFX';
 import { getLatestVideos } from '@/lib/youtube';
+import { getContent } from '@/lib/cms';
 
-// Revalidate the whole page hourly so the YouTube feed stays current.
+// Revalidate hourly (YouTube feed); team saves in /admin revalidate instantly.
 export const revalidate = 3600;
 
 export default async function Home() {
-  const videos = await getLatestVideos(6);
+  const [videos, content] = await Promise.all([getLatestVideos(6), getContent()]);
 
   return (
     <>
       <Nav />
       <main>
-        <Hero />
+        <Hero tagline={content.text.tagline} images={content.images} />
         <Marquee />
-        <About />
-        <Music />
+        <About text={content.text} />
+        <Music images={content.images} />
         <Videos videos={videos} />
         <Instruments />
         <Identity />
-        <InstagramSection />
+        <InstagramSection reels={content.reels} />
         <Press />
         <Connect />
-        <Contact />
+        <Contact contact={content.contact} />
       </main>
       <Footer />
       <ClientFX />

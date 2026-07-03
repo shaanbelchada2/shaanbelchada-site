@@ -22,15 +22,16 @@ type Panel = {
   cap: string;
 };
 
-const PANELS: Panel[] = [
-  { key: 'vocals', img: '/images/hero-vocals.jpg', pos: '50% 12%', posOn: '12% 8%', emoji: '🎤', label: 'Vocals', cap: 'Every word his own' },
-  { key: 'keys', img: '/images/hero-keys.jpg', pos: '42% 18%', posOn: '46% 14%', emoji: '🎹', label: 'Piano & Keys', cap: 'Conservatoire-trained, top honours' },
-  { key: 'drums', img: '/images/hero-drums.jpg', pos: '52% 14%', posOn: '60% 10%', emoji: '🥁', label: 'Drums', cap: 'Where it began — age 3' },
+const basePanels = (imgs: { heroVocals: string; heroKeys: string; heroDrums: string }): Panel[] => [
+  { key: 'vocals', img: imgs.heroVocals, pos: '50% 12%', posOn: '12% 8%', emoji: '🎤', label: 'Vocals', cap: 'Every word his own' },
+  { key: 'keys', img: imgs.heroKeys, pos: '42% 18%', posOn: '46% 14%', emoji: '🎹', label: 'Piano & Keys', cap: 'Conservatoire-trained, top honours' },
+  { key: 'drums', img: imgs.heroDrums, pos: '52% 14%', posOn: '60% 10%', emoji: '🥁', label: 'Drums', cap: 'Where it began — age 3' },
 ];
 
 const INTERVAL = 3800;
 
-export default function HeroStage() {
+export default function HeroStage({ images }: { images: { heroVocals: string; heroKeys: string; heroDrums: string } }) {
+  const PANELS = basePanels(images);
   const [active, setActive] = useState(0);
   const [hovered, setHovered] = useState<number | null>(null);
   const [reduced, setReduced] = useState(false);

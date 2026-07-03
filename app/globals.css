@@ -556,7 +556,30 @@ section { padding: clamp(80px, 11vw, 130px) 0; position: relative; }
 .adm-table code { color: var(--red-hot); font-size: 12px; }
 .adm-fine { margin-top: 14px; font-size: 12px; color: var(--ash); }
 .adm-links { display: flex; gap: 10px; flex-wrap: wrap; }
-@media (max-width: 680px) { .adm-assets { grid-template-columns: 1fr; } }
+
+/* admin editor forms */
+.adm-label { display: block; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--red-hot); font-weight: 700; margin: 18px 0 7px; }
+.adm-label i { color: var(--ash); text-transform: none; letter-spacing: 0.02em; font-weight: 400; font-style: italic; }
+.adm-label-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.adm-input { width: 100%; background: var(--panel); border: 1px solid var(--line); color: var(--cream); font-family: var(--font-body); font-size: 14px; line-height: 1.65; padding: 11px 14px; outline: none; resize: vertical; margin-bottom: 6px; }
+.adm-input:focus { border-color: var(--red); }
+.adm-actions { display: flex; align-items: center; gap: 14px; margin-top: 16px; flex-wrap: wrap; }
+.adm-actions .btn { padding: 12px 22px; }
+.adm-status { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ash); font-weight: 600; }
+.adm-status.ok { color: #4caf6e; }
+.adm-status.err { color: var(--red-hot); }
+.adm-updated { font-size: 10.5px; color: var(--ash); letter-spacing: 0.06em; }
+.adm-imgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.adm-img { border: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; }
+.adm-img > img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 15%; display: block; background: #0f0a0b; }
+.adm-img-meta { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; }
+.adm-img-meta b { font-size: 12.5px; color: var(--cream); }
+.adm-img-meta span { font-size: 11px; color: var(--ash); }
+.adm-upload { display: inline-flex; align-self: flex-start; margin-top: 6px; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; color: var(--red-hot); border: 1.5px solid var(--red); padding: 7px 14px; cursor: pointer; transition: all .2s; }
+.adm-upload:hover { background: var(--red); color: #fff; }
+.adm-upload input { display: none; }
+@media (max-width: 820px) { .adm-imgs { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 680px) { .adm-assets, .adm-imgs { grid-template-columns: 1fr; } }
 
 @media print {
   .pk-toolbar, .nav, .copy-btn { display: none !important; }

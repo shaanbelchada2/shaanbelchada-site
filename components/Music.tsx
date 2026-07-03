@@ -1,8 +1,11 @@
 import Image from 'next/image';
 import { releases, links } from '@/lib/content';
 import BrandIcon from './BrandIcon';
+import type { SiteImages } from '@/lib/cms';
 
-export default function Music() {
+export default function Music({ images }: { images: SiteImages }) {
+  const coverFor = (slug: string, fallback?: string) =>
+    slug === 'echoes-of-the-undiscovered-earth' ? images.coverEchoes : slug === 'the-harrowing' ? images.coverHarrowing : fallback;
   return (
     <section id="music" style={{ paddingTop: 0 }}>
       <div className="wrap">
@@ -21,7 +24,7 @@ export default function Music() {
               {r.badge && r.status !== 'coming' && <div className="release-badge">{r.badge}</div>}
               {r.cover ? (
                 <a className="cover-link" href={r.spotify} target="_blank" rel="noopener">
-                  <Image src={r.cover} alt={`${r.title} — cover art`} width={800} height={800} />
+                  <Image src={coverFor(r.slug, r.cover) ?? r.cover!} alt={`${r.title} — cover art`} width={800} height={800} />
                   <span className="cover-listen">
                     <span className="cover-play" />
                     Listen on Spotify
