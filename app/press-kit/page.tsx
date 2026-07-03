@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { artist, stats, bios, releases, instruments, pillars, genreTags, pressAssets, links, contact } from '@/lib/content';
+import { artist, site, stats, bios, releases, instruments, pillars, genreTags, pressAssets, links, contact } from '@/lib/content';
 import CopyButton from '@/components/CopyButton';
 import PrintButton from '@/components/PrintButton';
 
@@ -17,14 +17,14 @@ export const metadata: Metadata = {
       'Biography, discography, approved bios, press photos, logos and contact for Shaan Belchada.',
     url: 'https://shaanbelchada.com/press-kit',
     siteName: 'Shaan Belchada',
-    images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Shaan Belchada — Electronic Press Kit' }],
+    images: [{ url: `${site.shareBase}/og.jpg`, width: 1200, height: 630, alt: 'Shaan Belchada — Electronic Press Kit' }],
     locale: 'en_IN',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Shaan Belchada — Electronic Press Kit',
     description: 'Biography, discography, bios, photos, logos and contact.',
-    images: ['/og.jpg'],
+    images: [`${site.shareBase}/og.jpg`],
   },
 };
 

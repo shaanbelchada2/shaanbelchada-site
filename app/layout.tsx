@@ -37,7 +37,9 @@ export const metadata: Metadata = {
       '13-year-old singer-songwriter, composer & multi-instrumentalist from Bengaluru. Alternative rock × jazz × progressive metal — every note by one artist.',
     url: site.url,
     siteName: 'Shaan Belchada',
-    images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Shaan Belchada — singer-songwriter, composer & multi-instrumentalist' }],
+    // Absolute host so link previews resolve even before the custom domain is
+    // connected (the vercel.app URL keeps serving the image afterwards too).
+    images: [{ url: `${site.shareBase}/og.jpg`, width: 1200, height: 630, alt: 'Shaan Belchada — singer-songwriter, composer & multi-instrumentalist' }],
     locale: 'en_IN',
   },
   twitter: {
@@ -45,7 +47,7 @@ export const metadata: Metadata = {
     title: 'Shaan Belchada — Official Website',
     description:
       '13-year-old singer-songwriter & multi-instrumentalist. Alternative rock × jazz × progressive metal.',
-    images: ['/og.jpg'],
+    images: [`${site.shareBase}/og.jpg`],
   },
   robots: { index: true, follow: true },
   // Favicon (app/icon.svg) and Apple touch icon (app/apple-icon.png) are
