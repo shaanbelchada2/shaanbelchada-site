@@ -217,7 +217,10 @@ section { padding: clamp(80px, 11vw, 130px) 0; position: relative; }
 .release-art { position: relative; }
 /* Hard-square covers: overflow-crop hides the rounded corners baked into the
    source artwork, and a slight zoom guarantees full-bleed square edges. */
-.release-art img { width: 100%; display: block; aspect-ratio: 1 / 1; object-fit: cover; border: 1px solid var(--line); background: #0f0a0b; transform: scale(1.045); }
+/* height: auto is required — next/image renders width/height HTML attributes
+   (800x800) which the browser otherwise treats as a fixed pixel height,
+   overriding aspect-ratio and stretching the square art into a rectangle. */
+.release-art img { width: 100%; height: auto; display: block; aspect-ratio: 1 / 1; object-fit: cover; border: 1px solid var(--line); background: #0f0a0b; transform: scale(1.045); }
 .release-art .cover-link, .release-art > a { overflow: hidden; display: block; }
 .release-art .num { position: absolute; top: -22px; left: -14px; font-family: var(--font-display); font-size: 84px; color: transparent; -webkit-text-stroke: 1.5px var(--line-red); line-height: 1; z-index: 2; pointer-events: none; }
 .cover-link { position: relative; display: block; }
@@ -470,7 +473,7 @@ section { padding: clamp(80px, 11vw, 130px) 0; position: relative; }
 .pk-disc { display: grid; grid-template-columns: 210px 1fr; gap: 30px; padding: 30px 0; border-top: 1px solid var(--line); align-items: start; }
 .pk-disc:first-of-type { border-top: none; padding-top: 6px; }
 .pk-disc-art { overflow: hidden; }
-.pk-disc-art img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; border: 1px solid var(--line); background: #0f0a0b; transform: scale(1.045); }
+.pk-disc-art img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; display: block; border: 1px solid var(--line); background: #0f0a0b; transform: scale(1.045); }
 .pk-disc-meta { font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--red-hot); font-weight: 700; margin-bottom: 8px; }
 .pk-disc-title { font-size: 26px; color: var(--cream); margin-bottom: 10px; line-height: 1; }
 .pk-disc-desc { font-size: 13.5px; line-height: 1.8; color: #cfc6bf; margin-bottom: 12px; }
