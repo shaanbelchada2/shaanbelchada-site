@@ -22,7 +22,7 @@ export default function Instruments() {
         </div>
         <div className="inst-grid rv">
           {instruments.map((it) => (
-            <div className={`inst-cell${it.hot ? ' hot' : ''}`} key={it.name}>
+            <div className={`inst-cell tip${it.hot ? ' hot' : ''}`} data-tip={it.tip} tabIndex={0} key={it.name}>
               <span className="inst-idx">{it.idx}</span>
               <div className="inst-name">{it.name}</div>
               <div className="inst-sub">{it.sub}</div>

@@ -142,16 +142,16 @@ export const releases: Release[] = [
   },
 ];
 
-/** The 8 instrument tiles. First & last are highlighted. */
+/** The 8 instrument tiles. First & last are highlighted. `tip` shows on hover. */
 export const instruments = [
-  { idx: 'Where it began', name: 'Drums', sub: 'Since age 3 · Trinity', hot: true },
-  { idx: '02', name: 'Piano & Keys', sub: 'Grade 8 Distinction' },
-  { idx: '03', name: 'Guitar', sub: 'Riffs & leads' },
-  { idx: '04', name: 'Bass', sub: 'Low end' },
-  { idx: '05', name: 'Synthesizers', sub: 'Sound design' },
-  { idx: '06', name: 'Vocals', sub: 'Lead & harmony' },
-  { idx: '07', name: 'Production', sub: 'Writer · Producer' },
-  { idx: 'The rest', name: '& 14 more', sub: 'Self-taught · counting', hot: true },
+  { idx: 'Where it began', name: 'Drums', sub: 'Since age 3 · Trinity', hot: true, tip: 'His first and forever instrument — sat down at the kit at age 3, Trinity-certified.' },
+  { idx: '02', name: 'Piano & Keys', sub: 'Grade 8 Distinction', tip: 'Formally trained in Western classical piano — Trinity Grade 8 with Distinction.' },
+  { idx: '03', name: 'Guitar', sub: 'Riffs & leads', tip: 'Rhythm and lead — riffs with a progressive-metal edge.' },
+  { idx: '04', name: 'Bass', sub: 'Low end', tip: 'Locks the low end to the drums he grew up playing.' },
+  { idx: '05', name: 'Synthesizers', sub: 'Sound design', tip: 'Texture and sound design — the studio itself as an instrument.' },
+  { idx: '06', name: 'Vocals', sub: 'Lead & harmony', tip: 'Lead and harmony — the voice of Words on a Paper.' },
+  { idx: '07', name: 'Production', sub: 'Writer · Producer', tip: 'Writes, performs and produces every part himself — one artist, start to finish.' },
+  { idx: 'The rest', name: '& 14 more', sub: 'Self-taught · counting', hot: true, tip: 'Self-taught by ear through pure curiosity — and the count keeps climbing.' },
 ];
 
 /** The three-pillar artistic identity. */

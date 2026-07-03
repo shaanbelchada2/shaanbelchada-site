@@ -8,8 +8,24 @@ import PrintButton from '@/components/PrintButton';
 export const metadata: Metadata = {
   title: 'Electronic Press Kit',
   description:
-    'Official electronic press kit for Shaan Belchada — biography, discography, approved bios, press photos, logos and contact.',
+    'Official electronic press kit for Shaan Belchada — biography, discography, approved bios, press photos, logos and contact. Bengaluru singer-songwriter, composer & multi-instrumentalist.',
   alternates: { canonical: '/press-kit' },
+  openGraph: {
+    type: 'profile',
+    title: 'Shaan Belchada — Electronic Press Kit',
+    description:
+      'Biography, discography, approved bios, press photos, logos and contact for Shaan Belchada.',
+    url: 'https://shaanbelchada.com/press-kit',
+    siteName: 'Shaan Belchada',
+    images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Shaan Belchada — Electronic Press Kit' }],
+    locale: 'en_IN',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Shaan Belchada — Electronic Press Kit',
+    description: 'Biography, discography, bios, photos, logos and contact.',
+    images: ['/og.jpg'],
+  },
 };
 
 const linkRows = [

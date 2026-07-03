@@ -1,25 +1,22 @@
 import Image from 'next/image';
 import { artist, site, stats, links } from '@/lib/content';
+import HeroStage from './HeroStage';
+
+const STAT_TIPS = [
+  'Drums, piano, guitar, bass, synths, vocals — and 14 more',
+  'A decade at the kit, and counting',
+  'Trinity College London — highest grade, top marks',
+  'Bandit, Furtados Music’s solo-instrumentalist competition',
+];
 
 export default function Hero() {
   return (
     <header className="hero" id="hero">
-      <div className="hero-photo">
-        <Image
-          src="/images/shaan-hero.jpg"
-          alt="Shaan Belchada — vocals, keys and drums in the studio"
-          fill
-          priority
-          sizes="100vw"
-        />
-      </div>
+      <HeroStage />
       <div className="hero-shade" />
       <div className="hero-frame" />
 
       <div className="hero-top">
-        <div className="hero-tag">
-          <b>●</b>&nbsp; Official Website · {artist.pressKitYear}
-        </div>
         <Image className="hero-logo" src="/images/sb-monogram-white.png" alt="SB monogram" width={64} height={64} />
       </div>
 
@@ -55,8 +52,8 @@ export default function Hero() {
         </div>
 
         <div className="hero-stats">
-          {stats.map((s) => (
-            <div className="hstat" key={s.l}>
+          {stats.map((s, i) => (
+            <div className="hstat tip" data-tip={STAT_TIPS[i]} tabIndex={0} key={s.l}>
               <div className="hstat-n">{s.n}</div>
               <div className="hstat-l">{s.l}</div>
             </div>

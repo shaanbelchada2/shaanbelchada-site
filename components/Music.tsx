@@ -19,8 +19,12 @@ export default function Music() {
               <div className="num">{r.status === 'coming' ? String(i).padStart(2, '0') : r.kind.includes('EP') ? 'EP' : String(i + 1).padStart(2, '0')}</div>
               {r.badge && r.status !== 'coming' && <div className="release-badge">{r.badge}</div>}
               {r.cover ? (
-                <a href={r.spotify} target="_blank" rel="noopener">
+                <a className="cover-link" href={r.spotify} target="_blank" rel="noopener">
                   <Image src={r.cover} alt={`${r.title} — cover art`} width={800} height={800} />
+                  <span className="cover-listen">
+                    <span className="cover-play" />
+                    Listen on Spotify
+                  </span>
                 </a>
               ) : (
                 <div className="wp-art">

@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Anton, Instrument_Serif, Space_Grotesk } from 'next/font/google';
 import { site, artist, links } from '@/lib/content';
 import './globals.css';
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
       '13-year-old singer-songwriter, composer & multi-instrumentalist from Bengaluru. Alternative rock × jazz × progressive metal — every note by one artist.',
     url: site.url,
     siteName: 'Shaan Belchada',
-    images: [{ url: '/images/shaan-hero.jpg', width: 1400, height: 2489, alt: 'Shaan Belchada' }],
+    images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Shaan Belchada — singer-songwriter, composer & multi-instrumentalist' }],
     locale: 'en_IN',
   },
   twitter: {
@@ -45,12 +45,16 @@ export const metadata: Metadata = {
     title: 'Shaan Belchada — Official Website',
     description:
       '13-year-old singer-songwriter & multi-instrumentalist. Alternative rock × jazz × progressive metal.',
-    images: ['/images/shaan-hero.jpg'],
+    images: ['/og.jpg'],
   },
   robots: { index: true, follow: true },
-  icons: {
-    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
-  },
+  // Favicon (app/icon.svg) and Apple touch icon (app/apple-icon.png) are
+  // auto-detected by Next from the app directory.
+};
+
+export const viewport: Viewport = {
+  themeColor: '#0a0708',
+  colorScheme: 'dark',
 };
 
 // JSON-LD structured data for rich results.
