@@ -1,13 +1,23 @@
 import { instagram, links } from '@/lib/content';
+import BrandIcon from './BrandIcon';
 
 /**
- * Instagram / Latest — curated grid.
- * Reads instagram.posts from content.ts. Each card links to a real post
- * (or the profile as a graceful fallback until permalinks are added).
- * If an official Graph API token becomes available later, this component
- * can be swapped for a live fetch without touching the rest of the site.
+ * Latest · Instagram — real content, inline.
+ * - When `instagram.reels` has permalinks: each renders as an official
+ *   Instagram embed iframe (…/embed/captioned) — playable inline.
+ * - Until then: the official PROFILE embed shows his live feed grid inline
+ *   (real thumbnails, always current), plus a follow CTA.
+ * No API credentials required for either.
  */
+
+function embedUrl(permalink: string): string {
+  const clean = permalink.split('?')[0].replace(/\/$/, '');
+  return `${clean}/embed/captioned/`;
+}
+
 export default function InstagramSection() {
+  const hasReels = instagram.reels.length > 0;
+
   return (
     <section id="latest">
       <div className="wrap">
@@ -21,34 +31,41 @@ export default function InstagramSection() {
               From the <em>feed</em>
             </h2>
           </div>
-          <a className="btn btn-ghost rv" href={links.instagram} target="_blank" rel="noopener">
+          <a className="btn btn-ghost rv ig-follow" href={links.instagram} target="_blank" rel="noopener">
+            <BrandIcon brand="instagram" size={16} color="#E1306C" />
             Follow {instagram.handle} →
           </a>
         </div>
 
-        <div className="ig-grid rv">
-          {instagram.posts.map((post, i) => (
-            <a
-              className="igcard"
-              key={i}
-              href={post.permalink}
-              target="_blank"
-              rel="noopener"
-              aria-label={`Instagram ${post.kind}: ${post.caption}`}
-            >
-              {'thumb' in post && (post as { thumb?: string }).thumb && (
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img src={(post as { thumb?: string }).thumb} alt={post.caption} loading="lazy" />
-              )}
-              <span className="ig-kind">{post.kind}</span>
-              <div className="ig-cap">{post.caption}</div>
-              <div className="ig-view">View on Instagram →</div>
-            </a>
-          ))}
-        </div>
+        {hasReels ? (
+          <div className="ig-embeds rv">
+            {instagram.reels.slice(0, 6).map((r) => (
+              <div className="ig-embed" key={r}>
+                <iframe
+                  src={embedUrl(r)}
+                  title="Instagram reel by Shaan Belchada"
+                  loading="lazy"
+                  allow="autoplay; encrypted-media; picture-in-picture"
+                  allowFullScreen
+                  scrolling="no"
+                />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="ig-profile rv">
+            <iframe
+              src="https://www.instagram.com/shaanbelchada.official/embed"
+              title="Instagram feed — @shaanbelchada.official"
+              loading="lazy"
+              allow="encrypted-media"
+              scrolling="no"
+            />
+          </div>
+        )}
 
-        <p className="ig-note">
-          See everything live on{' '}
+        <p className="ig-note rv">
+          Everything live on{' '}
           <a href={links.instagram} target="_blank" rel="noopener">
             Instagram {instagram.handle}
           </a>

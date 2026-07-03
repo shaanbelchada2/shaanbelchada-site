@@ -1,6 +1,9 @@
-import { bios, pressAssets, links } from '@/lib/content';
-import CopyButton from './CopyButton';
+import { pressAssets } from '@/lib/content';
 
+/**
+ * Public Press & Media band — the FULL press kit (web page + PDF download).
+ * Copy-paste boilerplate lives in the team admin at /admin.
+ */
 export default function Press() {
   return (
     <section id="press" className="press-band">
@@ -12,62 +15,22 @@ export default function Press() {
           <span className="chapter-l">For Press &amp; Media</span>
         </div>
         <h2 className="h2 display rv">
-          Ready-to-use <em>press kit</em>
+          The full <em>press kit</em>
         </h2>
         <p className="press-intro rv">
-          Approved boilerplate and assets for listings, features and announcements — copy a bio, download a logo or photo,
-          or grab the full press kit as a PDF.
+          Biography, discography with track lists, quick facts, approved photos &amp; logos, streaming links and management
+          contact — as a web page or a print-ready PDF.
         </p>
 
         <div className="press-grid">
-          <div className="press-card rv">
-            <div className="press-head">
-              <span className="press-label">Short Bio · One Line</span>
-              <CopyButton text={bios.short} />
-            </div>
-            <p className="press-body">{bios.short}</p>
-          </div>
-
-          <div className="press-card rv">
-            <div className="press-head">
-              <span className="press-label">Full Bio · ~100 Words</span>
-              <CopyButton text={bios.full} />
-            </div>
-            <p className="press-body">{bios.full}</p>
-          </div>
-
-          <div className="press-card rv">
-            <div className="press-head">
-              <span className="press-label">Caption Bio · Social / Programmes</span>
-              <CopyButton text={bios.caption} />
-            </div>
-            <p className="press-body">{bios.caption}</p>
-          </div>
-
-          <div className="press-card rv" style={{ display: 'flex', flexDirection: 'column' }}>
-            <div className="press-head">
-              <span className="press-label">Download Assets</span>
-            </div>
-            <div className="assets-row" style={{ gridTemplateColumns: '1fr', gap: 8 }}>
-              {pressAssets.slice(0, 5).map((a) => (
-                <a className="achip" key={a.name} href={a.file} download>
-                  <span className="achip-name">
-                    {a.name} <span>↓</span>
-                  </span>
-                  <span className="achip-spec">{a.spec}</span>
-                </a>
-              ))}
-            </div>
-          </div>
-
-          <div className="kit-card rv">
+          <div className="kit-card rv" style={{ marginTop: 0 }}>
             <div>
               <div className="kt">
-                The full <em>press kit</em>
+                Everything a journalist <em>needs</em>
               </div>
               <p>
-                Complete EPK — biography, discography with track lists, quick facts, approved photos &amp; logos, streaming
-                links and contact. Web page or print-ready PDF.
+                One link, one download — the complete, always-current electronic press kit for features, listings and
+                announcements.
               </p>
             </div>
             <div className="kit-actions">
@@ -78,6 +41,17 @@ export default function Press() {
                 Download PDF ↓
               </a>
             </div>
+          </div>
+
+          <div className="assets-row rv">
+            {pressAssets.slice(0, 3).map((a) => (
+              <a className="achip" key={a.name} href={a.file} download>
+                <span className="achip-name">
+                  {a.name} <span>↓</span>
+                </span>
+                <span className="achip-spec">{a.spec}</span>
+              </a>
+            ))}
           </div>
         </div>
       </div>

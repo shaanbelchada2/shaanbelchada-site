@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 
 const linkRows = [
   { p: 'Spotify', u: 'open.spotify.com/artist/7kxoDGJDPGkzY9UARliB0R', href: links.spotify },
-  { p: 'Apple Music', u: 'music.apple.com/in/artist/shaan-belchada', href: links.appleMusic },
+  { p: 'Apple Music', u: 'music.apple.com/in/artist/shaan-belchada/1824775401', href: links.appleMusic },
   { p: 'YouTube', u: 'youtube.com/@ShaanBelchada', href: links.youtube },
   { p: 'Instagram', u: 'instagram.com/shaanbelchada.official', href: links.instagram },
   { p: 'Facebook', u: 'facebook.com/shaanbelchada.official', href: links.facebook },
@@ -108,7 +108,7 @@ export default function PressKit() {
                 Shaan Belchada is a <span className="hl">thirteen-year-old singer-songwriter, composer and multi-instrumentalist</span> from {artist.city}. He sat down at a drum kit at the <strong>age of three</strong> and never really stood up — that first rhythmic obsession has since grown into command of <span className="hl">more than twenty instruments</span>, most of them self-taught through pure curiosity. His music lands where alternative rock&apos;s raw nerve meets the harmonic depth of jazz and the precision of progressive metal.
               </p>
               <p>
-                Formally trained in <strong>Western classical piano and drums</strong>, with roots in <strong>Hindustani classical music</strong>, Shaan taught himself the rest by ear and instinct. He holds a <span className="hl">Trinity College London Grade 8 with Distinction</span> and took <span className="hl">First Prize at Bandit</span>, Furtados Music&apos;s solo-instrumentalist competition.
+                Formally trained in <strong>Western classical piano and drums</strong>, with roots in <strong>Hindustani classical music</strong>, Shaan taught himself the rest by ear and instinct. He completed the <span className="hl">highest conservatoire performance grade with top honours</span> and is a <span className="hl">national solo-instrumentalist champion</span>.
               </p>
               <p>
                 His debut album <em>Echoes of the Undiscovered Earth</em> and solo-piano EP <em>The Harrowing</em> introduced an instrumental voice already fully formed. His next record, <em>Words on a Paper</em>, is the turn inward — <strong>every lyric, melody and part written, performed and produced by Shaan alone.</strong> <span className="hl">One artist. One vision. No compromises.</span>
@@ -128,7 +128,7 @@ export default function PressKit() {
                 ['Training', 'Western Classical · Hindustani Classical · Self-taught'],
                 ['Role', 'Singer-Songwriter · Composer · Producer'],
                 ['Label', artist.label],
-                ['Accolades', 'Trinity Gr. 8 — Distinction · 1st Prize, Bandit'],
+                ['Accolades', 'Top conservatoire honours · National solo champion'],
                 ['Releases', '1 Album · 1 EP · Next album 2026'],
               ].map(([k, v]) => (
                 <div className="f-row" key={k}>

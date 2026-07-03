@@ -9,7 +9,7 @@
  *    - artist.age                → bump on birthday
  *    - artist.pressKitYear       → e.g. "2026–2027"
  *    - releases[].year / status  → when a record drops
- *    - instagram.posts[]         → paste 6 real post/reel URLs
+ *    - instagram.reels[]         → paste up to 6 reel URLs (inline embeds)
  * ============================================================================
  */
 
@@ -39,8 +39,8 @@ export const artist = {
   yearsPlaying: 10,
   startedAge: 3,
   accolades: [
-    'Trinity College London Grade 8 — Distinction',
-    'First Prize, Bandit by Furtados Music',
+    'Highest conservatoire performance grade — completed with top honours',
+    'National solo-instrumentalist champion',
   ],
 };
 
@@ -48,14 +48,14 @@ export const artist = {
 export const stats = [
   { n: '20+', l: 'Instruments' },
   { n: '10', l: 'Years Playing' },
-  { n: 'Gr. 8', l: 'Trinity · Distinction' },
-  { n: '1st', l: 'Prize · Bandit by Furtados' },
+  { n: '🎓', l: 'Conservatoire · Top Honours' },
+  { n: '🏆', l: 'National Solo Champion' },
 ];
 
 /** All outbound links in one place. */
 export const links = {
   spotify: 'https://open.spotify.com/artist/7kxoDGJDPGkzY9UARliB0R',
-  appleMusic: 'https://music.apple.com/in/artist/shaan-belchada',
+  appleMusic: 'https://music.apple.com/in/artist/shaan-belchada/1824775401',
   youtube: 'https://www.youtube.com/@ShaanBelchada',
   instagram: 'https://www.instagram.com/shaanbelchada.official/',
   facebook: 'https://www.facebook.com/shaanbelchada.official',
@@ -148,8 +148,8 @@ export const releases: Release[] = [
 
 /** The 8 instrument tiles. First & last are highlighted. `tip` shows on hover. */
 export const instruments = [
-  { idx: 'Where it began', name: 'Drums', sub: 'Since age 3 · Trinity', hot: true, tip: 'His first and forever instrument — sat down at the kit at age 3, Trinity-certified.' },
-  { idx: '02', name: 'Piano & Keys', sub: 'Grade 8 Distinction', tip: 'Formally trained in Western classical piano — Trinity Grade 8 with Distinction.' },
+  { idx: 'Where it began', name: 'Drums', sub: 'Since age 3', hot: true, tip: 'His first and forever instrument — sat down at the kit at age 3 and never stood up.' },
+  { idx: '02', name: 'Piano & Keys', sub: 'Top honours', tip: 'Formally trained in Western classical piano — highest conservatoire grade, completed with top honours.' },
   { idx: '03', name: 'Guitar', sub: 'Riffs & leads', tip: 'Rhythm and lead — riffs with a progressive-metal edge.' },
   { idx: '04', name: 'Bass', sub: 'Low end', tip: 'Locks the low end to the drums he grew up playing.' },
   { idx: '05', name: 'Synthesizers', sub: 'Sound design', tip: 'Texture and sound design — the studio itself as an instrument.' },
@@ -181,9 +181,9 @@ export const bios = {
   short:
     'Shaan Belchada is a 13-year-old singer-songwriter, composer and multi-instrumentalist from Bengaluru, India, fusing alternative rock, jazz and progressive metal across two self-produced releases — with a third album, Words on a Paper, arriving in 2026.',
   full:
-    "Shaan Belchada is a singer-songwriter, composer and multi-instrumentalist from Bengaluru, India, who began playing drums at the age of three and has since taught himself more than twenty instruments. A Trinity College London Grade 8 Distinction holder and First Prize winner at Furtados Music's Bandit solo-instrumentalist competition, he writes, performs and produces his own music — a fusion of alternative rock, jazz and progressive metal. His debut album Echoes of the Undiscovered Earth and solo-piano EP The Harrowing (both 2025) established a cinematic instrumental voice; his 2026 album Words on a Paper marks his arrival as a fully self-contained singer-songwriter. He records for Sansona Music.",
+    'Shaan Belchada is a singer-songwriter, composer and multi-instrumentalist from Bengaluru, India, who began playing drums at the age of three and has since taught himself more than twenty instruments. Conservatoire-certified at the highest performance grade with top honours, and a national solo-instrumentalist champion, he writes, performs and produces his own music — a fusion of alternative rock, jazz and progressive metal. His debut album Echoes of the Undiscovered Earth and solo-piano EP The Harrowing (both 2025) established a cinematic instrumental voice; his 2026 album Words on a Paper marks his arrival as a fully self-contained singer-songwriter. He records for Sansona Music.',
   caption:
-    'Shaan Belchada — 13-year-old singer-songwriter and multi-instrumentalist from Bengaluru. Alternative rock × jazz × progressive metal, every note written, performed and produced by one artist. Trinity Grade 8 Distinction · 1st Prize, Bandit by Furtados. New album Words on a Paper coming 2026.',
+    'Shaan Belchada — 13-year-old singer-songwriter and multi-instrumentalist from Bengaluru. Alternative rock × jazz × progressive metal, every note written, performed and produced by one artist. Conservatoire-certified with top honours · National solo champion. New album Words on a Paper coming 2026.',
 };
 
 /** Downloadable / linked press assets. */
@@ -209,14 +209,13 @@ export const pressAssets = [
 export const instagram = {
   handle: '@shaanbelchada.official',
   profile: links.instagram,
-  posts: [
-    { permalink: links.instagram, caption: 'Latest from the studio', kind: 'reel' as const },
-    { permalink: links.instagram, caption: 'Behind the music', kind: 'post' as const },
-    { permalink: links.instagram, caption: 'Live takes', kind: 'reel' as const },
-    { permalink: links.instagram, caption: 'Cover of the week', kind: 'reel' as const },
-    { permalink: links.instagram, caption: 'Writing sessions', kind: 'post' as const },
-    { permalink: links.instagram, caption: 'On the kit', kind: 'reel' as const },
-  ],
+  /**
+   * Inline, playable reel embeds. Paste full post/reel URLs here, e.g.
+   *   'https://www.instagram.com/reel/ABC123xyz/'
+   * Each becomes an official Instagram embed (plays inline). While this list
+   * is empty the section shows the live profile embed (real feed, inline).
+   */
+  reels: [] as string[],
 };
 
 /** Section anchors used by the nav. */

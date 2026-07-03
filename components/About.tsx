@@ -22,10 +22,10 @@ export default function About() {
             </p>
             <p>
               Formally trained in <strong>Western classical piano and drums</strong>, with roots in{' '}
-              <strong>Hindustani classical music</strong>, Shaan taught himself the rest by ear and instinct. He holds a{' '}
-              <span className="hl">Trinity College London Grade 8 with Distinction</span> and took{' '}
-              <span className="hl">First Prize at Bandit</span>, Furtados Music&apos;s solo-instrumentalist competition —
-              recognition that points as much to his expressive maturity as to his technique.
+              <strong>Hindustani classical music</strong>, Shaan taught himself the rest by ear and instinct. He completed
+              the <span className="hl">highest conservatoire performance grade with top honours</span> and is a{' '}
+              <span className="hl">national solo-instrumentalist champion</span> — recognition that points as much to his
+              expressive maturity as to his technique.
             </p>
             <p>
               His debut album <em>Echoes of the Undiscovered Earth</em> and solo-piano EP <em>The Harrowing</em> introduced
@@ -50,7 +50,7 @@ export default function About() {
               ['Training', 'Western Classical (Piano & Drums) · Hindustani Classical · Self-taught'],
               ['Role', 'Singer-Songwriter · Composer · Producer'],
               ['Label', artist.label],
-              ['Accolades', 'Trinity Gr. 8 Distinction · 1st Prize, Bandit'],
+              ['Accolades', 'Top conservatoire honours · National solo champion'],
               ['Releases', '1 Album · 1 EP · Next album 2026'],
             ].map(([k, v]) => (
               <div className="f-row" key={k}>

@@ -1,5 +1,6 @@
 import { links } from '@/lib/content';
 import type { Video } from '@/lib/youtube';
+import BrandIcon from './BrandIcon';
 
 function timeAgo(iso: string): string {
   if (!iso) return '';
@@ -33,8 +34,8 @@ export default function Videos({ videos }: { videos: Video[] }) {
               Watch <em>Shaan play</em>
             </h2>
           </div>
-          <a className="btn btn-ghost rv" href={links.youtube} target="_blank" rel="noopener">
-            All videos on YouTube →
+          <a className="btn btn-ghost rv" href={links.youtube} target="_blank" rel="noopener" style={{ gap: 10 }}>
+            <BrandIcon brand="youtube" size={17} color="#FF0000" /> All videos on YouTube →
           </a>
         </div>
 

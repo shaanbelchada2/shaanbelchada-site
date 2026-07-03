@@ -5,8 +5,8 @@ import HeroStage from './HeroStage';
 const STAT_TIPS = [
   'Drums, piano, guitar, bass, synths, vocals — and 14 more',
   'A decade at the kit, and counting',
-  'Trinity College London — highest grade, top marks',
-  'Bandit, Furtados Music’s solo-instrumentalist competition',
+  'Completed the highest conservatoire performance grade with top honours',
+  'First place in a national solo-instrumentalist competition',
 ];
 
 export default function Hero() {

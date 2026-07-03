@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { releases, links } from '@/lib/content';
+import BrandIcon from './BrandIcon';
 
 export default function Music() {
   return (
@@ -66,13 +67,13 @@ export default function Music() {
 
               <div className="release-links">
                 {r.spotify && (
-                  <a className="rl spotify" href={r.spotify} target="_blank" rel="noopener">
-                    ▶ Spotify
+                  <a className="rl rl-ico spotify" href={r.spotify} target="_blank" rel="noopener">
+                    <BrandIcon brand="spotify" size={15} /> Spotify
                   </a>
                 )}
                 {r.status === 'out' ? (
-                  <a className="rl" href={links.appleMusic} target="_blank" rel="noopener">
-                    Apple Music
+                  <a className="rl rl-ico apple" href={links.appleMusic} target="_blank" rel="noopener">
+                    <BrandIcon brand="apple" size={15} /> Apple Music
                   </a>
                 ) : (
                   <a className="rl" href="#contact">

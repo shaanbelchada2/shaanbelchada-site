@@ -3,36 +3,32 @@
 import { useEffect, useRef, useState } from 'react';
 
 /**
- * Cinematic hero background.
- * Four woven scenes cross-fade with a slow Ken-Burns push, so the subject
- * (face + instrument) is always in frame — the three performance photos
- * (vocals / keys / drums) "weave" into each other and into the full triptych.
- *
- * A scene rail (bottom-right) lets the viewer hover/focus a chip to jump to
- * that scene and reveal an explanatory caption; auto-cycle pauses on hover and
- * resumes on leave. Respects prefers-reduced-motion (static, no auto-cycle).
- * A subtle cursor parallax keeps it feeling alive without losing the subject.
+ * Living-triptych hero.
+ * All three performance scenes (vocals / keys / drums) are on screen at once
+ * as vertical panels — Shaan's face is ALWAYS visible in each. The active
+ * panel breathes wider (weave), runs a slow Ken-Burns push, and carries an
+ * emoji caption. Hovering a panel focuses it and pauses the cycle; leaving
+ * resumes. Falls back to a stacked column on small screens and a static
+ * triptych under prefers-reduced-motion.
  */
 
-type Scene = {
+type Panel = {
   key: string;
   img: string;
-  pos: string; // object-position focal point
+  pos: string; // resting focal point — faces live in the top third of each crop
+  posOn: string; // focal point while expanded — pans the face clear of the headline
   emoji: string;
   label: string;
   cap: string;
 };
 
-const SCENES: Scene[] = [
-  { key: 'full', img: '/images/shaan-hero.jpg', pos: '68% 18%', emoji: '✦', label: 'The Complete Artist', cap: 'Writer · Composer · Producer · Performer' },
-  { key: 'vocals', img: '/images/hero-vocals.jpg', pos: '58% 30%', emoji: '🎤', label: 'Vocals', cap: 'Lead & harmony — every word his own' },
-  { key: 'keys', img: '/images/hero-keys.jpg', pos: '46% 44%', emoji: '🎹', label: 'Piano & Keys', cap: 'Trinity Grade 8 · Distinction' },
-  { key: 'drums', img: '/images/hero-drums.jpg', pos: '50% 28%', emoji: '🥁', label: 'Drums', cap: 'Where it began — since age 3' },
+const PANELS: Panel[] = [
+  { key: 'vocals', img: '/images/hero-vocals.jpg', pos: '50% 12%', posOn: '12% 8%', emoji: '🎤', label: 'Vocals', cap: 'Every word his own' },
+  { key: 'keys', img: '/images/hero-keys.jpg', pos: '42% 18%', posOn: '46% 14%', emoji: '🎹', label: 'Piano & Keys', cap: 'Conservatoire-trained, top honours' },
+  { key: 'drums', img: '/images/hero-drums.jpg', pos: '52% 14%', posOn: '60% 10%', emoji: '🥁', label: 'Drums', cap: 'Where it began — age 3' },
 ];
 
-// Chips shown on the rail (the three instrument scenes).
-const RAIL = [1, 2, 3];
-const INTERVAL = 4500;
+const INTERVAL = 3800;
 
 export default function HeroStage() {
   const [active, setActive] = useState(0);
@@ -40,9 +36,8 @@ export default function HeroStage() {
   const [reduced, setReduced] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
 
-  const visible = hovered ?? active;
+  const focus = hovered ?? active;
 
-  // reduced-motion preference
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     const set = () => setReduced(mq.matches);
@@ -51,78 +46,55 @@ export default function HeroStage() {
     return () => mq.removeEventListener('change', set);
   }, []);
 
-  // auto-cycle (paused while hovering or reduced-motion)
   useEffect(() => {
     if (reduced || hovered !== null) return;
-    const id = setInterval(() => setActive((a) => (a + 1) % SCENES.length), INTERVAL);
+    const id = setInterval(() => setActive((a) => (a + 1) % PANELS.length), INTERVAL);
     return () => clearInterval(id);
   }, [reduced, hovered]);
 
-  // cursor parallax
+  // gentle parallax of the whole stage toward the cursor
   function onMove(e: React.MouseEvent<HTMLDivElement>) {
     if (reduced) return;
     const el = stageRef.current;
     if (!el) return;
     const r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    el.style.setProperty('--px', `${(-x * 18).toFixed(1)}px`);
-    el.style.setProperty('--py', `${(-y * 12).toFixed(1)}px`);
+    el.style.setProperty('--px', `${(-((e.clientX - r.left) / r.width - 0.5) * 10).toFixed(1)}px`);
+    el.style.setProperty('--py', `${(-((e.clientY - r.top) / r.height - 0.5) * 8).toFixed(1)}px`);
   }
-  function onLeave() {
-    const el = stageRef.current;
-    if (el) {
-      el.style.setProperty('--px', '0px');
-      el.style.setProperty('--py', '0px');
-    }
+  function onLeaveStage() {
+    stageRef.current?.style.setProperty('--px', '0px');
+    stageRef.current?.style.setProperty('--py', '0px');
   }
-
-  const cur = SCENES[visible];
 
   return (
-    <div className="hero-stage" ref={stageRef} onMouseMove={onMove} onMouseLeave={onLeave} aria-hidden="true">
-      <div className="hero-parallax">
-        {SCENES.map((s, i) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            key={s.key}
-            src={s.img}
-            alt=""
-            className={`hero-layer${i === visible ? ' on' : ''}${reduced ? ' still' : ''}`}
-            style={{ objectPosition: s.pos }}
-            loading={i === 0 ? 'eager' : 'lazy'}
-            fetchPriority={i === 0 ? 'high' : undefined}
-            draggable={false}
-          />
+    <div className="hero-stage" ref={stageRef} onMouseMove={onMove} onMouseLeave={onLeaveStage} aria-hidden="true">
+      <div className="hero-weave">
+        {PANELS.map((p, i) => (
+          <div
+            key={p.key}
+            className={`hpanel${i === focus ? ' on' : ''}${reduced ? ' still' : ''}`}
+            onMouseEnter={() => setHovered(i)}
+            onMouseLeave={() => setHovered(null)}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={p.img}
+              alt=""
+              style={{ objectPosition: i === focus ? p.posOn : p.pos }}
+              loading="eager"
+              fetchPriority="high"
+              draggable={false}
+            />
+            <div className="hpanel-tint" />
+            <div className="hpanel-cap">
+              <span className="hpanel-emoji">{p.emoji}</span>
+              <span className="hpanel-txt">
+                <b>{p.label}</b>
+                <i>{p.cap}</i>
+              </span>
+            </div>
+          </div>
         ))}
-      </div>
-
-      {/* Scene rail — hover/focus to explain */}
-      <div className="hero-rail">
-        <div className="hero-caption" key={cur.key}>
-          <span className="hero-caption-emoji">{cur.emoji}</span>
-          <span>
-            <b>{cur.label}</b>
-            <i>{cur.cap}</i>
-          </span>
-        </div>
-        <div className="hero-chips">
-          {RAIL.map((i) => (
-            <button
-              key={SCENES[i].key}
-              className={`hero-chip${visible === i ? ' on' : ''}`}
-              onMouseEnter={() => setHovered(i)}
-              onMouseLeave={() => setHovered(null)}
-              onFocus={() => setHovered(i)}
-              onBlur={() => setHovered(null)}
-              aria-label={`${SCENES[i].label} — ${SCENES[i].cap}`}
-              type="button"
-            >
-              <span className="hero-chip-emoji">{SCENES[i].emoji}</span>
-              <span className="hero-chip-label">{SCENES[i].label}</span>
-            </button>
-          ))}
-        </div>
       </div>
     </div>
   );
