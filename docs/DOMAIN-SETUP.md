@@ -1,3 +1,5 @@
+> STATUS (19 Jul 2026): ✅ DONE — shaanbelchada.com is LIVE on Vercel with valid HTTPS. DNS records were added at name.com; apex → Vercel, www → 308 redirect to apex. The steps below are kept for reference only.
+
 # shaanbelchada.com — Go-Live Runbook
 
 Status (3 Jul 2026): the domain **is already registered at name.com** and has been
