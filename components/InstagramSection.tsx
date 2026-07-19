@@ -1,5 +1,6 @@
-import { instagram, links } from '@/lib/content';
+import { instagram } from '@/lib/content';
 import BrandIcon from './BrandIcon';
+import type { SiteLinks } from '@/lib/cms';
 
 /**
  * Latest · Instagram — real content, inline.
@@ -15,7 +16,7 @@ function embedUrl(permalink: string): string {
   return `${clean}/embed/captioned/`;
 }
 
-export default function InstagramSection({ reels }: { reels: string[] }) {
+export default function InstagramSection({ reels, links }: { reels: string[]; links: SiteLinks }) {
   const hasReels = reels.length > 0;
 
   return (

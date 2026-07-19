@@ -1,7 +1,7 @@
 import { contact as base, artist } from '@/lib/content';
-import type { SiteContact } from '@/lib/cms';
+import type { SiteContact, SiteLinks } from '@/lib/cms';
 
-export default function Contact({ contact: c }: { contact: SiteContact }) {
+export default function Contact({ contact: c, links }: { contact: SiteContact; links: SiteLinks }) {
   const phoneHref = `tel:${c.phone.replace(/[^+\d]/g, '')}`;
   return (
     <section id="contact" className="contact">
@@ -46,7 +46,7 @@ export default function Contact({ contact: c }: { contact: SiteContact }) {
             <div className="mgr-row">
               <span className="mgr-k">Instagram DM</span>
               <span className="mgr-v">
-                <a href="https://www.instagram.com/shaanbelchada.official/" target="_blank" rel="noopener">
+                <a href={links.instagram} target="_blank" rel="noopener">
                   {base.instagramDm}
                 </a>
               </span>

@@ -1,5 +1,5 @@
-import { links } from '@/lib/content';
 import type { Video } from '@/lib/youtube';
+import type { SiteLinks } from '@/lib/cms';
 import BrandIcon from './BrandIcon';
 
 function timeAgo(iso: string): string {
@@ -20,7 +20,7 @@ function views(n?: number): string {
   return `${n} views`;
 }
 
-export default function Videos({ videos }: { videos: Video[] }) {
+export default function Videos({ videos, links }: { videos: Video[]; links: SiteLinks }) {
   return (
     <section id="videos" className="vid-band">
       <div className="wrap">

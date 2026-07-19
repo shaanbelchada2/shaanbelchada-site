@@ -22,6 +22,7 @@ export async function POST(req: NextRequest) {
     images: { ...current.images, ...body.images },
     reels: Array.isArray(body.reels) ? body.reels.map((r) => String(r).trim()).filter(Boolean).slice(0, 6) : current.reels,
     contact: { ...current.contact, ...body.contact },
+    links: { ...current.links, ...body.links },
     updatedAt: new Date().toISOString(),
   };
 

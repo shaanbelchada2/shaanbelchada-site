@@ -8,7 +8,7 @@
  * (or if Blob is unreachable).
  */
 import { list } from '@vercel/blob';
-import { site, bios, contact as contactDefaults, instagram } from './content';
+import { site, bios, contact as contactDefaults, instagram, links as linkDefaults } from './content';
 
 export type SiteText = {
   tagline: string;
@@ -37,11 +37,21 @@ export type SiteContact = {
   email: string;
 };
 
+export type SiteLinks = {
+  spotify: string;
+  appleMusic: string;
+  youtube: string;
+  instagram: string;
+  facebook: string;
+  linktree: string;
+};
+
 export type Overrides = {
   text?: Partial<SiteText>;
   images?: Partial<SiteImages>;
   reels?: string[];
   contact?: Partial<SiteContact>;
+  links?: Partial<SiteLinks>;
   updatedAt?: string;
 };
 
@@ -50,8 +60,18 @@ export type SiteContent = {
   images: SiteImages;
   reels: string[];
   contact: SiteContact;
+  links: SiteLinks;
   updatedAt: string | null;
 };
+
+export const LINK_FIELDS: { key: keyof SiteLinks; label: string; placeholder: string }[] = [
+  { key: 'spotify', label: 'Spotify', placeholder: 'https://open.spotify.com/artist/…' },
+  { key: 'appleMusic', label: 'Apple Music', placeholder: 'https://music.apple.com/…' },
+  { key: 'youtube', label: 'YouTube', placeholder: 'https://www.youtube.com/@…' },
+  { key: 'instagram', label: 'Instagram', placeholder: 'https://www.instagram.com/…' },
+  { key: 'facebook', label: 'Facebook', placeholder: 'https://www.facebook.com/…' },
+  { key: 'linktree', label: 'Linktree', placeholder: 'https://linktr.ee/…' },
+];
 
 export const IMAGE_SLOTS: { key: keyof SiteImages; label: string; hint: string }[] = [
   { key: 'heroVocals', label: 'Hero — Vocals panel', hint: 'Tall crop, face in the top third' },
@@ -87,6 +107,7 @@ const DEFAULTS: SiteContent = {
     phone: contactDefaults.phone,
     email: contactDefaults.email,
   },
+  links: { ...linkDefaults },
   updatedAt: null,
 };
 
@@ -128,6 +149,7 @@ export async function getContent(): Promise<SiteContent> {
     images: { ...DEFAULTS.images, ...cleanStrings<SiteImages>(o.images) },
     reels: Array.isArray(o.reels) ? o.reels.filter((r) => typeof r === 'string' && r.includes('instagram.com')) : DEFAULTS.reels,
     contact: { ...DEFAULTS.contact, ...cleanStrings<SiteContact>(o.contact) },
+    links: { ...DEFAULTS.links, ...cleanStrings<SiteLinks>(o.links) },
     updatedAt: o.updatedAt ?? null,
   };
 }

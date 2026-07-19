@@ -25,19 +25,19 @@ export default async function Home() {
     <>
       <Nav />
       <main>
-        <Hero tagline={content.text.tagline} images={content.images} />
+        <Hero tagline={content.text.tagline} images={content.images} links={content.links} />
         <Marquee />
         <About text={content.text} />
-        <Music images={content.images} />
-        <Videos videos={videos} />
+        <Music images={content.images} links={content.links} />
+        <Videos videos={videos} links={content.links} />
         <Instruments />
         <Identity />
-        <InstagramSection reels={content.reels} />
+        <InstagramSection reels={content.reels} links={content.links} />
         <Press />
-        <Connect />
-        <Contact contact={content.contact} />
+        <Connect links={content.links} />
+        <Contact contact={content.contact} links={content.links} />
       </main>
-      <Footer />
+      <Footer links={content.links} />
       <ClientFX />
     </>
   );

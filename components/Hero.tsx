@@ -1,7 +1,7 @@
 import Image from 'next/image';
-import { artist, stats, links } from '@/lib/content';
+import { artist, stats } from '@/lib/content';
 import HeroStage from './HeroStage';
-import type { SiteImages } from '@/lib/cms';
+import type { SiteImages, SiteLinks } from '@/lib/cms';
 
 const STAT_TIPS = [
   'Drums, piano, guitar, bass, synths, vocals — and 14 more',
@@ -10,7 +10,7 @@ const STAT_TIPS = [
   'First place in a national solo-instrumentalist competition',
 ];
 
-export default function Hero({ tagline, images }: { tagline: string; images: SiteImages }) {
+export default function Hero({ tagline, images, links }: { tagline: string; images: SiteImages; links: SiteLinks }) {
   return (
     <header className="hero" id="hero">
       <HeroStage images={images} />

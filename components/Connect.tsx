@@ -1,16 +1,15 @@
-import { links } from '@/lib/content';
 import BrandIcon, { BRAND_COLORS, type Brand } from './BrandIcon';
+import type { SiteLinks } from '@/lib/cms';
 
-const socials: { brand: Brand; p: string; h: string; a: string; href: string }[] = [
-  { brand: 'spotify', p: 'Spotify', h: 'Shaan Belchada', a: 'Stream all releases', href: links.spotify },
-  { brand: 'apple', p: 'Apple Music', h: 'Shaan Belchada', a: 'Listen on Apple Music', href: links.appleMusic },
-  { brand: 'youtube', p: 'YouTube', h: '@ShaanBelchada', a: 'Originals · Covers', href: links.youtube },
-  { brand: 'instagram', p: 'Instagram', h: '@shaanbelchada', a: 'Behind the music · Reels', href: links.instagram },
-  { brand: 'facebook', p: 'Facebook', h: 'Shaan Belchada', a: 'Follow on Facebook', href: links.facebook },
-  { brand: 'linktree', p: 'Linktree', h: '@ShaanBelchada', a: 'All links in one place', href: links.linktree },
-];
-
-export default function Connect() {
+export default function Connect({ links }: { links: SiteLinks }) {
+  const socials: { brand: Brand; p: string; h: string; a: string; href: string }[] = [
+    { brand: 'spotify', p: 'Spotify', h: 'Shaan Belchada', a: 'Stream all releases', href: links.spotify },
+    { brand: 'apple', p: 'Apple Music', h: 'Shaan Belchada', a: 'Listen on Apple Music', href: links.appleMusic },
+    { brand: 'youtube', p: 'YouTube', h: '@ShaanBelchada', a: 'Originals · Covers', href: links.youtube },
+    { brand: 'instagram', p: 'Instagram', h: '@shaanbelchada', a: 'Behind the music · Reels', href: links.instagram },
+    { brand: 'facebook', p: 'Facebook', h: 'Shaan Belchada', a: 'Follow on Facebook', href: links.facebook },
+    { brand: 'linktree', p: 'Linktree', h: '@ShaanBelchada', a: 'All links in one place', href: links.linktree },
+  ];
   return (
     <section id="connect">
       <div className="wrap">

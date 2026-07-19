@@ -1,7 +1,8 @@
 import Image from 'next/image';
-import { artist, links } from '@/lib/content';
+import { artist } from '@/lib/content';
+import type { SiteLinks } from '@/lib/cms';
 
-export default function Footer() {
+export default function Footer({ links }: { links: SiteLinks }) {
   return (
     <footer className="footer">
       <div className="footer-brand">

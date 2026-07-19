@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { pressAssets, links } from '@/lib/content';
+import { pressAssets } from '@/lib/content';
 import { getContent } from '@/lib/cms';
 import AdminPanel from '@/components/AdminPanel';
 
@@ -44,7 +44,7 @@ export default async function AdminDashboard() {
         {/* 06 — DOWNLOADS */}
         <section className="adm-blk">
           <div className="pk-blk-head">
-            <span className="pk-blk-n">06</span>
+            <span className="pk-blk-n">07</span>
             <span className="pk-blk-l">Press Assets · downloads</span>
           </div>
           <div className="adm-assets">
@@ -62,7 +62,7 @@ export default async function AdminDashboard() {
         {/* 07 — QUICK LINKS */}
         <section className="adm-blk">
           <div className="pk-blk-head">
-            <span className="pk-blk-n">07</span>
+            <span className="pk-blk-n">08</span>
             <span className="pk-blk-l">Quick links</span>
           </div>
           <div className="adm-links">
@@ -72,13 +72,13 @@ export default async function AdminDashboard() {
             <a className="pk-btn" href="/press/Shaan-Belchada-Press-Kit.pdf" download>
               Press Kit PDF ↓
             </a>
-            <a className="pk-btn" href={links.spotify} target="_blank" rel="noopener">
+            <a className="pk-btn" href={content.links.spotify} target="_blank" rel="noopener">
               Spotify
             </a>
-            <a className="pk-btn" href={links.youtube} target="_blank" rel="noopener">
+            <a className="pk-btn" href={content.links.youtube} target="_blank" rel="noopener">
               YouTube
             </a>
-            <a className="pk-btn" href={links.instagram} target="_blank" rel="noopener">
+            <a className="pk-btn" href={content.links.instagram} target="_blank" rel="noopener">
               Instagram
             </a>
           </div>

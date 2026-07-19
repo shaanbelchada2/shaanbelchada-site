@@ -1,9 +1,9 @@
 import Image from 'next/image';
-import { releases, links } from '@/lib/content';
+import { releases } from '@/lib/content';
 import BrandIcon from './BrandIcon';
-import type { SiteImages } from '@/lib/cms';
+import type { SiteImages, SiteLinks } from '@/lib/cms';
 
-export default function Music({ images }: { images: SiteImages }) {
+export default function Music({ images, links }: { images: SiteImages; links: SiteLinks }) {
   const coverFor = (slug: string, fallback?: string) =>
     slug === 'echoes-of-the-undiscovered-earth' ? images.coverEchoes : slug === 'the-harrowing' ? images.coverHarrowing : fallback;
   return (

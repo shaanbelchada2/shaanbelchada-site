@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import type { SiteContent, SiteImages } from '@/lib/cms';
-import { IMAGE_SLOTS } from '@/lib/cms';
+import type { SiteContent, SiteImages, SiteLinks } from '@/lib/cms';
+import { IMAGE_SLOTS, LINK_FIELDS } from '@/lib/cms';
 import CopyButton from './CopyButton';
 
 type Status = { kind: 'idle' | 'saving' | 'ok' | 'err'; msg?: string };
@@ -18,6 +18,7 @@ export default function AdminPanel({ content }: { content: SiteContent }) {
   const router = useRouter();
   const [text, setText] = useState(content.text);
   const [contact, setContact] = useState(content.contact);
+  const [linkVals, setLinkVals] = useState<SiteLinks>(content.links);
   const [reels, setReels] = useState<string[]>([...content.reels, '', '', '', '', '', ''].slice(0, 6));
   const [images, setImages] = useState(content.images);
   const [status, setStatus] = useState<Record<string, Status>>({});
@@ -184,10 +185,38 @@ export default function AdminPanel({ content }: { content: SiteContent }) {
         </div>
       </section>
 
-      {/* 05 — CONTACT */}
-      <section className="adm-blk" id="contact">
+      {/* 05 — STREAMING & SOCIAL LINKS */}
+      <section className="adm-blk" id="links">
         <div className="pk-blk-head">
           <span className="pk-blk-n">05</span>
+          <span className="pk-blk-l">Streaming &amp; Social Links</span>
+        </div>
+        <p className="adm-fine" style={{ marginBottom: 14 }}>
+          These power every Spotify / Apple / YouTube / Instagram / Facebook / Linktree button across the site and press
+          kit. Paste the full link (starting with https://).
+        </p>
+        {LINK_FIELDS.map((f) => (
+          <div key={f.key}>
+            <label className="adm-label">{f.label}</label>
+            <input
+              className="adm-input"
+              type="url"
+              placeholder={f.placeholder}
+              value={linkVals[f.key]}
+              onChange={(e) => setLinkVals({ ...linkVals, [f.key]: e.target.value })}
+            />
+          </div>
+        ))}
+        <div className="adm-actions">
+          <button className="btn btn-red" onClick={() => save('links', { links: linkVals })} type="button">Save links</button>
+          <StatusChip s={status.links ?? { kind: 'idle' }} />
+        </div>
+      </section>
+
+      {/* 06 — CONTACT */}
+      <section className="adm-blk" id="contact">
+        <div className="pk-blk-head">
+          <span className="pk-blk-n">06</span>
           <span className="pk-blk-l">Manager Contact</span>
         </div>
         <label className="adm-label">Manager name</label>

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { artist, site, stats, bios, releases, instruments, pillars, genreTags, pressAssets, links, contact } from '@/lib/content';
+import { artist, site, stats, bios, releases, instruments, pillars, genreTags, pressAssets, contact } from '@/lib/content';
 import CopyButton from '@/components/CopyButton';
 import { getContent } from '@/lib/cms';
 import PrintButton from '@/components/PrintButton';
@@ -29,19 +29,21 @@ export const metadata: Metadata = {
   },
 };
 
-const linkRows = [
-  { p: 'Spotify', u: 'open.spotify.com/artist/7kxoDGJDPGkzY9UARliB0R', href: links.spotify },
-  { p: 'Apple Music', u: 'music.apple.com/in/artist/shaan-belchada/1824775401', href: links.appleMusic },
-  { p: 'YouTube', u: 'youtube.com/@ShaanBelchada', href: links.youtube },
-  { p: 'Instagram', u: 'instagram.com/shaanbelchada.official', href: links.instagram },
-  { p: 'Facebook', u: 'facebook.com/shaanbelchada.official', href: links.facebook },
-  { p: 'Linktree', u: 'linktr.ee/ShaanBelchada', href: links.linktree },
-];
+/** Show a link's URL without the scheme, for the display column. */
+const stripScheme = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
 export const revalidate = 3600;
 
 export default async function PressKit() {
   const c = await getContent();
+  const linkRows = [
+    { p: 'Spotify', href: c.links.spotify },
+    { p: 'Apple Music', href: c.links.appleMusic },
+    { p: 'YouTube', href: c.links.youtube },
+    { p: 'Instagram', href: c.links.instagram },
+    { p: 'Facebook', href: c.links.facebook },
+    { p: 'Linktree', href: c.links.linktree },
+  ].map((r) => ({ ...r, u: stripScheme(r.href) }));
   return (
     <>
       <div className="pk-toolbar">
