@@ -85,17 +85,18 @@ export default async function PressKit() {
         </div>
         <div className="pk-cover-body">
           <div className="pk-cover-eyebrow">
-            {artist.city} · Age {artist.age}
+            {artist.city} · Redefining Alternative Metal
           </div>
           <h1 className="hero-name display pk-hero-title">
             Shaan <span className="row2">Belchada</span>
           </h1>
           <p className="pk-cover-tag">
-            Singer-songwriter, IFP award-winning composer, producer and multi-instrumentalist — eleven years behind the kit,
-            twenty-plus instruments, and a sound where alternative rock meets jazz and progressive metal.
+            Singer-songwriter, IFP award-winning composer, producer and multi-instrumentalist redefining the alternative
+            metal scene pouring out of India — pairing smooth vocals and jazz-inflected piano with heavy eight-string
+            guitar arrangements ahead of his 2026 concept album, <em>Words on a Paper</em>.
           </p>
           <p className="pk-cover-roles">
-            Alternative Rock <em>·</em> Jazz <em>·</em> Progressive Metal
+            Alternative Metal <em>·</em> Jazz Piano Elements <em>·</em> 8-String Progressive Metal
           </p>
           <div className="pk-cover-stats">
             {stats.map((s) => (
@@ -129,15 +130,16 @@ export default async function PressKit() {
               <span className="pk-blk-l">Biography</span>
             </div>
             <h2 className="pk-h2 display">
-              Where raw emotion meets <em>musical fearlessness</em>
+              Redefining <em>alternative metal</em> out of India
             </h2>
             <div className="pk-two">
               <div className="pk-text">
                 <p>
-                  Shaan Belchada is a <span className="hl">14-year-old singer-songwriter, composer and multi-instrumentalist</span> from{' '}
-                  {artist.city}. He sat down at a drum kit at the <strong>age of three</strong> and never really stood up — that
-                  first rhythmic obsession has grown into command of <span className="hl">more than twenty instruments</span>,
-                  most of them self-taught through pure curiosity.
+                  Shaan Belchada is a Bengaluru-based <span className="hl">singer-songwriter, award-winning composer and multi-instrumentalist</span>{' '}
+                  who is <span className="hl">redefining the alternative metal scene pouring out of India</span>. Commanding{' '}
+                  <strong>more than twenty instruments</strong>, his arrangements stay uncompromisingly heavy with{' '}
+                  <strong>eight-string guitar riffs</strong> while weaving in <strong>smooth, expressive vocals</strong> and{' '}
+                  <strong>jazz elements heard directly in his piano playing</strong>.
                 </p>
                 <p>
                   Trained in <strong>Western classical piano and drums</strong>, with roots in{' '}
@@ -148,25 +150,26 @@ export default async function PressKit() {
                   largest creativity and culture festival for composing the original track <em>&ldquo;Monster Inside.&rdquo;</em>
                 </p>
                 <p>
-                  His debut album <em>Echoes of the Undiscovered Earth</em> and solo-piano EP <em>The Harrowing</em> introduced
-                  an instrumental voice already fully formed. His 2026 record, <em>Words on a Paper</em>, marks his arrival as a
-                  complete singer-songwriter — <strong>every lyric, melody and part written, performed and produced by Shaan alone.</strong>
+                  Following his debut album <em>Echoes of the Undiscovered Earth</em> and solo-piano EP <em>The Harrowing</em>,
+                  Shaan is <strong>an artist to watch closely</strong>. His upcoming 2026 release <em>Words on a Paper</em>{' '}
+                  unfolds as a boldly creative <strong>concept album</strong> emerging from India —{' '}
+                  <strong>every lyric, vocal, piano passage and heavy guitar arrangement written, performed and produced by Shaan alone.</strong>
                 </p>
                 <div className="pk-quote">&ldquo;{c.text.quote}&rdquo;</div>
               </div>
               <aside className="facts pk-facts">
                 <div className="facts-title">Quick Reference</div>
                 {[
-                  ['Full Name', artist.fullName],
-                  ['Age', `${artist.age} years old`],
+                  ['Artist', artist.fullName],
                   ['Based In', artist.city],
-                  ['Playing Since', `Age ${artist.startedAge} (${artist.yearsPlaying} years)`],
+                  ['Signature Sound', 'Heavy 8-String Metal · Smooth Vocals · Jazz Piano'],
+                  ['Experience', `${artist.yearsPlaying}+ years (drums since age ${artist.startedAge})`],
                   ['Instruments', `${artist.instrumentsCount} and counting`],
                   ['Training', 'Western Classical · Hindustani Classical · Self-taught'],
                   ['Role', 'Singer-Songwriter · Award-Winning Composer · Producer'],
                   ['Recognition', 'National Solo Champion · Award-Winning Composer'],
                   ['IFP Award', 'Winner for Original Song "Monster Inside" (India Film Project)'],
-                  ['Releases', '1 Album · 1 EP · Next album 2026'],
+                  ['Upcoming', 'Words on a Paper (2026 Concept Album to Watch)'],
                 ].map(([k, v]) => (
                   <div className="f-row" key={k}>
                     <span className="f-key">{k}</span>

@@ -47,15 +47,16 @@ const DEFAULTS: SiteContent = {
     hidden: [],
   },
   text: {
-    heroEyebrow: 'Bengaluru, India · Age 14',
+    heroEyebrow: 'Bengaluru, India · Redefining Alternative Metal',
     heroFirst: 'Shaan',
     heroLast: 'Belchada',
     tagline: site.tagline,
     heroCtaPrimary: 'Stream on Spotify',
     heroCtaSecondary: 'Watch',
     heroCtaPress: 'Press Kit',
-    aboutHeading: 'One kid. Twenty instruments. Zero compromises.',
-    quote: 'At fourteen, he plays more than twenty instruments, writes his own songs, and sounds like no one else.',
+    aboutHeading: 'One artist. Twenty instruments. Zero compromises.',
+    quote:
+      'Smooth vocals gliding over heavy eight-string guitar arrangements and jazz-inflected piano — redefining the alternative metal sound pouring out of India.',
     bioShort: bios.short,
     bioFull: bios.full,
     bioCaption: bios.caption,
@@ -65,7 +66,7 @@ const DEFAULTS: SiteContent = {
     musicHeading: 'The music so far',
     instrumentsHeading: 'One player, twenty voices',
     instrumentsIntro:
-      'It began with drums at three. A decade on, Shaan moves between the kit, the keys, six strings and the studio with the same fluency — writing and performing every part of his records himself.',
+      'Commanding over twenty instruments, Shaan builds every arrangement himself — pairing unapologetically heavy eight-string guitar riffs with jazz-inflected piano voicings and smooth, expressive vocals.',
     identityHeading: 'Three pillars. One voice.',
     pressHeading: 'Everything you need, ready to run',
     connectHeading: 'Follow the music',

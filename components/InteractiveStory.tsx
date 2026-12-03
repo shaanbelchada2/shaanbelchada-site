@@ -24,10 +24,10 @@ const CHAPTERS = [
   {
     id: 'sound',
     num: '03',
-    label: 'The Sound',
-    title: 'Alternative rock × Jazz × Prog metal.',
+    label: 'Signature Metal Sound',
+    title: 'Heavy 8-string riffs, jazz piano & smooth vocals.',
     photo: '/images/shoot/hero-2.jpg',
-    copy: 'His debut album Echoes of the Undiscovered Earth and solo-piano EP The Harrowing introduced an instrumental voice already fully formed: cinematic, atmospheric, and harmonically fearless.',
+    copy: 'Staying unapologetically heavy while bringing smooth, emotive vocals and jazz-inflected piano passages into eight-string metal arrangements — redefining the heavy sound pouring out of India.',
   },
   {
     id: 'ifp',
@@ -40,10 +40,10 @@ const CHAPTERS = [
   {
     id: 'next',
     num: '05',
-    label: 'Words on a Paper',
-    title: 'The turn inward — arriving 2026.',
+    label: 'Concept Album · 2026',
+    title: 'Words on a Paper — a concept album to watch.',
     photo: '/images/shoot/hero-1.jpg',
-    copy: 'Every lyric, melody, riff, beat, and vocal written, performed, and produced by Shaan alone. A complete singer-songwriter statement at fourteen.',
+    copy: 'Unfolding as a deeply creative concept album coming out of India, Words on a Paper weaves smooth vocals, jazz piano voicings, and heavy eight-string guitar arrangements — written, performed, and produced entirely by Shaan.',
   },
 ];
 
@@ -76,11 +76,13 @@ export default function InteractiveStory({ text }: { text: SiteText }) {
           </div>
 
           <h2 className="h2 display" data-scrub="up">
-            {text.aboutHeading && text.aboutHeading !== 'One kid. Twenty instruments. Zero compromises.' ? (
+            {text.aboutHeading &&
+            text.aboutHeading !== 'One kid. Twenty instruments. Zero compromises.' &&
+            text.aboutHeading !== 'One artist. Twenty instruments. Zero compromises.' ? (
               text.aboutHeading
             ) : (
               <>
-                Where raw emotion meets <em>musical fearlessness</em>
+                Redefining <em>alternative metal</em> out of India
               </>
             )}
           </h2>
@@ -118,18 +120,20 @@ export default function InteractiveStory({ text }: { text: SiteText }) {
                 ) : (
                   <>
                     <p>
-                      Shaan Belchada sat down at a drum kit at the <strong>age of three</strong> — and never really stood up.
-                      That first rhythmic obsession has grown into command of <span className="hl">more than twenty instruments</span>,
-                      most of them self-taught through pure curiosity.
+                      Shaan Belchada is <span className="hl">redefining the alternative metal scene pouring out of India</span>.
+                      Commanding <strong>more than twenty instruments</strong>, his arrangements stay unapologetically heavy
+                      with <strong>crushing eight-string guitar work</strong> while weaving in{' '}
+                      <span className="hl">smooth, soaring vocals</span> and{' '}
+                      <strong>jazz-inflected piano passages</strong> rarely heard in modern metal.
                     </p>
                     <p>
-                      Trained in <strong>Western classical piano and drums</strong>, with roots in{' '}
+                      Trained in <strong>Western classical piano and drums</strong> with roots in{' '}
                       <strong>Hindustani classical music</strong>, he is both a{' '}
                       <span className="hl">national solo-instrumentalist champion</span> and an{' '}
-                      <span className="hl">award-winning composer</span> — honoured at{' '}
-                      <strong>IFP (India Film Project)</strong>, Asia&apos;s largest creativity and culture festival, for
-                      composing his original song <em>&ldquo;Monster Inside&rdquo;</em> while writing, performing, and
-                      producing every part of his records himself.
+                      <span className="hl">IFP (India Film Project) award-winning composer</span> for{' '}
+                      <em>&ldquo;Monster Inside.&rdquo;</em> Watch out for his upcoming 2026 release{' '}
+                      <strong><em>Words on a Paper</em></strong> — a boldly creative <strong>concept album</strong> emerging
+                      from India, written, performed, and produced entirely solo.
                     </p>
                   </>
                 )}
@@ -139,13 +143,13 @@ export default function InteractiveStory({ text }: { text: SiteText }) {
               <aside className="facts" data-scrub="pop">
                 <div className="facts-title">Quick Reference</div>
                 {[
-                  ['Full Name', artist.fullName],
-                  ['Age', String(artist.age)],
+                  ['Artist', artist.fullName],
                   ['Based In', artist.city],
-                  ['Playing Since', `Age ${artist.startedAge}`],
-                  ['Instruments', `${artist.instrumentsCount} and counting`],
+                  ['Signature Sound', 'Heavy 8-String Metal · Smooth Vocals · Jazz Piano'],
+                  ['Instruments', `${artist.instrumentsCount} (written, played & produced solo)`],
                   ['Recognition', 'National Solo Champion · Award-Winning Composer'],
                   ['IFP Award', 'Winner for Original Song "Monster Inside" (India Film Project)'],
+                  ['Watch Out For', 'Words on a Paper (Upcoming 2026 Concept Album)'],
                 ].map(([k, v]) => (
                   <div className="f-row" key={k}>
                     <span className="f-key">{k}</span>

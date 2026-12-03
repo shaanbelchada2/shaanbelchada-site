@@ -16,12 +16,16 @@ export const metadata: Metadata = {
   description: site.description,
   keywords: [
     'Shaan Belchada',
+    'alternative metal India',
+    'Indian metal scene',
+    'progressive metal India',
     'Bengaluru musician',
     'singer-songwriter India',
     'multi-instrumentalist',
     'progressive metal',
     'jazz',
     'alternative rock',
+    'Monster Inside IFP',
     'Echoes of the Undiscovered Earth',
     'The Harrowing',
     'Words on a Paper',
@@ -33,19 +37,19 @@ export const metadata: Metadata = {
     type: 'profile',
     title: 'Shaan Belchada — Official Website',
     description:
-      '14-year-old singer-songwriter, composer & multi-instrumentalist from Bengaluru. Alternative rock × jazz × progressive metal — every note by one artist.',
+      'Redefining the alternative metal scene pouring out of India with smooth vocals, jazz piano voicings & heavy eight-string guitar arrangements. Watch out for his upcoming 2026 concept album Words on a Paper.',
     url: site.url,
     siteName: 'Shaan Belchada',
     // Absolute host so link previews resolve even before the custom domain is
     // connected (the vercel.app URL keeps serving the image afterwards too).
-    images: [{ url: `${site.shareBase}/og.jpg`, width: 1200, height: 630, alt: 'Shaan Belchada — singer-songwriter, composer & multi-instrumentalist' }],
+    images: [{ url: `${site.shareBase}/og.jpg`, width: 1200, height: 630, alt: 'Shaan Belchada — redefining alternative metal out of India' }],
     locale: 'en_IN',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Shaan Belchada — Official Website',
     description:
-      '14-year-old singer-songwriter & multi-instrumentalist. Alternative rock × jazz × progressive metal.',
+      'Smooth vocals, jazz piano elements & heavy 8-string guitar arrangements redefining alternative metal out of India. Upcoming concept album: Words on a Paper.',
     images: [`${site.shareBase}/og.jpg`],
   },
   robots: { index: true, follow: true },

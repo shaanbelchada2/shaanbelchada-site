@@ -21,9 +21,10 @@ export const site = {
   // before AND after the custom domain is connected. Update to the custom
   // domain once shaanbelchada.com is live if desired (optional — vercel.app persists).
   shareBase: 'https://shaanbelchada.com',
-  tagline: 'Every lyric. Every riff. Every beat. One artist.',
+  tagline:
+    'Smooth vocals, jazz-inflected piano, and crushing eight-string riffs — redefining the alternative metal sound pouring out of India.',
   description:
-    'Official website of Shaan Belchada — a 14-year-old singer-songwriter, IFP award-winning composer, producer and multi-instrumentalist from Bengaluru, India. National solo champion fusing alternative rock, jazz and progressive metal.',
+    'Official website of Shaan Belchada — singer-songwriter, IFP award-winning composer, producer and multi-instrumentalist redefining the alternative metal scene in India with smooth vocals, jazz piano voicings and heavy eight-string guitar arrangements. Watch out for his upcoming concept album Words on a Paper.',
 };
 
 export const artist = {
@@ -34,7 +35,7 @@ export const artist = {
   cityShort: 'Bengaluru',
   label: '',
   roles: ['Singer-Songwriter', 'Award-Winning Composer', 'Producer', 'Multi-Instrumentalist'],
-  genres: ['Alternative Rock', 'Jazz', 'Progressive Metal', 'Singer-Songwriter'],
+  genres: ['Alternative Metal', 'Progressive Metal', 'Jazz', 'Alternative Rock'],
   instrumentsCount: '20+',
   yearsPlaying: 11,
   startedAge: 3,
@@ -138,41 +139,41 @@ export const releases: Release[] = [
   {
     title: 'Words on a Paper',
     slug: 'words-on-a-paper',
-    kind: 'Second Album',
+    kind: 'Concept Album',
     year: '2026',
     date: 'Coming 2026',
     status: 'coming',
-    badge: 'Coming 2026',
-    desc: "Shaan's most personal record yet, and his first as a singer-songwriter — every lyric, melody, riff, beat and vocal written and performed entirely by him. A complete artist statement at fourteen. One artist. One vision. No compromises.",
+    badge: 'Concept Album · 2026',
+    desc: 'An ambitious, deeply creative concept album coming out of India — pairing smooth, expressive vocals with jazz-inflected piano passages and unapologetically heavy eight-string guitar arrangements. Every lyric, melody, riff, beat and harmony written, performed and produced entirely by Shaan. A landmark upcoming release to watch out for.',
   },
 ];
 
 /** The 8 instrument tiles. `tip` shows on hover / spotlight. */
 export const instruments = [
-  { idx: 'Where it began', name: 'Drums', sub: 'Since age 3', hot: true, tip: 'His first and forever instrument — sat down at the kit at age 3 and never stood up.' },
-  { idx: '02', name: 'Piano & Keys', sub: 'Classical & Jazz', tip: 'Formally trained in Western classical piano — fusing rich jazz harmony with cinematic composition.' },
-  { idx: '03', name: 'Eight-String Guitar', sub: '8-string · Riffs & leads', tip: 'Extended-range eight-string riffs and soaring leads with a progressive-metal edge.' },
-  { idx: '04', name: 'Bass', sub: '5-string low end', tip: 'Five-string groove that locks the low end to the drums he grew up playing.' },
-  { idx: '05', name: 'Violin & Strings', sub: 'Bowed & acoustic', tip: 'Expressive bowed melodies and layered string textures recorded in-house.' },
-  { idx: '06', name: 'Vocals', sub: 'Lead & harmony', tip: 'Lead and stacked harmonies — the voice at the centre of Words on a Paper.' },
-  { idx: '07', name: 'Synthesizers', sub: 'Sound design', tip: 'Atmospheric sound design and analog-inspired textures — the studio itself as an instrument.' },
-  { idx: 'The rest', name: '& 14 more', sub: 'Producer · Multi-instrumentalist', hot: true, tip: 'Writes, performs and produces every part himself — self-taught by ear across more than twenty instruments.' },
+  { idx: 'Where it began', name: 'Drums', sub: 'Since age 3', hot: true, tip: 'His first and forever instrument — sat down at the kit at age 3 and built the rhythmic engine behind his heavy arrangements.' },
+  { idx: '02', name: 'Piano & Keys', sub: 'Classical & Jazz Voicings', tip: 'Where his jazz sensibility shines — rich chord extensions and expressive piano passages woven straight into heavy metal arrangements.' },
+  { idx: '03', name: 'Eight-String Guitar', sub: 'Heavy 8-String Riffs', tip: 'Unapologetically heavy eight-string guitar arrangements, low-tuned riffs, and soaring leads that anchor his modern metal sound.' },
+  { idx: '04', name: 'Bass', sub: '5-string low end', tip: 'Five-string low-end weight locked tightly to complex drum grooves and extended-range guitar riffs.' },
+  { idx: '05', name: 'Violin & Strings', sub: 'Bowed & cinematic', tip: 'Expressive bowed melodies and layered string textures adding cinematic scale to his concept writing.' },
+  { idx: '06', name: 'Vocals', sub: 'Smooth & Soaring', tip: 'Smooth, emotive vocals gliding across heavy metal arrangements — bringing striking melodic clarity to crushing instrumentation.' },
+  { idx: '07', name: 'Synthesizers', sub: 'Sound design', tip: 'Atmospheric sound design and dark textures shaping the world of his upcoming concept album.' },
+  { idx: 'The rest', name: '& 14 more', sub: 'Producer · Multi-instrumentalist', hot: true, tip: 'Writes, performs and produces every layer himself across more than twenty instruments.' },
 ];
 
 /** The three-pillar artistic identity. */
 export const pillars = [
-  { n: 'I.', t: 'Alternative Rock', s: 'the nerve', p: 'The emotional gut-punch — raw, direct and unguarded. The voice of the songs and the spirit of the writing.' },
-  { n: 'II.', t: 'Jazz', s: 'the brain', p: 'Harmonic intelligence — dense chords, adventurous changes and a taste for tension and release learned at the piano.' },
-  { n: 'III.', t: 'Progressive Metal', s: 'the engine', p: "Technical ferocity and precision — a drummer's soul at the centre of it all, driving arrangements that never sit still." },
+  { n: 'I.', t: 'Alternative Metal', s: 'the weight', p: 'Staying true to heavy metal — crushing eight-string guitar arrangements balanced with smooth, commanding vocals that redefine the sound pouring out of India.' },
+  { n: 'II.', t: 'Jazz Piano', s: 'the harmony', p: 'Sophisticated jazz elements heard directly in his piano playing — lush voicings and unexpected harmonic turns inside heavy arrangements.' },
+  { n: 'III.', t: 'Concept Vision', s: 'the narrative', p: 'Cinematic world-building and progressive precision culminating in Words on a Paper — a boldly creative concept album emerging from India.' },
 ];
 
 export const genreTags = [
-  { t: 'Alternative Rock', hot: true },
-  { t: 'Jazz', hot: true },
+  { t: 'Alternative Metal', hot: true },
   { t: 'Progressive Metal', hot: true },
-  { t: 'Singer-Songwriter' },
-  { t: 'Indie Rock' },
-  { t: 'Art Rock' },
+  { t: 'Jazz Piano Elements', hot: true },
+  { t: '8-String Heavy Guitar' },
+  { t: 'Concept Album' },
+  { t: 'Alternative Rock' },
   { t: 'Western Classical' },
   { t: 'Hindustani Classical' },
 ];
@@ -180,11 +181,11 @@ export const genreTags = [
 /** Approved, copy-paste press bios. */
 export const bios = {
   short:
-    'Shaan Belchada is a 14-year-old singer-songwriter, IFP award-winning composer and multi-instrumentalist from Bengaluru, India — a national solo champion honoured at India Film Project (Asia’s largest creativity festival) for his original song “Monster Inside,” fusing alternative rock, jazz and progressive metal ahead of his 2026 vocal album Words on a Paper.',
+    'Shaan Belchada is a Bengaluru-based singer-songwriter, IFP award-winning composer and multi-instrumentalist redefining the alternative metal scene pouring out of India — blending smooth vocals, jazz-inflected piano and heavy eight-string guitar arrangements ahead of his upcoming 2026 concept album, Words on a Paper.',
   full:
-    'Shaan Belchada is a 14-year-old singer-songwriter, award-winning composer and multi-instrumentalist from Bengaluru, India, who began playing drums at the age of three and has since mastered more than twenty instruments. Both a national solo-instrumentalist champion and an IFP (India Film Project) award winner — honoured at Asia’s largest creativity and culture festival for composing the original track “Monster Inside” — he is trained in Western classical piano and drums with roots in Hindustani classical music, writing, performing and producing his own music across alternative rock, jazz and progressive metal. Following his instrumental debut album Echoes of the Undiscovered Earth and solo-piano EP The Harrowing (both 2025), his 2026 album Words on a Paper marks his arrival as a complete self-contained singer-songwriter.',
+    'Shaan Belchada is a singer-songwriter, award-winning composer, producer and multi-instrumentalist from Bengaluru who is redefining the alternative and progressive metal scene pouring out of India. Commanding more than twenty instruments, Shaan stays uncompromisingly heavy with crushing eight-string guitar arrangements while weaving smooth, expressive vocals and rich jazz piano voicings straight into modern metal songcraft. Both a national solo-instrumentalist champion and an IFP (India Film Project) award winner — honoured at Asia’s largest creativity and culture festival for his original composition “Monster Inside” — he writes, performs and produces every part of his music himself. Following his debut album Echoes of the Undiscovered Earth and solo-piano EP The Harrowing (2025), his upcoming 2026 release Words on a Paper unfolds as an ambitious, deeply creative concept album — making him one of the standout artists to watch out of India.',
   caption:
-    'Shaan Belchada — 14-year-old singer-songwriter, IFP award-winning composer (“Monster Inside”) & national solo champion from Bengaluru. 20+ instruments · Alternative rock × jazz × progressive metal. New album Words on a Paper coming 2026.',
+    'Shaan Belchada — redefining the alternative metal scene in India with smooth vocals, jazz piano elements & heavy 8-string guitar arrangements. IFP award-winning composer (“Monster Inside”) · Watch out for his upcoming 2026 concept album Words on a Paper.',
 };
 
 /** Downloadable / linked press assets. */
