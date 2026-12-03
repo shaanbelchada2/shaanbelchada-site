@@ -60,11 +60,12 @@ export default async function AdminDashboard() {
           </div>
           <div className="adm-assets">
             {pressAssets.map((a) => (
-              <a className="achip adm-chip" key={a.name} href={a.file} download>
-                <span className="achip-name">
-                  {a.name} <span>↓</span>
-                </span>
-                <span className="achip-spec">{a.spec}</span>
+              <a className="epk-dl-chip" key={a.name} href={a.file} download>
+                <div>
+                  <b>{a.name}</b>
+                  <span>{a.spec}</span>
+                </div>
+                <i>↓</i>
               </a>
             ))}
           </div>

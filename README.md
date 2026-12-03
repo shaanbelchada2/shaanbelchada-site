@@ -1,75 +1,61 @@
-# Shaan Belchada — Official Website & Press Kit
+# Shaan Belchada — Official Website & Electronic Press Kit
 
-Live: **https://shaanbelchada.com** · Fallback: https://shaanbelchada.vercel.app
-
-Next.js 15 (App Router) + TypeScript, deployed on Vercel. Managed by Jason Zac
-on behalf of the artist; the family/team edits day-to-day content through the
-built-in admin — no code required.
+Next.js 15 (App Router) + TypeScript website, `/photos` gallery, `/press-kit` + print-ready PDF, and built-in `/admin` studio customizer.
 
 ---
 
-## Who does what
-
-- **Family / team** → edit text, photos, Instagram reels and contact details at
-  **/admin** (see below). Changes go live in seconds. They never touch code.
-- **Us (Jason)** → own the GitHub repo + Vercel project, ship code/design changes,
-  keep it running.
-
-## The admin CMS
-
-- URL: **https://shaanbelchada.com/admin**
-- Login: username `shaanteam` (password stored in Vercel env `ADMIN_PASSWORD`).
-- Editable live: hero tagline, About paragraphs + pull quote, the three press
-  bios, all six images (3 hero panels, 2 covers, press photo), up to 6 Instagram
-  reels, and the manager contact. Saves write to Vercel Blob and revalidate the
-  site instantly.
-- To change the password/username: update `ADMIN_PASSWORD` / `ADMIN_USERNAME` in
-  Vercel → Project → Settings → Environment Variables, then redeploy.
-
-## Deploying
-
-**GitHub is the source of truth. Push to `main` → Vercel auto-deploys to production.**
+## Quick Start (Local or AWS Server)
 
 ```bash
-git add -A && git commit -m "…" && git push
-# Vercel builds from GitHub and promotes to shaanbelchada.com automatically
-```
+git clone https://github.com/shaanbelchada2/shaanbelchada-site.git
+cd shaanbelchada-site
 
-Manual deploy (fallback): `vercel --prod --yes` from this folder.
-
-## Local development
-
-```bash
+# 1. Install dependencies
 npm install
-vercel env pull .env.local   # pulls ADMIN_* + BLOB_READ_WRITE_TOKEN (do NOT commit)
-npm run dev                  # http://localhost:3000
+
+# 2. Configure admin credentials (.env.local is gitignored)
+cp .env.example .env.local
+# Edit .env.local and set ADMIN_USERNAME and ADMIN_PASSWORD
+
+# 3. Build & start production server (port 3000)
+npm run build
+npm run start
 ```
 
-`.env.local` is gitignored and must never be committed.
+For local development with hot reload:
 
-## Editing site content in code
+```bash
+npm run dev
+```
 
-Everything is data-driven from **`lib/content.ts`** (the code defaults) — age,
-release list, links, instruments, genres, bios. The CMS in `lib/cms.ts` layers
-team overrides (stored in Vercel Blob) on top of these defaults at runtime.
+---
 
-- Bump the artist's age → `artist.age`
-- New release → add to `releases[]`
-- New/changed links → `links`
+## Hosting on AWS
 
-## Infrastructure (all under Jason's accounts)
+### Option A — AWS EC2 / Lightsail (Node.js + PM2)
+1. Install Node.js 20+ LTS on your instance.
+2. Clone the repository, copy `.env.example` to `.env.local`, and set `ADMIN_USERNAME` + `ADMIN_PASSWORD`.
+3. Build and run under PM2:
+   ```bash
+   npm ci
+   npm run build
+   npx pm2 start npm --name "shaanbelchada" -- start
+   npx pm2 save
+   ```
+4. Point Nginx / Caddy or an AWS Application Load Balancer (HTTPS 443) to `http://127.0.0.1:3000`.
+   - Edits and uploads made in `/admin` automatically persist on disk in `.local-cms.json` and `public/uploads/`.
 
-| Piece | Where |
-|---|---|
-| Code | GitHub `jasonzacmusic/shaanbelchada` (private) |
-| Hosting | Vercel `jasonzacmusics-projects/shaanbelchada` |
-| Domain | `shaanbelchada.com` (registrar: name.com, owned by the family) → points to Vercel |
-| CMS storage | Vercel Blob store `shaan-content` |
-| Live data | YouTube feed pulled from channel RSS hourly (no API key) |
+### Option B — AWS Amplify Hosting (Managed Next.js SSR)
+1. Open **AWS Amplify Console** → **Create new app** → connect **GitHub** → select `shaanbelchada2/shaanbelchada-site` (`main` branch).
+2. Amplify automatically detects **Next.js — SSR**.
+3. Under **Environment variables**, add `ADMIN_USERNAME` and `ADMIN_PASSWORD`.
+4. Save and deploy, then attach your custom domain (`shaanbelchada.com`) under **Hosting → Custom domains**.
 
-## Key facts / gotchas
+---
 
-- Album covers **must** keep `height: auto` in CSS — `next/image` emits a fixed
-  `height` attribute that otherwise overrides `aspect-ratio` and stretches them.
-- OG image URL is absolute (`site.shareBase`) so social previews resolve.
-- Next pinned ≥ 15.5.20 (earlier 15.1.x/15.5.4 had CVE-2025-66478).
+## Key Routes
+- `/` — Official Website (Hero, Story & Instruments, Discography, Videos, Press Showcase, Contact)
+- `/photos` — Curated Photography Gallery by Instrument
+- `/press-kit` — Official Electronic Press Kit
+- `/press/Shaan-Belchada-Press-Kit.pdf` — Print-ready 6-page A4 Press Kit PDF
+- `/admin` — Live Theme, Layout, Text, Discography & Gallery Customizer

@@ -20,7 +20,7 @@ export const site = {
   // Stable host used for absolute asset URLs (OG image) so social previews work
   // before AND after the custom domain is connected. Update to the custom
   // domain once shaanbelchada.com is live if desired (optional — vercel.app persists).
-  shareBase: 'https://shaanbelchada.vercel.app',
+  shareBase: 'https://shaanbelchada.com',
   tagline: 'Every lyric. Every riff. Every beat. One artist.',
   description:
     'Official website of Shaan Belchada — a 14-year-old singer-songwriter, composer, producer and multi-instrumentalist from Bengaluru, India. Alternative rock, jazz and progressive metal, every note by one artist.',

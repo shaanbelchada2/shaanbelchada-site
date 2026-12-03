@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { ADMIN_COOKIE, isAuthed } from '@/lib/adminAuth';
+import { ADMIN_COOKIE, buildPublicUrl, isAuthed } from '@/lib/adminAuth';
 
 /** Gate /admin behind the team username + password (env: ADMIN_USERNAME / ADMIN_PASSWORD). */
 export async function middleware(req: NextRequest) {
@@ -14,10 +14,7 @@ export async function middleware(req: NextRequest) {
     if (pathname.startsWith('/api/')) {
       return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
     }
-    const url = req.nextUrl.clone();
-    url.pathname = '/admin/login';
-    url.search = '';
-    return NextResponse.redirect(url);
+    return NextResponse.redirect(buildPublicUrl(req, '/admin/login'));
   }
   return NextResponse.next();
 }

@@ -19,3 +19,25 @@ export async function isAuthed(cookieValue: string | undefined): Promise<boolean
   const expected = await adminToken();
   return !!expected && cookieValue === expected;
 }
+
+export function isHttpsRequest(req: Request): boolean {
+  const proto = req.headers.get('x-forwarded-proto');
+  if (proto) return proto.split(',')[0].trim() === 'https';
+  try {
+    return new URL(req.url).protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
+export function buildPublicUrl(req: Request, pathname: string, search = ''): URL {
+  const host = req.headers.get('x-forwarded-host') || req.headers.get('host');
+  const proto = isHttpsRequest(req) ? 'https' : 'http';
+  if (host) {
+    return new URL(`${pathname}${search}`, `${proto}://${host}`);
+  }
+  const u = new URL(req.url);
+  u.pathname = pathname;
+  u.search = search;
+  return u;
+}
