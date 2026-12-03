@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import type {
   EditableRelease,
+  HeroMotion,
+  HeroMotionStyle,
   ImageFrame,
   PhotoCategory,
   SectionId,
@@ -13,7 +15,7 @@ import type {
   SiteLinks,
   SiteTheme,
 } from '@/lib/cmsTypes';
-import { ALL_SECTIONS, DEFAULT_FRAME, IMAGE_SLOTS, LINK_FIELDS, THEME_PRESETS } from '@/lib/cmsTypes';
+import { ALL_SECTIONS, DEFAULT_FRAME, DEFAULT_HERO_MOTION, IMAGE_SLOTS, LINK_FIELDS, THEME_PRESETS } from '@/lib/cmsTypes';
 import CopyButton from './CopyButton';
 
 type Status = { kind: 'idle' | 'saving' | 'ok' | 'err'; msg?: string };
@@ -68,13 +70,108 @@ function FrameControls({
   );
 }
 
+const MOTION_STYLES: { id: HeroMotionStyle; label: string }[] = [
+  { id: 'ken-burns', label: 'Zoom & Gentle Pan' },
+  { id: 'zoom-pulse', label: 'Zoom In / Out' },
+  { id: 'pan-drift', label: 'Floating Drift' },
+  { id: 'none', label: 'Static (Off)' },
+];
+
+function HeroMotionControls({
+  motion,
+  onChange,
+}: {
+  motion: HeroMotion;
+  onChange: (next: HeroMotion) => void;
+}) {
+  return (
+    <div className="adm-frame-box" style={{ marginTop: 10, padding: '14px 16px', background: 'var(--panel)', borderRadius: 12, border: '1px solid var(--line)' }}>
+      <div className="adm-label-row" style={{ marginBottom: 6 }}>
+        <span className="adm-label" style={{ margin: 0 }}>Hero Image Animation (Zoom &amp; Movement)</span>
+        <button
+          type="button"
+          className="pk-btn"
+          style={{ padding: '4px 10px', fontSize: 9.5 }}
+          onClick={() => onChange({ ...DEFAULT_HERO_MOTION })}
+        >
+          Reset Default
+        </button>
+      </div>
+      <div className="adm-actions" style={{ marginTop: 4, marginBottom: 10, gap: 8 }}>
+        {MOTION_STYLES.map((m) => (
+          <button
+            key={m.id}
+            type="button"
+            className={`pk-btn${motion.style === m.id ? ' red' : ''}`}
+            onClick={() => onChange({ ...motion, style: m.id })}
+          >
+            {m.label}
+          </button>
+        ))}
+      </div>
+      {motion.style !== 'none' && (
+        <div className="adm-two-col" style={{ gap: 12 }}>
+          <label className="adm-color-item">
+            <span>Zoom In / Out ({motion.zoomAmount}%)</span>
+            <input
+              type="range"
+              min={2}
+              max={18}
+              step={1}
+              value={motion.zoomAmount}
+              style={{ accentColor: 'var(--red-hot)' }}
+              onChange={(e) => onChange({ ...motion, zoomAmount: Number(e.target.value) })}
+            />
+          </label>
+          <label className="adm-color-item">
+            <span>Movement Drift ({motion.panAmount}px)</span>
+            <input
+              type="range"
+              min={0}
+              max={36}
+              step={2}
+              value={motion.panAmount}
+              style={{ accentColor: 'var(--red-hot)' }}
+              onChange={(e) => onChange({ ...motion, panAmount: Number(e.target.value) })}
+            />
+          </label>
+          <label className="adm-color-item">
+            <span>Zoom / Drift Speed ({motion.cycleSec}s)</span>
+            <input
+              type="range"
+              min={5}
+              max={22}
+              step={1}
+              value={motion.cycleSec}
+              style={{ accentColor: 'var(--red-hot)' }}
+              onChange={(e) => onChange({ ...motion, cycleSec: Number(e.target.value) })}
+            />
+          </label>
+          <label className="adm-color-item">
+            <span>Slide Change Every ({motion.slideIntervalSec}s)</span>
+            <input
+              type="range"
+              min={3}
+              max={12}
+              step={0.5}
+              value={motion.slideIntervalSec}
+              style={{ accentColor: 'var(--red-hot)' }}
+              onChange={(e) => onChange({ ...motion, slideIntervalSec: Number(e.target.value) })}
+            />
+          </label>
+        </div>
+      )}
+    </div>
+  );
+}
+
 const TABS: { id: TabId; label: string }[] = [
   { id: 'theme', label: 'Theme & Colors' },
   { id: 'layout', label: 'Layout & Sections' },
   { id: 'copy', label: 'All Text' },
   { id: 'albums', label: 'Albums & Covers' },
   { id: 'photos', label: 'Photo Gallery' },
-  { id: 'images', label: 'Site Images' },
+  { id: 'images', label: 'Hero & Images' },
   { id: 'social', label: 'Reels & Links' },
   { id: 'press', label: 'Press & Contact' },
 ];
@@ -87,6 +184,7 @@ export default function AdminPanel({ content }: { content: SiteContent }) {
   const [viewport, setViewport] = useState<'desktop' | 'mobile'>('desktop');
   const [scale, setScale] = useState(1);
   const [theme, setTheme] = useState<SiteTheme>(content.theme);
+  const [heroMotion, setHeroMotion] = useState<HeroMotion>(content.heroMotion ?? DEFAULT_HERO_MOTION);
   const [layout, setLayout] = useState<SiteLayout>(content.layout);
   const [text, setText] = useState(content.text);
   const [releases, setReleases] = useState<EditableRelease[]>(content.releases);
@@ -362,9 +460,13 @@ export default function AdminPanel({ content }: { content: SiteContent }) {
                 </button>
               </div>
 
+              <div style={{ marginTop: 18 }}>
+                <HeroMotionControls motion={heroMotion} onChange={setHeroMotion} />
+              </div>
+
               <div className="adm-actions">
-                <button className="btn btn-red" onClick={() => save('theme', { theme })} type="button">
-                  Publish Theme
+                <button className="btn btn-red" onClick={() => save('theme', { theme, heroMotion })} type="button">
+                  Publish Theme &amp; Motion
                 </button>
                 <StatusChip s={status.theme ?? { kind: 'idle' }} />
               </div>
@@ -680,8 +782,17 @@ export default function AdminPanel({ content }: { content: SiteContent }) {
             <section className="adm-blk">
               <div className="pk-blk-head">
                 <span className="pk-blk-n">05</span>
-                <span className="pk-blk-l">All Site Pictures · upload to replace</span>
+                <span className="pk-blk-l">Hero Motion &amp; Site Pictures</span>
               </div>
+
+              <HeroMotionControls motion={heroMotion} onChange={setHeroMotion} />
+              <div className="adm-actions" style={{ marginBottom: 22 }}>
+                <button className="btn btn-red" onClick={() => save('heroMotion', { heroMotion })} type="button">
+                  Save Hero Motion
+                </button>
+                <StatusChip s={status.heroMotion ?? { kind: 'idle' }} />
+              </div>
+
               <div className="adm-imgs">
                 {IMAGE_SLOTS.map((slot) => {
                   const fr = imageFrames[slot.key] ?? DEFAULT_FRAME;

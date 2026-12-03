@@ -17,7 +17,9 @@ import {
 } from './content';
 import {
   ALL_SECTIONS,
+  DEFAULT_HERO_MOTION,
   THEME_PRESETS,
+  type HeroMotionStyle,
   type Overrides,
   type SectionId,
   type SiteContact,
@@ -36,6 +38,9 @@ const DEFAULTS: SiteContent = {
   theme: {
     preset: 'obsidian',
     ...THEME_PRESETS.obsidian,
+  },
+  heroMotion: {
+    ...DEFAULT_HERO_MOTION,
   },
   layout: {
     order: ['about', 'music', 'videos', 'instruments', 'identity', 'instagram', 'press', 'connect', 'contact'],
@@ -68,6 +73,10 @@ const DEFAULTS: SiteContent = {
     footerNote: 'Official Website & Electronic Press Kit · Bengaluru, India',
   },
   images: {
+    heroSlide1: '/images/shoot/hero-1.jpg',
+    heroSlide2: '/images/shoot/hero-2.jpg',
+    heroSlide3: '/images/shoot/hero-3.jpg',
+    heroSlide4: '/images/shoot/hero-4.jpg',
     heroVocals: '/images/hero-vocals.jpg',
     heroKeys: '/images/hero-keys.jpg',
     heroDrums: '/images/hero-drums.jpg',
@@ -227,11 +236,23 @@ export async function getContent(): Promise<SiteContent> {
     : [];
   const missingSections = ALL_SECTIONS.map((s) => s.id).filter((id) => !validOrder.includes(id));
 
+  const validMotionStyles: HeroMotionStyle[] = ['ken-burns', 'zoom-pulse', 'pan-drift', 'none'];
+  const hm = o.heroMotion;
+  const clampNum = (val: unknown, min: number, max: number, fallback: number) =>
+    typeof val === 'number' && Number.isFinite(val) ? Math.min(max, Math.max(min, val)) : fallback;
+
   return {
     theme: {
       ...DEFAULTS.theme,
       ...cleanStrings<SiteTheme>(o.theme),
       radius: o.theme?.radius === 'apple' || o.theme?.radius === 'sharp' ? o.theme.radius : DEFAULTS.theme.radius,
+    },
+    heroMotion: {
+      style: hm?.style && validMotionStyles.includes(hm.style) ? hm.style : DEFAULTS.heroMotion.style,
+      zoomAmount: clampNum(hm?.zoomAmount, 0, 25, DEFAULTS.heroMotion.zoomAmount),
+      panAmount: clampNum(hm?.panAmount, 0, 50, DEFAULTS.heroMotion.panAmount),
+      cycleSec: clampNum(hm?.cycleSec, 3, 30, DEFAULTS.heroMotion.cycleSec),
+      slideIntervalSec: clampNum(hm?.slideIntervalSec, 2.5, 20, DEFAULTS.heroMotion.slideIntervalSec),
     },
     layout: {
       order: validOrder.length ? [...validOrder, ...missingSections] : DEFAULTS.layout.order,

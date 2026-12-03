@@ -172,6 +172,10 @@ export type SiteText = {
 };
 
 export type SiteImages = {
+  heroSlide1: string;
+  heroSlide2: string;
+  heroSlide3: string;
+  heroSlide4: string;
   heroVocals: string;
   heroKeys: string;
   heroDrums: string;
@@ -179,6 +183,24 @@ export type SiteImages = {
   coverHarrowing: string;
   coverWordsOnPaper: string;
   pressPhoto: string;
+};
+
+export type HeroMotionStyle = 'ken-burns' | 'zoom-pulse' | 'pan-drift' | 'none';
+
+export type HeroMotion = {
+  style: HeroMotionStyle;
+  zoomAmount: number;
+  panAmount: number;
+  cycleSec: number;
+  slideIntervalSec: number;
+};
+
+export const DEFAULT_HERO_MOTION: HeroMotion = {
+  style: 'ken-burns',
+  zoomAmount: 7,
+  panAmount: 14,
+  cycleSec: 10,
+  slideIntervalSec: 5.5,
 };
 
 export type SiteContact = {
@@ -228,6 +250,7 @@ export type PhotoCategory = {
 
 export type Overrides = {
   theme?: Partial<SiteTheme>;
+  heroMotion?: Partial<HeroMotion>;
   layout?: Partial<SiteLayout>;
   text?: Partial<SiteText>;
   images?: Partial<SiteImages>;
@@ -242,6 +265,7 @@ export type Overrides = {
 
 export type SiteContent = {
   theme: SiteTheme;
+  heroMotion: HeroMotion;
   layout: SiteLayout;
   text: SiteText;
   images: SiteImages;
@@ -264,9 +288,10 @@ export const LINK_FIELDS: { key: keyof SiteLinks; label: string; placeholder: st
 ];
 
 export const IMAGE_SLOTS: { key: keyof SiteImages; label: string; hint: string }[] = [
-  { key: 'heroVocals', label: 'Hero — Vocals panel', hint: 'Tall crop, face in the top third' },
-  { key: 'heroKeys', label: 'Hero — Piano panel', hint: 'Tall crop, face in the top third' },
-  { key: 'heroDrums', label: 'Hero — Drums panel', hint: 'Tall crop, face in the top third' },
+  { key: 'heroSlide1', label: 'Hero Slide 1 — Silhouette', hint: 'Wide hero backdrop (Slide 1)' },
+  { key: 'heroSlide2', label: 'Hero Slide 2 — Eight-String', hint: 'Wide hero backdrop (Slide 2)' },
+  { key: 'heroSlide3', label: 'Hero Slide 3 — Drums', hint: 'Wide hero backdrop (Slide 3)' },
+  { key: 'heroSlide4', label: 'Hero Slide 4 — Bass', hint: 'Wide hero backdrop (Slide 4)' },
   { key: 'coverEchoes', label: 'Cover — Echoes of the Undiscovered Earth', hint: 'Square album art' },
   { key: 'coverHarrowing', label: 'Cover — The Harrowing', hint: 'Square EP art' },
   { key: 'coverWordsOnPaper', label: 'Cover — Words on a Paper', hint: 'Square album art (optional)' },

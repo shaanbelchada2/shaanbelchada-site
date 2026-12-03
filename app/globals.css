@@ -1162,11 +1162,71 @@ html.has-custom-cursor .c-ring {
   transition: transform 0.35s cubic-bezier(.2,.8,.2,1);
 }
 .cinema-layer {
-  position: absolute; inset: 0; opacity: 0; transform: scale(1.06);
-  transition: opacity 0.9s cubic-bezier(.22,.61,.36,1), transform 1.4s cubic-bezier(.22,.61,.36,1);
+  position: absolute; inset: 0; opacity: 0;
+  transition: opacity 1.05s cubic-bezier(.22,.61,.36,1);
 }
-.cinema-layer.active { opacity: 1; transform: scale(1.01); }
+.cinema-layer.active { opacity: 1; }
+.cinema-motion-frame {
+  position: absolute; inset: 0;
+  will-change: transform;
+  transform-origin: 50% 42%;
+}
 .cinema-layer img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.cinema-stage[data-hero-motion='ken-burns'] .cinema-motion-frame[data-dir='in'] {
+  animation: heroKbIn var(--kb-dur, 10s) ease-in-out infinite alternate;
+}
+.cinema-stage[data-hero-motion='ken-burns'] .cinema-motion-frame[data-dir='out'] {
+  animation: heroKbOut var(--kb-dur, 10s) ease-in-out infinite alternate;
+}
+.cinema-stage[data-hero-motion='zoom-pulse'] .cinema-motion-frame[data-dir='in'] {
+  animation: heroZoomIn var(--kb-dur, 10s) ease-in-out infinite alternate;
+}
+.cinema-stage[data-hero-motion='zoom-pulse'] .cinema-motion-frame[data-dir='out'] {
+  animation: heroZoomOut var(--kb-dur, 10s) ease-in-out infinite alternate;
+}
+.cinema-stage[data-hero-motion='pan-drift'] .cinema-motion-frame[data-dir='in'] {
+  animation: heroDriftIn var(--kb-dur, 10s) ease-in-out infinite alternate;
+}
+.cinema-stage[data-hero-motion='pan-drift'] .cinema-motion-frame[data-dir='out'] {
+  animation: heroDriftOut var(--kb-dur, 10s) ease-in-out infinite alternate;
+}
+
+@keyframes heroKbIn {
+  0% {
+    transform: scale(var(--kb-base, 1.03)) translate3d(calc(var(--kb-x, 14px) * 0.45), calc(var(--kb-y, 9px) * 0.35), 0);
+  }
+  100% {
+    transform: scale(var(--kb-peak, 1.1)) translate3d(calc(var(--kb-x, 14px) * -0.55), calc(var(--kb-y, 9px) * -0.45), 0);
+  }
+}
+@keyframes heroKbOut {
+  0% {
+    transform: scale(var(--kb-peak, 1.1)) translate3d(calc(var(--kb-x, 14px) * -0.45), calc(var(--kb-y, 9px) * 0.35), 0);
+  }
+  100% {
+    transform: scale(var(--kb-base, 1.03)) translate3d(calc(var(--kb-x, 14px) * 0.55), calc(var(--kb-y, 9px) * -0.4), 0);
+  }
+}
+@keyframes heroZoomIn {
+  0% { transform: scale(1); }
+  100% { transform: scale(var(--kb-peak, 1.07)); }
+}
+@keyframes heroZoomOut {
+  0% { transform: scale(var(--kb-peak, 1.07)); }
+  100% { transform: scale(1); }
+}
+@keyframes heroDriftIn {
+  0% { transform: scale(var(--kb-base, 1.04)) translate3d(calc(var(--kb-x, 14px) * -0.6), calc(var(--kb-y, 9px) * -0.4), 0); }
+  100% { transform: scale(var(--kb-base, 1.04)) translate3d(calc(var(--kb-x, 14px) * 0.6), calc(var(--kb-y, 9px) * 0.4), 0); }
+}
+@keyframes heroDriftOut {
+  0% { transform: scale(var(--kb-base, 1.04)) translate3d(calc(var(--kb-x, 14px) * 0.6), calc(var(--kb-y, 9px) * -0.4), 0); }
+  100% { transform: scale(var(--kb-base, 1.04)) translate3d(calc(var(--kb-x, 14px) * -0.6), calc(var(--kb-y, 9px) * 0.4), 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinema-motion-frame { animation: none !important; transform: none !important; }
+}
 .cinema-vignette {
   position: absolute; inset: 0; z-index: 1;
   background:

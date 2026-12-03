@@ -40,7 +40,13 @@ export default async function Home() {
     <div className="site-theme-root" data-preset={theme.preset} data-radius={theme.radius} style={themeVars}>
       <Nav />
       <main>
-        <Hero text={content.text} images={content.images} imageFrames={content.imageFrames} links={content.links} />
+        <Hero
+          text={content.text}
+          images={content.images}
+          imageFrames={content.imageFrames}
+          heroMotion={content.heroMotion}
+          links={content.links}
+        />
         <Marquee />
         {visibleOrder.map((id) => sections[id])}
       </main>

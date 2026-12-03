@@ -18,6 +18,7 @@ export async function POST(req: NextRequest) {
   const current = await getOverrides();
   const next: Overrides = {
     theme: body.theme ? { ...current.theme, ...body.theme } : current.theme,
+    heroMotion: body.heroMotion ? { ...current.heroMotion, ...body.heroMotion } : current.heroMotion,
     layout: body.layout ? { ...current.layout, ...body.layout } : current.layout,
     text: body.text ? { ...current.text, ...body.text } : current.text,
     images: body.images ? { ...current.images, ...body.images } : current.images,
