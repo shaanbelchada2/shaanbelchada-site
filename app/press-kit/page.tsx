@@ -137,8 +137,9 @@ export default async function PressKit() {
               <div className="pk-text">
                 <p>
                   Shaan Belchada is a Bengaluru-based <span className="hl">singer-songwriter, award-winning composer and multi-instrumentalist</span>{' '}
-                  who is <span className="hl">redefining the alternative metal scene pouring out of India</span>. Commanding{' '}
-                  <strong>more than twenty instruments</strong>, his arrangements stay uncompromisingly heavy with{' '}
+                  who is <span className="hl">redefining the alternative metal scene pouring out of India</span>. Having started
+                  music behind a drum kit at the <strong>age of three</strong> — and now at <strong>14 years old</strong>{' '}
+                  commanding <strong>more than twenty instruments</strong> — his arrangements stay uncompromisingly heavy with{' '}
                   <strong>eight-string guitar riffs</strong> while weaving in <strong>smooth, expressive vocals</strong> and{' '}
                   <strong>jazz elements heard directly in his piano playing</strong>.
                 </p>
@@ -163,9 +164,9 @@ export default async function PressKit() {
                 <div className="facts-title">Quick Reference</div>
                 {[
                   ['Artist', artist.fullName],
+                  ['Age & Journey', `${artist.age} years old · Started music at age ${artist.startedAge} (${artist.yearsPlaying} years)`],
                   ['Based In', artist.city],
                   ['Signature Sound', 'Heavy 8-String Metal · Smooth Vocals · Jazz Piano'],
-                  ['Experience', `${artist.yearsPlaying}+ years (drums since age ${artist.startedAge})`],
                   ['Instruments', `${artist.instrumentsCount} and counting`],
                   ['Training', 'Western Classical · Hindustani Classical · Self-taught'],
                   ['Role', 'Singer-Songwriter · Award-Winning Composer · Producer'],

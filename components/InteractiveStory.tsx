@@ -121,9 +121,10 @@ export default function InteractiveStory({ text }: { text: SiteText }) {
                   <>
                     <p>
                       Shaan Belchada is <span className="hl">redefining the alternative metal scene pouring out of India</span>.
-                      Commanding <strong>more than twenty instruments</strong>, his arrangements stay unapologetically heavy
-                      with <strong>crushing eight-string guitar work</strong> while weaving in{' '}
-                      <span className="hl">smooth, soaring vocals</span> and{' '}
+                      Having started music behind a drum kit at the <strong>age of three</strong>, now at{' '}
+                      <strong>14 years old</strong> he commands <strong>more than twenty instruments</strong> — his
+                      arrangements staying unapologetically heavy with <strong>crushing eight-string guitar work</strong>{' '}
+                      while weaving in <span className="hl">smooth, soaring vocals</span> and{' '}
                       <strong>jazz-inflected piano passages</strong> rarely heard in modern metal.
                     </p>
                     <p>
@@ -144,6 +145,7 @@ export default function InteractiveStory({ text }: { text: SiteText }) {
                 <div className="facts-title">Quick Reference</div>
                 {[
                   ['Artist', artist.fullName],
+                  ['Age & Journey', `${artist.age} years old · Started music at age ${artist.startedAge}`],
                   ['Based In', artist.city],
                   ['Signature Sound', 'Heavy 8-String Metal · Smooth Vocals · Jazz Piano'],
                   ['Instruments', `${artist.instrumentsCount} (written, played & produced solo)`],
