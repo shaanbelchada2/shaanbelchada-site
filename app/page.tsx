@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import Nav from '@/components/Nav';
 import Hero from '@/components/Hero';
-import Marquee from '@/components/Marquee';
 import InteractiveStory from '@/components/InteractiveStory';
 import Music from '@/components/Music';
 import Videos from '@/components/Videos';
@@ -47,7 +46,6 @@ export default async function Home() {
           heroMotion={content.heroMotion}
           links={content.links}
         />
-        <Marquee />
         {visibleOrder.map((id) => sections[id])}
       </main>
       <Footer links={content.links} />
