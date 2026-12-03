@@ -47,8 +47,8 @@ export default function About({ text }: { text: SiteText }) {
             </p>
             <p>
               Following his instrumental debut <em>Echoes of the Undiscovered Earth</em> and solo-piano EP <em>The Harrowing</em>,
-              Shaan is <strong>an artist to watch closely</strong> ahead of his upcoming 2026 release{' '}
-              <em>Words on a Paper</em> — a deeply creative <strong>concept album</strong> emerging from India,{' '}
+              Shaan is <strong>an artist to watch closely</strong> ahead of his upcoming concept album{' '}
+              <em>Words on a Paper</em>, releasing in <strong>January 2027 under Merchant Records</strong> —{' '}
               <strong>written, performed and produced by him alone.</strong>
             </p>
               </>
@@ -66,7 +66,8 @@ export default function About({ text }: { text: SiteText }) {
               ['Training', 'Western Classical (Piano & Drums) · Hindustani Classical · Self-taught'],
               ['Role', 'Singer-Songwriter · Award-Winning Composer · Producer'],
               ['Accolades', 'National Solo Champion · IFP Winner ("Monster Inside")'],
-              ['Upcoming', 'Words on a Paper (2026 Concept Album to Watch)'],
+              ['Label', 'Merchant Records (Upcoming Release)'],
+              ['Upcoming', 'Words on a Paper — Concept Album (January 2027)'],
             ].map(([k, v]) => (
               <div className="f-row" key={k}>
                 <span className="f-key">{k}</span>

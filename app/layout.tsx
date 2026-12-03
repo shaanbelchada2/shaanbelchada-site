@@ -29,6 +29,7 @@ export const metadata: Metadata = {
     'Echoes of the Undiscovered Earth',
     'The Harrowing',
     'Words on a Paper',
+    'Merchant Records',
   ],
   authors: [{ name: 'Shaan Belchada' }],
   creator: 'Shaan Belchada',
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
     type: 'profile',
     title: 'Shaan Belchada — Official Website',
     description:
-      'Redefining the alternative metal scene pouring out of India with smooth vocals, jazz piano voicings & heavy eight-string guitar arrangements. Watch out for his upcoming 2026 concept album Words on a Paper.',
+      'Redefining the alternative metal scene pouring out of India with smooth vocals, jazz piano voicings & heavy eight-string guitar arrangements. Upcoming concept album Words on a Paper releasing January 2027 under Merchant Records.',
     url: site.url,
     siteName: 'Shaan Belchada',
     // Absolute host so link previews resolve even before the custom domain is
@@ -49,7 +50,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Shaan Belchada — Official Website',
     description:
-      'Smooth vocals, jazz piano elements & heavy 8-string guitar arrangements redefining alternative metal out of India. Upcoming concept album: Words on a Paper.',
+      'Smooth vocals, jazz piano elements & heavy 8-string guitar arrangements redefining alternative metal out of India. Concept album Words on a Paper arriving Jan 2027 via Merchant Records.',
     images: [`${site.shareBase}/og.jpg`],
   },
   robots: { index: true, follow: true },
@@ -81,7 +82,7 @@ const jsonLd = {
   album: [
     { '@type': 'MusicAlbum', name: 'Echoes of the Undiscovered Earth', datePublished: '2025-07' },
     { '@type': 'MusicAlbum', name: 'The Harrowing', datePublished: '2025-10' },
-    { '@type': 'MusicAlbum', name: 'Words on a Paper', datePublished: '2026' },
+    { '@type': 'MusicAlbum', name: 'Words on a Paper', datePublished: '2027-01', recordLabel: 'Merchant Records' },
   ],
   sameAs: [links.spotify, links.appleMusic, links.youtube, links.instagram, links.facebook, links.linktree],
 };

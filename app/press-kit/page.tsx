@@ -93,7 +93,8 @@ export default async function PressKit() {
           <p className="pk-cover-tag">
             Singer-songwriter, IFP award-winning composer, producer and multi-instrumentalist redefining the alternative
             metal scene pouring out of India — pairing smooth vocals and jazz-inflected piano with heavy eight-string
-            guitar arrangements ahead of his 2026 concept album, <em>Words on a Paper</em>.
+            guitar arrangements ahead of his upcoming concept album <em>Words on a Paper</em>, releasing in{' '}
+            <strong>January 2027 under Merchant Records</strong>.
           </p>
           <p className="pk-cover-roles">
             Alternative Metal <em>·</em> Jazz Piano Elements <em>·</em> 8-String Progressive Metal
@@ -151,7 +152,8 @@ export default async function PressKit() {
                 </p>
                 <p>
                   Following his debut album <em>Echoes of the Undiscovered Earth</em> and solo-piano EP <em>The Harrowing</em>,
-                  Shaan is <strong>an artist to watch closely</strong>. His upcoming 2026 release <em>Words on a Paper</em>{' '}
+                  Shaan is <strong>an artist to watch closely</strong>. Releasing in{' '}
+                  <strong>January 2027 under Merchant Records</strong>, his upcoming record <em>Words on a Paper</em>{' '}
                   unfolds as a boldly creative <strong>concept album</strong> emerging from India —{' '}
                   <strong>every lyric, vocal, piano passage and heavy guitar arrangement written, performed and produced by Shaan alone.</strong>
                 </p>
@@ -169,7 +171,8 @@ export default async function PressKit() {
                   ['Role', 'Singer-Songwriter · Award-Winning Composer · Producer'],
                   ['Recognition', 'National Solo Champion · Award-Winning Composer'],
                   ['IFP Award', 'Winner for Original Song "Monster Inside" (India Film Project)'],
-                  ['Upcoming', 'Words on a Paper (2026 Concept Album to Watch)'],
+                  ['Label', 'Merchant Records (Upcoming Release)'],
+                  ['Upcoming', 'Words on a Paper — Concept Album (January 2027)'],
                 ].map(([k, v]) => (
                   <div className="f-row" key={k}>
                     <span className="f-key">{k}</span>

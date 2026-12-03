@@ -24,16 +24,16 @@ export const site = {
   tagline:
     'Smooth vocals, jazz-inflected piano, and crushing eight-string riffs — redefining the alternative metal sound pouring out of India.',
   description:
-    'Official website of Shaan Belchada — singer-songwriter, IFP award-winning composer, producer and multi-instrumentalist redefining the alternative metal scene in India with smooth vocals, jazz piano voicings and heavy eight-string guitar arrangements. Watch out for his upcoming concept album Words on a Paper.',
+    'Official website of Shaan Belchada — singer-songwriter, IFP award-winning composer, producer and multi-instrumentalist redefining the alternative metal scene in India with smooth vocals, jazz piano voicings and heavy eight-string guitar arrangements. Watch out for his upcoming concept album Words on a Paper, releasing January 2027 via Merchant Records.',
 };
 
 export const artist = {
   fullName: 'Shaan Belchada',
   age: 14, // ← update on birthday
-  pressKitYear: '2026', // ← update each cycle
+  pressKitYear: '2026–2027', // ← update each cycle
   city: 'Bengaluru, India',
   cityShort: 'Bengaluru',
-  label: '',
+  label: 'Merchant Records',
   roles: ['Singer-Songwriter', 'Award-Winning Composer', 'Producer', 'Multi-Instrumentalist'],
   genres: ['Alternative Metal', 'Progressive Metal', 'Jazz', 'Alternative Rock'],
   instrumentsCount: '20+',
@@ -139,12 +139,12 @@ export const releases: Release[] = [
   {
     title: 'Words on a Paper',
     slug: 'words-on-a-paper',
-    kind: 'Concept Album',
-    year: '2026',
-    date: 'Coming 2026',
+    kind: 'Concept Album · Merchant Records',
+    year: '2027',
+    date: 'January 2027',
     status: 'coming',
-    badge: 'Concept Album · 2026',
-    desc: 'An ambitious, deeply creative concept album coming out of India — pairing smooth, expressive vocals with jazz-inflected piano passages and unapologetically heavy eight-string guitar arrangements. Every lyric, melody, riff, beat and harmony written, performed and produced entirely by Shaan. A landmark upcoming release to watch out for.',
+    badge: 'Merchant Records · Jan 2027',
+    desc: 'Releasing in January 2027 under Merchant Records, Words on a Paper unfolds as an ambitious, deeply creative concept album coming out of India — pairing smooth, expressive vocals with jazz-inflected piano passages and unapologetically heavy eight-string guitar arrangements. Every lyric, melody, riff, beat and harmony written, performed and produced entirely by Shaan. A landmark upcoming release to watch out for.',
   },
 ];
 
@@ -164,7 +164,7 @@ export const instruments = [
 export const pillars = [
   { n: 'I.', t: 'Alternative Metal', s: 'the weight', p: 'Staying true to heavy metal — crushing eight-string guitar arrangements balanced with smooth, commanding vocals that redefine the sound pouring out of India.' },
   { n: 'II.', t: 'Jazz Piano', s: 'the harmony', p: 'Sophisticated jazz elements heard directly in his piano playing — lush voicings and unexpected harmonic turns inside heavy arrangements.' },
-  { n: 'III.', t: 'Concept Vision', s: 'the narrative', p: 'Cinematic world-building and progressive precision culminating in Words on a Paper — a boldly creative concept album emerging from India.' },
+  { n: 'III.', t: 'Concept Vision', s: 'the narrative', p: 'Cinematic world-building and progressive precision culminating in Words on a Paper — a boldly creative concept album arriving January 2027 via Merchant Records.' },
 ];
 
 export const genreTags = [
@@ -173,7 +173,7 @@ export const genreTags = [
   { t: 'Jazz Piano Elements', hot: true },
   { t: '8-String Heavy Guitar' },
   { t: 'Concept Album' },
-  { t: 'Alternative Rock' },
+  { t: 'Merchant Records' },
   { t: 'Western Classical' },
   { t: 'Hindustani Classical' },
 ];
@@ -181,11 +181,11 @@ export const genreTags = [
 /** Approved, copy-paste press bios. */
 export const bios = {
   short:
-    'Shaan Belchada is a Bengaluru-based singer-songwriter, IFP award-winning composer and multi-instrumentalist redefining the alternative metal scene pouring out of India — blending smooth vocals, jazz-inflected piano and heavy eight-string guitar arrangements ahead of his upcoming 2026 concept album, Words on a Paper.',
+    'Shaan Belchada is a Bengaluru-based singer-songwriter, IFP award-winning composer and multi-instrumentalist redefining the alternative metal scene pouring out of India — blending smooth vocals, jazz-inflected piano and heavy eight-string guitar arrangements ahead of his upcoming concept album Words on a Paper, releasing in January 2027 under Merchant Records.',
   full:
-    'Shaan Belchada is a singer-songwriter, award-winning composer, producer and multi-instrumentalist from Bengaluru who is redefining the alternative and progressive metal scene pouring out of India. Commanding more than twenty instruments, Shaan stays uncompromisingly heavy with crushing eight-string guitar arrangements while weaving smooth, expressive vocals and rich jazz piano voicings straight into modern metal songcraft. Both a national solo-instrumentalist champion and an IFP (India Film Project) award winner — honoured at Asia’s largest creativity and culture festival for his original composition “Monster Inside” — he writes, performs and produces every part of his music himself. Following his debut album Echoes of the Undiscovered Earth and solo-piano EP The Harrowing (2025), his upcoming 2026 release Words on a Paper unfolds as an ambitious, deeply creative concept album — making him one of the standout artists to watch out of India.',
+    'Shaan Belchada is a singer-songwriter, award-winning composer, producer and multi-instrumentalist from Bengaluru who is redefining the alternative and progressive metal scene pouring out of India. Commanding more than twenty instruments, Shaan stays uncompromisingly heavy with crushing eight-string guitar arrangements while weaving smooth, expressive vocals and rich jazz piano voicings straight into modern metal songcraft. Both a national solo-instrumentalist champion and an IFP (India Film Project) award winner — honoured at Asia’s largest creativity and culture festival for his original composition “Monster Inside” — he writes, performs and produces every part of his music himself. Following his debut album Echoes of the Undiscovered Earth and solo-piano EP The Harrowing (2025), his upcoming concept album Words on a Paper releases in January 2027 under Merchant Records — cementing him as one of the standout artists to watch out of India.',
   caption:
-    'Shaan Belchada — redefining the alternative metal scene in India with smooth vocals, jazz piano elements & heavy 8-string guitar arrangements. IFP award-winning composer (“Monster Inside”) · Watch out for his upcoming 2026 concept album Words on a Paper.',
+    'Shaan Belchada — redefining the alternative metal scene in India with smooth vocals, jazz piano elements & heavy 8-string guitar arrangements. IFP award-winning composer (“Monster Inside”) · Upcoming concept album Words on a Paper arriving January 2027 via Merchant Records.',
 };
 
 /** Downloadable / linked press assets. */

@@ -40,10 +40,10 @@ const CHAPTERS = [
   {
     id: 'next',
     num: '05',
-    label: 'Concept Album · 2026',
-    title: 'Words on a Paper — a concept album to watch.',
+    label: 'Concept Album · Jan 2027',
+    title: 'Words on a Paper — Merchant Records (Jan 2027).',
     photo: '/images/shoot/hero-1.jpg',
-    copy: 'Unfolding as a deeply creative concept album coming out of India, Words on a Paper weaves smooth vocals, jazz piano voicings, and heavy eight-string guitar arrangements — written, performed, and produced entirely by Shaan.',
+    copy: 'Releasing in January 2027 under Merchant Records, Words on a Paper unfolds as a deeply creative concept album coming out of India — weaving smooth vocals, jazz piano voicings, and heavy eight-string guitar arrangements, written, performed, and produced entirely by Shaan.',
   },
 ];
 
@@ -131,9 +131,9 @@ export default function InteractiveStory({ text }: { text: SiteText }) {
                       <strong>Hindustani classical music</strong>, he is both a{' '}
                       <span className="hl">national solo-instrumentalist champion</span> and an{' '}
                       <span className="hl">IFP (India Film Project) award-winning composer</span> for{' '}
-                      <em>&ldquo;Monster Inside.&rdquo;</em> Watch out for his upcoming 2026 release{' '}
-                      <strong><em>Words on a Paper</em></strong> — a boldly creative <strong>concept album</strong> emerging
-                      from India, written, performed, and produced entirely solo.
+                      <em>&ldquo;Monster Inside.&rdquo;</em> Watch out for his upcoming{' '}
+                      <strong>concept album <em>Words on a Paper</em></strong>, releasing in{' '}
+                      <strong>January 2027 under Merchant Records</strong> — written, performed, and produced entirely solo.
                     </p>
                   </>
                 )}
@@ -149,7 +149,8 @@ export default function InteractiveStory({ text }: { text: SiteText }) {
                   ['Instruments', `${artist.instrumentsCount} (written, played & produced solo)`],
                   ['Recognition', 'National Solo Champion · Award-Winning Composer'],
                   ['IFP Award', 'Winner for Original Song "Monster Inside" (India Film Project)'],
-                  ['Watch Out For', 'Words on a Paper (Upcoming 2026 Concept Album)'],
+                  ['Label', 'Merchant Records (Upcoming Release)'],
+                  ['Watch Out For', 'Words on a Paper — Concept Album (January 2027)'],
                 ].map(([k, v]) => (
                   <div className="f-row" key={k}>
                     <span className="f-key">{k}</span>
