@@ -8,7 +8,7 @@ set -e
 
 EMAIL="${CERTBOT_EMAIL:-admin@shaanbelchada.com}"
 PUBLIC_IP=$(curl -4 -s ifconfig.me || curl -4 -s icanhazip.com || echo "13.233.72.171")
-RESOLVED_DEV=$(dig +short dev.shaanbelchada.com | tail -n1 || true)
+RESOLVED_DEV=$(dig @ns1psw.name.com +short dev.shaanbelchada.com A | tail -n1 || dig +short dev.shaanbelchada.com A | tail -n1 || true)
 
 sudo mkdir -p /var/www/certbot
 sudo chown -R www-data:www-data /var/www/certbot
@@ -18,7 +18,7 @@ if [ "$RESOLVED_DEV" = "$PUBLIC_IP" ]; then
     echo "🔒 Requesting/expanding Let's Encrypt SSL for www, apex, AND dev.shaanbelchada.com..."
     sudo certbot certonly --webroot -w /var/www/certbot --expand \
         -d www.shaanbelchada.com -d shaanbelchada.com -d dev.shaanbelchada.com \
-        --non-interactive --agree-tos -m "$EMAIL" --keep-until-expiring \
+        --non-interactive --agree-tos -m "$EMAIL" \
         --deploy-hook "systemctl reload nginx"
     HAS_DEV_SSL=true
 else
