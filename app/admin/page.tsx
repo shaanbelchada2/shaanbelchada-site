@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -15,9 +16,19 @@ export const dynamic = 'force-dynamic';
 
 export default async function AdminDashboard() {
   const content = await getContent();
+  const { theme } = content;
+  const themeVars = {
+    '--bg': theme.bg,
+    '--bg-2': theme.bg2,
+    '--panel': theme.panel,
+    '--red': theme.accent,
+    '--red-hot': theme.accentHot,
+    '--cream': theme.ink,
+    '--ash': theme.muted,
+  } as CSSProperties;
 
   return (
-    <div className="adm">
+    <div className="adm site-theme-root" data-radius={theme.radius} style={themeVars}>
       <header className="adm-top">
         <div className="adm-brand">
           <Image src="/images/sb-monogram-white.png" alt="" width={30} height={30} />

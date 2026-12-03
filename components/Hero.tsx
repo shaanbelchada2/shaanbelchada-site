@@ -1,65 +1,135 @@
+'use client';
+
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { artist, stats } from '@/lib/content';
-import HeroStage from './HeroStage';
-import type { SiteImages, SiteLinks } from '@/lib/cms';
+import HeroStage, { HERO_SCENES } from './HeroStage';
+import type { ImageFrame, SiteImages, SiteLinks, SiteText } from '@/lib/cmsTypes';
 
-const STAT_TIPS = [
-  'Drums, piano, guitar, bass, synths, vocals — and 14 more',
-  'A decade at the kit, and counting',
-  'Completed the highest conservatoire performance grade with top honours',
-  'First place in a national solo-instrumentalist competition',
-];
+const CROSSFADE_MS = 4600;
 
-export default function Hero({ tagline, images, links }: { tagline: string; images: SiteImages; links: SiteLinks }) {
+export default function Hero({
+  text,
+  images,
+  imageFrames,
+  links,
+}: {
+  text: SiteText;
+  images: SiteImages;
+  imageFrames?: Partial<Record<keyof SiteImages, ImageFrame>>;
+  links: SiteLinks;
+}) {
+  const [scene, setScene] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [introDone, setIntroDone] = useState(false);
+
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      setIntroDone(true);
+      return;
+    }
+    const timer = window.setTimeout(() => setIntroDone(true), 1150);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || paused) return;
+    const id = window.setInterval(() => {
+      setScene((s) => (s + 1) % HERO_SCENES.length);
+    }, CROSSFADE_MS);
+    return () => window.clearInterval(id);
+  }, [paused]);
+
   return (
-    <header className="hero" id="hero">
-      <HeroStage images={images} />
-      <div className="hero-shade" />
-      <div className="hero-frame" />
-
-      <div className="hero-top">
-        <Image className="hero-logo" src="/images/sb-monogram-white.png" alt="SB monogram" width={64} height={64} />
+    <header className="hero cinema-hero entered" id="hero">
+      {/* Custom SB Monogram Intro Sequence */}
+      <div
+        className={`logo-intro${introDone ? ' done' : ''}`}
+        onClick={() => setIntroDone(true)}
+        aria-hidden="true"
+      >
+        <div className="logo-intro-mark">
+          <span className="logo-intro-ring" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/sb-monogram-white.png" alt="" width={72} height={72} />
+        </div>
       </div>
 
-      <div className="hero-body">
-        <div className="hero-eyebrow">
-          {artist.city} · Age {artist.age}
+      <HeroStage activeScene={scene} images={images} imageFrames={imageFrames} />
+
+      <div className="hero-top">
+        <Image className="hero-logo" src="/images/sb-monogram-white.png" alt="SB monogram" width={50} height={50} />
+        <div className="hero-top-right">
+          <a className="btn btn-ghost hero-photos-link" href="/photos" data-cursor="VIEW">
+            Photos →
+          </a>
         </div>
-        <h1 className="hero-name display">
-          Shaan<span className="row2">Belchada</span>
+      </div>
+
+      <div className="hero-body cinema-body">
+        <div className="cinema-intro-tag">
+          <span className="pulse-dot" aria-hidden="true" />
+          <span>{text.heroEyebrow}</span>
+        </div>
+
+        <h1 className="hero-name display cinema-title">
+          {text.heroFirst} <span className="row2">{text.heroLast}</span>
         </h1>
-        <div className="hero-sub">
-          <p className="serif-i">{tagline}</p>
-        </div>
+
+        <p className="cinema-tagline">{text.tagline}</p>
+
         <p className="hero-roles">
           {artist.roles.map((r, i) => (
             <span key={r}>
-              {i > 0 && <em> / </em>}
+              {i > 0 && <em> · </em>}
               {r}
             </span>
           ))}
         </p>
 
-        <div className="hero-ctas">
-          <a className="btn btn-red" href={links.spotify} target="_blank" rel="noopener">
-            ▶&nbsp; Stream on Spotify
-          </a>
-          <a className="btn btn-ghost" href="#videos">
-            Watch
-          </a>
-          <a className="btn btn-ghost" href="#press">
-            Press Kit
-          </a>
+        <div className="cinema-actions">
+          <div className="hero-ctas">
+            <a className="btn btn-red" href={links.spotify} target="_blank" rel="noopener" data-cursor="PLAY">
+              ▶&nbsp; {text.heroCtaPrimary}
+            </a>
+            <a className="btn btn-ghost" href="#about" data-cursor="EXPLORE">
+              Enter Story ↓
+            </a>
+            <a className="btn btn-ghost" href="#music" data-cursor="LISTEN">
+              Discography
+            </a>
+          </div>
         </div>
 
-        <div className="hero-stats">
-          {stats.map((s, i) => (
-            <div className="hstat tip" data-tip={STAT_TIPS[i]} tabIndex={0} key={s.l}>
+        <div className="hero-stats cinema-stats">
+          {stats.map((s) => (
+            <div className="hstat" key={s.l}>
               <div className="hstat-n">{s.n}</div>
               <div className="hstat-l">{s.l}</div>
             </div>
           ))}
         </div>
+      </div>
+
+      <div
+        className="scene-dots"
+        role="group"
+        aria-label="Hero slide indicator"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+      >
+        {HERO_SCENES.map((sc, i) => (
+          <button
+            key={sc.id}
+            type="button"
+            aria-label={`Slide ${i + 1}`}
+            aria-pressed={scene === i}
+            className={`scene-dot${scene === i ? ' on' : ''}`}
+            onClick={() => setScene(i)}
+          />
+        ))}
       </div>
     </header>
   );

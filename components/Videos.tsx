@@ -30,7 +30,7 @@ export default function Videos({ videos, links }: { videos: Video[]; links: Site
               <span className="chapter-n">03</span>
               <span className="chapter-l">Videos</span>
             </div>
-            <h2 className="h2 display rv" style={{ marginBottom: 0 }}>
+            <h2 className="h2 display" data-scrub="up" style={{ marginBottom: 0 }}>
               Watch <em>Shaan play</em>
             </h2>
           </div>
@@ -40,8 +40,8 @@ export default function Videos({ videos, links }: { videos: Video[]; links: Site
         </div>
 
         <div className="vid-grid">
-          {videos.map((v) => (
-            <a className="vcard rv" key={v.id} href={v.url} target="_blank" rel="noopener">
+          {videos.map((v, i) => (
+            <a className="vcard" data-scrub="up" data-scrub-offset={(i % 3) * 0.07} key={v.id} href={v.url} target="_blank" rel="noopener">
               <div className="vthumb">
                 {/* Remote YouTube thumbnails use a plain img for reliability */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -1,97 +1,71 @@
 /**
- * Runtime CMS — team-editable content stored in Vercel Blob.
+ * Runtime CMS — team-editable content & Shopify-style theme/layout customizer.
  *
- * The team edits text / uploads images at /admin; every save writes a new
- * versioned JSON snapshot (content/overrides-<ts>.json) and revalidates the
- * pages. The site merges the newest snapshot over the code defaults in
- * lib/content.ts, so the site always works even with zero overrides
- * (or if Blob is unreachable).
+ * Writes to Vercel Blob in production (when BLOB_READ_WRITE_TOKEN is set),
+ * and falls back to `.local-cms.json` on disk for local developer preview.
  */
-import { list } from '@vercel/blob';
-import { site, bios, contact as contactDefaults, instagram, links as linkDefaults } from './content';
+import { list, put } from '@vercel/blob';
+import { promises as fs } from 'node:fs';
+import path from 'node:path';
+import {
+  site,
+  bios,
+  contact as contactDefaults,
+  instagram,
+  links as linkDefaults,
+  releases as releaseDefaults,
+} from './content';
+import {
+  ALL_SECTIONS,
+  THEME_PRESETS,
+  type Overrides,
+  type SectionId,
+  type SiteContact,
+  type SiteContent,
+  type SiteImages,
+  type SiteLinks,
+  type SiteText,
+  type SiteTheme,
+} from './cmsTypes';
 
-export type SiteText = {
-  tagline: string;
-  quote: string;
-  bioShort: string;
-  bioFull: string;
-  bioCaption: string;
-  /** Optional plain-text About paragraphs; empty = use the built-in rich version. */
-  about1: string;
-  about2: string;
-  about3: string;
-};
+export * from './cmsTypes';
 
-export type SiteImages = {
-  heroVocals: string;
-  heroKeys: string;
-  heroDrums: string;
-  coverEchoes: string;
-  coverHarrowing: string;
-  pressPhoto: string;
-};
-
-export type SiteContact = {
-  managerName: string;
-  phone: string;
-  email: string;
-};
-
-export type SiteLinks = {
-  spotify: string;
-  appleMusic: string;
-  youtube: string;
-  instagram: string;
-  facebook: string;
-  linktree: string;
-};
-
-export type Overrides = {
-  text?: Partial<SiteText>;
-  images?: Partial<SiteImages>;
-  reels?: string[];
-  contact?: Partial<SiteContact>;
-  links?: Partial<SiteLinks>;
-  updatedAt?: string;
-};
-
-export type SiteContent = {
-  text: SiteText;
-  images: SiteImages;
-  reels: string[];
-  contact: SiteContact;
-  links: SiteLinks;
-  updatedAt: string | null;
-};
-
-export const LINK_FIELDS: { key: keyof SiteLinks; label: string; placeholder: string }[] = [
-  { key: 'spotify', label: 'Spotify', placeholder: 'https://open.spotify.com/artist/…' },
-  { key: 'appleMusic', label: 'Apple Music', placeholder: 'https://music.apple.com/…' },
-  { key: 'youtube', label: 'YouTube', placeholder: 'https://www.youtube.com/@…' },
-  { key: 'instagram', label: 'Instagram', placeholder: 'https://www.instagram.com/…' },
-  { key: 'facebook', label: 'Facebook', placeholder: 'https://www.facebook.com/…' },
-  { key: 'linktree', label: 'Linktree', placeholder: 'https://linktr.ee/…' },
-];
-
-export const IMAGE_SLOTS: { key: keyof SiteImages; label: string; hint: string }[] = [
-  { key: 'heroVocals', label: 'Hero — Vocals panel', hint: 'Tall crop, face in the top third' },
-  { key: 'heroKeys', label: 'Hero — Piano panel', hint: 'Tall crop, face in the top third' },
-  { key: 'heroDrums', label: 'Hero — Drums panel', hint: 'Tall crop, face in the top third' },
-  { key: 'coverEchoes', label: 'Cover — Echoes of the Undiscovered Earth', hint: 'Square album art' },
-  { key: 'coverHarrowing', label: 'Cover — The Harrowing', hint: 'Square EP art' },
-  { key: 'pressPhoto', label: 'Press photo', hint: 'Primary photo journalists download' },
-];
+const LOCAL_CMS_PATH = path.join(process.cwd(), '.local-cms.json');
 
 const DEFAULTS: SiteContent = {
+  theme: {
+    preset: 'obsidian',
+    ...THEME_PRESETS.obsidian,
+  },
+  layout: {
+    order: ['about', 'music', 'videos', 'instruments', 'identity', 'instagram', 'press', 'connect', 'contact'],
+    hidden: [],
+  },
   text: {
+    heroEyebrow: 'Bengaluru, India · Age 14',
+    heroFirst: 'Shaan',
+    heroLast: 'Belchada',
     tagline: site.tagline,
-    quote: 'At thirteen, he plays more than twenty instruments, writes his own songs, and sounds like no one else.',
+    heroCtaPrimary: 'Stream on Spotify',
+    heroCtaSecondary: 'Watch',
+    heroCtaPress: 'Press Kit',
+    aboutHeading: 'One kid. Twenty instruments. Zero compromises.',
+    quote: 'At fourteen, he plays more than twenty instruments, writes his own songs, and sounds like no one else.',
     bioShort: bios.short,
     bioFull: bios.full,
     bioCaption: bios.caption,
     about1: '',
     about2: '',
     about3: '',
+    musicHeading: 'The music so far',
+    instrumentsHeading: 'One player, twenty voices',
+    instrumentsIntro:
+      'It began with drums at three. A decade on, Shaan moves between the kit, the keys, six strings and the studio with the same fluency — writing and performing every part of his records himself.',
+    identityHeading: 'Three pillars. One voice.',
+    pressHeading: 'Everything you need, ready to run',
+    connectHeading: 'Follow the music',
+    contactHeading: 'Bookings, press & collaborations',
+    footerNote: 'Official Website & Electronic Press Kit · Bengaluru, India',
   },
   images: {
     heroVocals: '/images/hero-vocals.jpg',
@@ -99,8 +73,96 @@ const DEFAULTS: SiteContent = {
     heroDrums: '/images/hero-drums.jpg',
     coverEchoes: '/images/cover-echoes.jpg',
     coverHarrowing: '/images/cover-harrowing.jpg',
+    coverWordsOnPaper: '',
     pressPhoto: '/press/shaan-belchada-press-photo.png',
   },
+  imageFrames: {},
+  releases: releaseDefaults,
+  photoCategories: [
+    {
+      id: 'drums',
+      title: 'Drums',
+      description: 'Behind the kit — music video and studio sessions.',
+      photos: [
+        { id: 'dr-1', url: '/images/gallery/mv-drums-backlit.jpg', caption: 'Drums — Backlit Stage' },
+        { id: 'dr-2', url: '/images/gallery/mv-drums-amber.jpg', caption: 'Drums — Amber Silhouette' },
+        { id: 'dr-3', url: '/images/gallery/mv-drums-mono.jpg', caption: 'Drums — Monochrome' },
+      ],
+    },
+    {
+      id: 'guitar',
+      title: 'Eight-String Guitar',
+      description: 'Extended-range eight-string guitar — music video and studio.',
+      photos: [
+        { id: 'gt-1', url: '/images/gallery/mv-eight-string-halo.jpg', caption: 'Eight-String — Backlit Stage' },
+        { id: 'gt-2', url: '/images/gallery/mv-eight-string-portal.jpg', caption: 'Eight-String — Stage Portal' },
+        { id: 'gt-3', url: '/images/gallery/mv-eight-string-amber.jpg', caption: 'Eight-String — Amber Light' },
+        { id: 'gt-4', url: '/images/gallery/mv-eight-string-session.jpg', caption: 'Eight-String — Motion' },
+        { id: 'gt-5', url: '/images/gallery/mr-eight-string-01.jpg', caption: 'Eight-String — Studio I' },
+        { id: 'gt-6', url: '/images/gallery/mr-eight-string-02.jpg', caption: 'Eight-String — Studio II' },
+        { id: 'gt-7', url: '/images/gallery/mr-eight-string-03.jpg', caption: 'Eight-String — Studio III' },
+        { id: 'gt-8', url: '/images/gallery/mr-eight-string-04.jpg', caption: 'Eight-String — Studio IV' },
+        { id: 'gt-9', url: '/images/gallery/mr-eight-string-05.jpg', caption: 'Eight-String — Studio V' },
+      ],
+    },
+    {
+      id: 'bass',
+      title: 'Bass',
+      description: 'Five-string bass — music video silhouette and studio.',
+      photos: [
+        { id: 'bs-1', url: '/images/gallery/mv-bass-silhouette.jpg', caption: 'Bass — Stage Silhouette' },
+        { id: 'bs-2', url: '/images/gallery/mr-bass-01.jpg', caption: 'Bass — Studio I' },
+        { id: 'bs-3', url: '/images/gallery/mr-bass-02.jpg', caption: 'Bass — Studio II' },
+        { id: 'bs-4', url: '/images/gallery/mr-bass-03.jpg', caption: 'Bass — Studio III' },
+      ],
+    },
+    {
+      id: 'keys',
+      title: 'Piano & Keys',
+      description: 'Music video keys and Roland RD-88 EX studio sessions.',
+      photos: [
+        { id: 'ky-1', url: '/images/gallery/mv-piano-keys.jpg', caption: 'Piano & Keys — Music Video' },
+        { id: 'ky-2', url: '/images/gallery/mr-keys-01.jpg', caption: 'Piano & Keys — Studio I' },
+        { id: 'ky-3', url: '/images/gallery/mr-keys-02.jpg', caption: 'Piano & Keys — Studio II' },
+        { id: 'ky-4', url: '/images/gallery/mr-keys-03.jpg', caption: 'Piano & Keys — Studio III' },
+      ],
+    },
+    {
+      id: 'vocals',
+      title: 'Vocals',
+      description: 'Lead vocal performance.',
+      photos: [
+        { id: 'vc-1', url: '/images/gallery/mr-vocals-01.jpg', caption: 'Vocals — Studio I' },
+        { id: 'vc-2', url: '/images/gallery/mr-vocals-02.jpg', caption: 'Vocals — Studio II' },
+        { id: 'vc-3', url: '/images/gallery/mr-vocals-03.jpg', caption: 'Vocals — Studio III' },
+      ],
+    },
+    {
+      id: 'violin',
+      title: 'Violin',
+      description: 'Bowed strings and solo performance.',
+      photos: [
+        { id: 'vl-1', url: '/images/gallery/mr-violin-01.jpg', caption: 'Violin — Studio I' },
+        { id: 'vl-2', url: '/images/gallery/mr-violin-02.jpg', caption: 'Violin — Studio II' },
+        { id: 'vl-3', url: '/images/gallery/mr-violin-03.jpg', caption: 'Violin — Studio III' },
+      ],
+    },
+    {
+      id: 'solo',
+      title: 'Solo & Portraits',
+      description: 'Official artist portraits and stage silhouettes.',
+      photos: [
+        { id: 'sl-1', url: '/images/gallery/mv-stage-silhouette.jpg', caption: 'Stage Silhouette' },
+        { id: 'sl-2', url: '/images/gallery/mr-solo-01.jpg', caption: 'Portrait I' },
+        { id: 'sl-3', url: '/images/gallery/mr-solo-02.jpg', caption: 'Portrait II' },
+        { id: 'sl-4', url: '/images/gallery/mr-solo-03.jpg', caption: 'Portrait III' },
+        { id: 'sl-5', url: '/images/gallery/mr-solo-04.jpg', caption: 'Portrait IV' },
+        { id: 'sl-6', url: '/images/gallery/mr-solo-05.jpg', caption: 'Portrait V' },
+        { id: 'sl-7', url: '/images/gallery/mr-solo-06.jpg', caption: 'Portrait VI' },
+        { id: 'sl-8', url: '/images/gallery/mr-solo-07.jpg', caption: 'Portrait VII' },
+      ],
+    },
+  ],
   reels: instagram.reels,
   contact: {
     managerName: contactDefaults.managerName,
@@ -112,7 +174,14 @@ const DEFAULTS: SiteContent = {
 };
 
 export async function getOverrides(): Promise<Overrides> {
-  if (!process.env.BLOB_READ_WRITE_TOKEN) return {};
+  if (!process.env.BLOB_READ_WRITE_TOKEN) {
+    try {
+      const raw = await fs.readFile(LOCAL_CMS_PATH, 'utf8');
+      return JSON.parse(raw) as Overrides;
+    } catch {
+      return {};
+    }
+  }
   try {
     const { blobs } = await list({ prefix: 'content/overrides-', limit: 1000 });
     if (blobs.length === 0) return {};
@@ -127,6 +196,18 @@ export async function getOverrides(): Promise<Overrides> {
   }
 }
 
+export async function saveOverrides(next: Overrides): Promise<void> {
+  const payload = JSON.stringify(next, null, 2);
+  if (!process.env.BLOB_READ_WRITE_TOKEN) {
+    await fs.writeFile(LOCAL_CMS_PATH, payload, 'utf8');
+    return;
+  }
+  await put(`content/overrides-${Date.now()}.json`, payload, {
+    access: 'public',
+    contentType: 'application/json',
+  });
+}
+
 function cleanStrings<T extends Record<string, unknown>>(obj: Partial<T> | undefined): Partial<T> {
   if (!obj) return {};
   const out: Record<string, unknown> = {};
@@ -139,14 +220,40 @@ function cleanStrings<T extends Record<string, unknown>>(obj: Partial<T> | undef
 /** Merged content: code defaults ← newest team overrides. */
 export async function getContent(): Promise<SiteContent> {
   const o = await getOverrides();
+  const isLegacyBlob = !o.updatedAt || new Date(o.updatedAt).getTime() < Date.parse('2026-12-03T15:00:00Z');
+  const textOverrides = isLegacyBlob ? undefined : o.text;
+  const validOrder = Array.isArray(o.layout?.order)
+    ? o.layout!.order.filter((id): id is SectionId => ALL_SECTIONS.some((s) => s.id === id))
+    : [];
+  const missingSections = ALL_SECTIONS.map((s) => s.id).filter((id) => !validOrder.includes(id));
+
   return {
-    text: { ...DEFAULTS.text, ...cleanStrings<SiteText>(o.text),
-      // about paragraphs may legitimately be cleared back to '' (use rich default)
-      about1: o.text?.about1 ?? DEFAULTS.text.about1,
-      about2: o.text?.about2 ?? DEFAULTS.text.about2,
-      about3: o.text?.about3 ?? DEFAULTS.text.about3,
+    theme: {
+      ...DEFAULTS.theme,
+      ...cleanStrings<SiteTheme>(o.theme),
+      radius: o.theme?.radius === 'apple' || o.theme?.radius === 'sharp' ? o.theme.radius : DEFAULTS.theme.radius,
     },
-    images: { ...DEFAULTS.images, ...cleanStrings<SiteImages>(o.images) },
+    layout: {
+      order: validOrder.length ? [...validOrder, ...missingSections] : DEFAULTS.layout.order,
+      hidden: Array.isArray(o.layout?.hidden)
+        ? o.layout!.hidden.filter((id): id is SectionId => ALL_SECTIONS.some((s) => s.id === id))
+        : DEFAULTS.layout.hidden,
+    },
+    text: {
+      ...DEFAULTS.text,
+      ...cleanStrings<SiteText>(textOverrides),
+      about1: textOverrides?.about1 ?? DEFAULTS.text.about1,
+      about2: textOverrides?.about2 ?? DEFAULTS.text.about2,
+      about3: textOverrides?.about3 ?? DEFAULTS.text.about3,
+    },
+    images: {
+      ...DEFAULTS.images,
+      ...cleanStrings<SiteImages>(o.images),
+      coverWordsOnPaper: o.images?.coverWordsOnPaper ?? DEFAULTS.images.coverWordsOnPaper,
+    },
+    imageFrames: o.imageFrames ?? {},
+    releases: Array.isArray(o.releases) && o.releases.length > 0 ? o.releases : DEFAULTS.releases,
+    photoCategories: Array.isArray(o.photoCategories) ? o.photoCategories : DEFAULTS.photoCategories,
     reels: Array.isArray(o.reels) ? o.reels.filter((r) => typeof r === 'string' && r.includes('instagram.com')) : DEFAULTS.reels,
     contact: { ...DEFAULTS.contact, ...cleanStrings<SiteContact>(o.contact) },
     links: { ...DEFAULTS.links, ...cleanStrings<SiteLinks>(o.links) },

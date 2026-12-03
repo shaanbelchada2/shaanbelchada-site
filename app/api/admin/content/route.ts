@@ -1,12 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { put } from '@vercel/blob';
 import { revalidatePath } from 'next/cache';
-import { getOverrides, type Overrides } from '@/lib/cms';
+import { getOverrides, saveOverrides, type Overrides } from '@/lib/cms';
 
 /**
- * Save team content edits. Auth enforced by middleware (and re-checked there
- * for /api/admin/*). Body: a partial Overrides object; merged over the
- * current snapshot and written as a new versioned blob.
+ * Save team content, theme, layout, and release edits.
+ * Auth enforced by middleware. Merges over current snapshot and persists
+ * to Vercel Blob (production) or .local-cms.json (local dev).
  */
 export async function POST(req: NextRequest) {
   let body: Overrides;
@@ -18,21 +17,27 @@ export async function POST(req: NextRequest) {
 
   const current = await getOverrides();
   const next: Overrides = {
-    text: { ...current.text, ...body.text },
-    images: { ...current.images, ...body.images },
-    reels: Array.isArray(body.reels) ? body.reels.map((r) => String(r).trim()).filter(Boolean).slice(0, 6) : current.reels,
-    contact: { ...current.contact, ...body.contact },
-    links: { ...current.links, ...body.links },
+    theme: body.theme ? { ...current.theme, ...body.theme } : current.theme,
+    layout: body.layout ? { ...current.layout, ...body.layout } : current.layout,
+    text: body.text ? { ...current.text, ...body.text } : current.text,
+    images: body.images ? { ...current.images, ...body.images } : current.images,
+    imageFrames: body.imageFrames ? { ...current.imageFrames, ...body.imageFrames } : current.imageFrames,
+    releases: Array.isArray(body.releases) ? body.releases : current.releases,
+    photoCategories: Array.isArray(body.photoCategories) ? body.photoCategories : current.photoCategories,
+    reels: Array.isArray(body.reels)
+      ? body.reels.map((r) => String(r).trim()).filter(Boolean).slice(0, 6)
+      : current.reels,
+    contact: body.contact ? { ...current.contact, ...body.contact } : current.contact,
+    links: body.links ? { ...current.links, ...body.links } : current.links,
     updatedAt: new Date().toISOString(),
   };
 
-  await put(`content/overrides-${Date.now()}.json`, JSON.stringify(next, null, 2), {
-    access: 'public',
-    contentType: 'application/json',
-  });
+  await saveOverrides(next);
 
   revalidatePath('/');
+  revalidatePath('/photos');
   revalidatePath('/press-kit');
+  revalidatePath('/admin');
 
   return NextResponse.json({ ok: true, updatedAt: next.updatedAt });
 }

@@ -111,10 +111,10 @@ export default async function PressKit() {
           <div className="pk-two">
             <div className="pk-text">
               <p>
-                Shaan Belchada is a <span className="hl">thirteen-year-old singer-songwriter, composer and multi-instrumentalist</span> from {artist.city}. He sat down at a drum kit at the <strong>age of three</strong> and never really stood up — that first rhythmic obsession has since grown into command of <span className="hl">more than twenty instruments</span>, most of them self-taught through pure curiosity. His music lands where alternative rock&apos;s raw nerve meets the harmonic depth of jazz and the precision of progressive metal.
+                Shaan Belchada is a <span className="hl">14-year-old singer-songwriter, composer and multi-instrumentalist</span> from {artist.city}. He sat down at a drum kit at the <strong>age of three</strong> and never really stood up — that first rhythmic obsession has since grown into command of <span className="hl">more than twenty instruments</span>, most of them self-taught through pure curiosity. His music lands where alternative rock&apos;s raw nerve meets the harmonic depth of jazz and the precision of progressive metal.
               </p>
               <p>
-                Formally trained in <strong>Western classical piano and drums</strong>, with roots in <strong>Hindustani classical music</strong>, Shaan taught himself the rest by ear and instinct. He completed the <span className="hl">highest conservatoire performance grade with top honours</span> and is a <span className="hl">national solo-instrumentalist champion</span>.
+                Formally trained in <strong>Western classical piano and drums</strong>, with roots in <strong>Hindustani classical music</strong>, Shaan taught himself the rest by ear and instinct, and is a <span className="hl">national solo-instrumentalist champion</span>.
               </p>
               <p>
                 His debut album <em>Echoes of the Undiscovered Earth</em> and solo-piano EP <em>The Harrowing</em> introduced an instrumental voice already fully formed. His next record, <em>Words on a Paper</em>, is the turn inward — <strong>every lyric, melody and part written, performed and produced by Shaan alone.</strong> <span className="hl">One artist. One vision. No compromises.</span>
@@ -133,8 +133,7 @@ export default async function PressKit() {
                 ['Instruments', `${artist.instrumentsCount} and counting`],
                 ['Training', 'Western Classical · Hindustani Classical · Self-taught'],
                 ['Role', 'Singer-Songwriter · Composer · Producer'],
-                ['Label', artist.label],
-                ['Accolades', 'Top conservatoire honours · National solo champion'],
+                ['Accolades', 'National solo champion'],
                 ['Releases', '1 Album · 1 EP · Next album 2026'],
               ].map(([k, v]) => (
                 <div className="f-row" key={k}>
@@ -194,7 +193,7 @@ export default async function PressKit() {
               <div>
                 <div className="pk-disc-meta">
                   {r.kind} · {r.date}
-                  {r.trackCount ? ` · ${r.trackCount} Tracks` : ''} · {artist.label}
+                  {r.trackCount ? ` · ${r.trackCount} Tracks` : ''}
                 </div>
                 <h3 className="pk-disc-title display">{r.title}</h3>
                 <p className="pk-disc-desc">{r.desc}</p>
@@ -346,7 +345,7 @@ export default async function PressKit() {
             </a>
           </div>
           <div className="pk-usage">
-            <b>Usage Guidelines</b>Credit photos to &ldquo;Courtesy of Sansona Music&rdquo;. Always spell the artist name{' '}
+            <b>Usage Guidelines</b>Credit photos to &ldquo;Courtesy of Shaan Belchada&rdquo;. Always spell the artist name{' '}
             <strong style={{ color: 'var(--cream)' }}>Shaan Belchada</strong>. Logos and artwork must not be stretched,
             recoloured, cropped or placed over busy imagery. For anything beyond editorial use, clear it with management first.
           </div>
@@ -420,7 +419,7 @@ export default async function PressKit() {
             <Image src="/images/sb-monogram-white.png" alt="" width={26} height={26} />
             Shaan Belchada
           </div>
-          <div>Electronic Press Kit · {artist.pressKitYear} · {artist.label}</div>
+          <div>Electronic Press Kit · {artist.pressKitYear}</div>
         </div>
       </div>
     </>

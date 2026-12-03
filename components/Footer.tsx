@@ -22,7 +22,7 @@ export default function Footer({ links }: { links: SiteLinks }) {
         <a href="/press-kit">Press Kit</a>
       </div>
       <div>
-        © {artist.pressKitYear} · {artist.label} · All rights reserved
+        © {artist.pressKitYear} Shaan Belchada · All rights reserved
       </div>
     </footer>
   );

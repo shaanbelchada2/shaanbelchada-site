@@ -23,33 +23,30 @@ export const site = {
   shareBase: 'https://shaanbelchada.vercel.app',
   tagline: 'Every lyric. Every riff. Every beat. One artist.',
   description:
-    'Official website of Shaan Belchada — a 13-year-old singer-songwriter, composer, producer and multi-instrumentalist from Bengaluru, India. Alternative rock, jazz and progressive metal, every note by one artist.',
+    'Official website of Shaan Belchada — a 14-year-old singer-songwriter, composer, producer and multi-instrumentalist from Bengaluru, India. Alternative rock, jazz and progressive metal, every note by one artist.',
 };
 
 export const artist = {
   fullName: 'Shaan Belchada',
-  age: 13, // ← update on birthday
-  pressKitYear: '2025–2026', // ← update each cycle
+  age: 14, // ← update on birthday
+  pressKitYear: '2026', // ← update each cycle
   city: 'Bengaluru, India',
   cityShort: 'Bengaluru',
-  label: 'Sansona Music',
+  label: '',
   roles: ['Singer-Songwriter', 'Composer', 'Producer', 'Multi-Instrumentalist'],
   genres: ['Alternative Rock', 'Jazz', 'Progressive Metal', 'Singer-Songwriter'],
   instrumentsCount: '20+',
-  yearsPlaying: 10,
+  yearsPlaying: 11,
   startedAge: 3,
-  accolades: [
-    'Highest conservatoire performance grade — completed with top honours',
-    'National solo-instrumentalist champion',
-  ],
+  accolades: ['National solo-instrumentalist champion'],
 };
 
 /** Headline stats shown on the hero + press-kit cover. */
 export const stats = [
   { n: '20+', l: 'Instruments' },
-  { n: '10', l: 'Years Playing' },
-  { n: '🎓', l: 'Conservatoire · Top Honours' },
-  { n: '🏆', l: 'National Solo Champion' },
+  { n: '11', l: 'Years Playing' },
+  { n: '3', l: 'Albums & EPs' },
+  { n: '#1', l: 'National Solo Champion' },
 ];
 
 /** All outbound links in one place. */
@@ -142,20 +139,20 @@ export const releases: Release[] = [
     date: 'Coming 2026',
     status: 'coming',
     badge: 'Coming 2026',
-    desc: "Shaan's most personal record yet, and his first as a singer-songwriter — every lyric, melody, riff, beat and vocal written and performed entirely by him. A complete artist statement at thirteen. One artist. One vision. No compromises.",
+    desc: "Shaan's most personal record yet, and his first as a singer-songwriter — every lyric, melody, riff, beat and vocal written and performed entirely by him. A complete artist statement at fourteen. One artist. One vision. No compromises.",
   },
 ];
 
-/** The 8 instrument tiles. First & last are highlighted. `tip` shows on hover. */
+/** The 8 instrument tiles. `tip` shows on hover / spotlight. */
 export const instruments = [
   { idx: 'Where it began', name: 'Drums', sub: 'Since age 3', hot: true, tip: 'His first and forever instrument — sat down at the kit at age 3 and never stood up.' },
-  { idx: '02', name: 'Piano & Keys', sub: 'Top honours', tip: 'Formally trained in Western classical piano — highest conservatoire grade, completed with top honours.' },
-  { idx: '03', name: 'Guitar', sub: 'Riffs & leads', tip: 'Rhythm and lead — riffs with a progressive-metal edge.' },
-  { idx: '04', name: 'Bass', sub: 'Low end', tip: 'Locks the low end to the drums he grew up playing.' },
-  { idx: '05', name: 'Synthesizers', sub: 'Sound design', tip: 'Texture and sound design — the studio itself as an instrument.' },
-  { idx: '06', name: 'Vocals', sub: 'Lead & harmony', tip: 'Lead and harmony — the voice of Words on a Paper.' },
-  { idx: '07', name: 'Production', sub: 'Writer · Producer', tip: 'Writes, performs and produces every part himself — one artist, start to finish.' },
-  { idx: 'The rest', name: '& 14 more', sub: 'Self-taught · counting', hot: true, tip: 'Self-taught by ear through pure curiosity — and the count keeps climbing.' },
+  { idx: '02', name: 'Piano & Keys', sub: 'Classical & Jazz', tip: 'Formally trained in Western classical piano — fusing rich jazz harmony with cinematic composition.' },
+  { idx: '03', name: 'Eight-String Guitar', sub: '8-string · Riffs & leads', tip: 'Extended-range eight-string riffs and soaring leads with a progressive-metal edge.' },
+  { idx: '04', name: 'Bass', sub: '5-string low end', tip: 'Five-string groove that locks the low end to the drums he grew up playing.' },
+  { idx: '05', name: 'Violin & Strings', sub: 'Bowed & acoustic', tip: 'Expressive bowed melodies and layered string textures recorded in-house.' },
+  { idx: '06', name: 'Vocals', sub: 'Lead & harmony', tip: 'Lead and stacked harmonies — the voice at the centre of Words on a Paper.' },
+  { idx: '07', name: 'Synthesizers', sub: 'Sound design', tip: 'Atmospheric sound design and analog-inspired textures — the studio itself as an instrument.' },
+  { idx: 'The rest', name: '& 14 more', sub: 'Producer · Multi-instrumentalist', hot: true, tip: 'Writes, performs and produces every part himself — self-taught by ear across more than twenty instruments.' },
 ];
 
 /** The three-pillar artistic identity. */
@@ -179,16 +176,16 @@ export const genreTags = [
 /** Approved, copy-paste press bios. */
 export const bios = {
   short:
-    'Shaan Belchada is a 13-year-old singer-songwriter, composer and multi-instrumentalist from Bengaluru, India, fusing alternative rock, jazz and progressive metal across two self-produced releases — with a third album, Words on a Paper, arriving in 2026.',
+    'Shaan Belchada is a 14-year-old singer-songwriter, composer and multi-instrumentalist from Bengaluru, India, fusing alternative rock, jazz and progressive metal across two self-produced releases — with a third album, Words on a Paper, arriving in 2026.',
   full:
-    'Shaan Belchada is a singer-songwriter, composer and multi-instrumentalist from Bengaluru, India, who began playing drums at the age of three and has since taught himself more than twenty instruments. Conservatoire-certified at the highest performance grade with top honours, and a national solo-instrumentalist champion, he writes, performs and produces his own music — a fusion of alternative rock, jazz and progressive metal. His debut album Echoes of the Undiscovered Earth and solo-piano EP The Harrowing (both 2025) established a cinematic instrumental voice; his 2026 album Words on a Paper marks his arrival as a fully self-contained singer-songwriter. He records for Sansona Music.',
+    'Shaan Belchada is a 14-year-old singer-songwriter, composer and multi-instrumentalist from Bengaluru, India, who began playing drums at the age of three and has since mastered more than twenty instruments. A national solo-instrumentalist champion trained in Western classical piano and drums with roots in Hindustani classical music, he writes, performs and produces his own music — a fusion of alternative rock, jazz and progressive metal. His debut album Echoes of the Undiscovered Earth and solo-piano EP The Harrowing (both 2025) established a cinematic instrumental voice; his 2026 album Words on a Paper marks his arrival as a fully self-contained singer-songwriter.',
   caption:
-    'Shaan Belchada — 13-year-old singer-songwriter and multi-instrumentalist from Bengaluru. Alternative rock × jazz × progressive metal, every note written, performed and produced by one artist. Conservatoire-certified with top honours · National solo champion. New album Words on a Paper coming 2026.',
+    'Shaan Belchada — 14-year-old singer-songwriter and multi-instrumentalist from Bengaluru. Alternative rock × jazz × progressive metal, every note written, performed and produced by one artist. National solo champion. New album Words on a Paper coming 2026.',
 };
 
 /** Downloadable / linked press assets. */
 export const pressAssets = [
-  { name: 'Studio Press Photo', file: '/press/shaan-belchada-press-photo.png', spec: '941 × 1672 · PNG', note: 'Primary press photo. Credit “Courtesy of Sansona Music”.' },
+  { name: 'Studio Press Photo', file: '/press/shaan-belchada-press-photo.png', spec: '941 × 1672 · PNG', note: 'Primary press photo. Credit “Shaan Belchada”.' },
   { name: 'SB Monogram — White', file: '/press/sb-monogram-white.png', spec: '500 × 500 · PNG · transparent', note: 'For dark backgrounds.' },
   { name: 'SB Monogram — Black', file: '/press/sb-monogram-black.png', spec: '500 × 500 · PNG · transparent', note: 'For light backgrounds.' },
   { name: 'Echoes — Album Art', file: '/press/cover-echoes-undiscovered-earth.png', spec: '470 × 470 · PNG', note: 'Use uncropped.' },
@@ -218,12 +215,12 @@ export const instagram = {
   reels: [] as string[],
 };
 
-/** Section anchors used by the nav. */
+/** Section anchors & subpages used by the nav. */
 export const nav = [
   { href: '#about', label: 'About' },
   { href: '#music', label: 'Music' },
   { href: '#videos', label: 'Videos' },
-  { href: '#latest', label: 'Latest' },
+  { href: '/photos', label: 'Photos' },
   { href: '#press', label: 'Press Kit' },
   { href: '#contact', label: 'Contact' },
 ];

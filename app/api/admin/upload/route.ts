@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { put } from '@vercel/blob';
 import { revalidatePath } from 'next/cache';
-import { getOverrides, IMAGE_SLOTS, type Overrides, type SiteImages } from '@/lib/cms';
+import { promises as fs } from 'node:fs';
+import path from 'node:path';
+import { getOverrides, saveOverrides, IMAGE_SLOTS, type Overrides, type SiteImages } from '@/lib/cms';
 
 const MAX_BYTES = 8 * 1024 * 1024; // 8 MB
 const TYPES: Record<string, string> = {
@@ -10,13 +12,14 @@ const TYPES: Record<string, string> = {
   'image/webp': 'webp',
 };
 
-/** Upload a replacement image for a known slot; the new URL goes live immediately. */
+/** Upload a replacement image for a known slot (Vercel Blob in prod, public/uploads locally). */
 export async function POST(req: NextRequest) {
   const form = await req.formData();
   const slot = String(form.get('slot') ?? '');
   const file = form.get('file');
 
-  if (!IMAGE_SLOTS.some((s) => s.key === slot)) {
+  const isGallery = slot === 'gallery';
+  if (!isGallery && !IMAGE_SLOTS.some((s) => s.key === slot)) {
     return NextResponse.json({ error: 'unknown image slot' }, { status: 400 });
   }
   if (!(file instanceof File)) {
@@ -30,21 +33,33 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'image too large (max 8 MB)' }, { status: 400 });
   }
 
-  const blob = await put(`images/${slot}-${Date.now()}.${ext}`, file, { access: 'public' });
+  let url: string;
+  const filename = `${slot}-${Date.now()}.${ext}`;
+  if (!process.env.BLOB_READ_WRITE_TOKEN) {
+    const dir = path.join(process.cwd(), 'public', 'uploads');
+    await fs.mkdir(dir, { recursive: true });
+    const buf = Buffer.from(await file.arrayBuffer());
+    await fs.writeFile(path.join(dir, filename), buf);
+    url = `/uploads/${filename}`;
+  } else {
+    const blob = await put(`images/${filename}`, file, { access: 'public' });
+    url = blob.url;
+  }
 
-  const current = await getOverrides();
-  const next: Overrides = {
-    ...current,
-    images: { ...current.images, [slot as keyof SiteImages]: blob.url },
-    updatedAt: new Date().toISOString(),
-  };
-  await put(`content/overrides-${Date.now()}.json`, JSON.stringify(next, null, 2), {
-    access: 'public',
-    contentType: 'application/json',
-  });
+  if (!isGallery) {
+    const current = await getOverrides();
+    const next: Overrides = {
+      ...current,
+      images: { ...current.images, [slot as keyof SiteImages]: url },
+      updatedAt: new Date().toISOString(),
+    };
+    await saveOverrides(next);
 
-  revalidatePath('/');
-  revalidatePath('/press-kit');
+    revalidatePath('/');
+    revalidatePath('/photos');
+    revalidatePath('/press-kit');
+    revalidatePath('/admin');
+  }
 
-  return NextResponse.json({ ok: true, url: blob.url });
+  return NextResponse.json({ ok: true, url });
 }

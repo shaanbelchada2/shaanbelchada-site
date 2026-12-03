@@ -10,12 +10,18 @@ export default function About({ text }: { text: SiteText }) {
           <span className="chapter-n">01</span>
           <span className="chapter-l">About</span>
         </div>
-        <h2 className="h2 display rv">
-          Where raw emotion meets <em>musical fearlessness</em>
+        <h2 className="h2 display" data-scrub="up">
+          {text.aboutHeading && text.aboutHeading !== 'One kid. Twenty instruments. Zero compromises.' ? (
+            text.aboutHeading
+          ) : (
+            <>
+              Where raw emotion meets <em>musical fearlessness</em>
+            </>
+          )}
         </h2>
 
         <div className="story-grid">
-          <div className="story-text rv">
+          <div className="story-text">
             {custom ? (
               <>
                 {[text.about1, text.about2, text.about3].filter(Boolean).map((t, i) => (
@@ -32,8 +38,7 @@ export default function About({ text }: { text: SiteText }) {
             </p>
             <p>
               Formally trained in <strong>Western classical piano and drums</strong>, with roots in{' '}
-              <strong>Hindustani classical music</strong>, Shaan taught himself the rest by ear and instinct. He completed
-              the <span className="hl">highest conservatoire performance grade with top honours</span> and is a{' '}
+              <strong>Hindustani classical music</strong>, Shaan taught himself the rest by ear and instinct. He is a{' '}
               <span className="hl">national solo-instrumentalist champion</span> — recognition that points as much to his
               expressive maturity as to his technique.
             </p>
@@ -48,7 +53,7 @@ export default function About({ text }: { text: SiteText }) {
             <div className="pull">&ldquo;{text.quote}&rdquo;</div>
           </div>
 
-          <aside className="facts rv">
+          <aside className="facts" data-scrub="pop">
             <div className="facts-title">Quick Reference</div>
             {[
               ['Full Name', artist.fullName],
@@ -58,8 +63,7 @@ export default function About({ text }: { text: SiteText }) {
               ['Instruments', `${artist.instrumentsCount} and counting`],
               ['Training', 'Western Classical (Piano & Drums) · Hindustani Classical · Self-taught'],
               ['Role', 'Singer-Songwriter · Composer · Producer'],
-              ['Label', artist.label],
-              ['Accolades', 'Top conservatoire honours · National solo champion'],
+              ['Accolades', 'National solo champion'],
               ['Releases', '1 Album · 1 EP · Next album 2026'],
             ].map(([k, v]) => (
               <div className="f-row" key={k}>
