@@ -23,7 +23,7 @@ export const site = {
   shareBase: 'https://shaanbelchada.com',
   tagline: 'Every lyric. Every riff. Every beat. One artist.',
   description:
-    'Official website of Shaan Belchada — a 14-year-old singer-songwriter, composer, producer and multi-instrumentalist from Bengaluru, India. Alternative rock, jazz and progressive metal, every note by one artist.',
+    'Official website of Shaan Belchada — a 14-year-old singer-songwriter, IFP award-winning composer, producer and multi-instrumentalist from Bengaluru, India. National solo champion fusing alternative rock, jazz and progressive metal.',
 };
 
 export const artist = {
@@ -33,12 +33,15 @@ export const artist = {
   city: 'Bengaluru, India',
   cityShort: 'Bengaluru',
   label: '',
-  roles: ['Singer-Songwriter', 'Composer', 'Producer', 'Multi-Instrumentalist'],
+  roles: ['Singer-Songwriter', 'Award-Winning Composer', 'Producer', 'Multi-Instrumentalist'],
   genres: ['Alternative Rock', 'Jazz', 'Progressive Metal', 'Singer-Songwriter'],
   instrumentsCount: '20+',
   yearsPlaying: 11,
   startedAge: 3,
-  accolades: ['National solo-instrumentalist champion'],
+  accolades: [
+    'National solo-instrumentalist champion',
+    'IFP (India Film Project) Award-Winning Composer — "Monster Inside"',
+  ],
 };
 
 /** Headline stats shown on the hero + press-kit cover. */
@@ -47,6 +50,7 @@ export const stats = [
   { n: '11', l: 'Years Playing' },
   { n: '3', l: 'Albums & EPs' },
   { n: '#1', l: 'National Solo Champion' },
+  { n: 'IFP', l: 'Award-Winning Composer' },
 ];
 
 /** All outbound links in one place. */
@@ -176,11 +180,11 @@ export const genreTags = [
 /** Approved, copy-paste press bios. */
 export const bios = {
   short:
-    'Shaan Belchada is a 14-year-old singer-songwriter, composer and multi-instrumentalist from Bengaluru, India, fusing alternative rock, jazz and progressive metal across two self-produced releases — with a third album, Words on a Paper, arriving in 2026.',
+    'Shaan Belchada is a 14-year-old singer-songwriter, IFP award-winning composer and multi-instrumentalist from Bengaluru, India — a national solo champion honoured at India Film Project (Asia’s largest creativity festival) for his original song “Monster Inside,” fusing alternative rock, jazz and progressive metal ahead of his 2026 vocal album Words on a Paper.',
   full:
-    'Shaan Belchada is a 14-year-old singer-songwriter, composer and multi-instrumentalist from Bengaluru, India, who began playing drums at the age of three and has since mastered more than twenty instruments. A national solo-instrumentalist champion trained in Western classical piano and drums with roots in Hindustani classical music, he writes, performs and produces his own music — a fusion of alternative rock, jazz and progressive metal. His debut album Echoes of the Undiscovered Earth and solo-piano EP The Harrowing (both 2025) established a cinematic instrumental voice; his 2026 album Words on a Paper marks his arrival as a fully self-contained singer-songwriter.',
+    'Shaan Belchada is a 14-year-old singer-songwriter, award-winning composer and multi-instrumentalist from Bengaluru, India, who began playing drums at the age of three and has since mastered more than twenty instruments. Both a national solo-instrumentalist champion and an IFP (India Film Project) award winner — honoured at Asia’s largest creativity and culture festival for composing the original track “Monster Inside” — he is trained in Western classical piano and drums with roots in Hindustani classical music, writing, performing and producing his own music across alternative rock, jazz and progressive metal. Following his instrumental debut album Echoes of the Undiscovered Earth and solo-piano EP The Harrowing (both 2025), his 2026 album Words on a Paper marks his arrival as a complete self-contained singer-songwriter.',
   caption:
-    'Shaan Belchada — 14-year-old singer-songwriter and multi-instrumentalist from Bengaluru. Alternative rock × jazz × progressive metal, every note written, performed and produced by one artist. National solo champion. New album Words on a Paper coming 2026.',
+    'Shaan Belchada — 14-year-old singer-songwriter, IFP award-winning composer (“Monster Inside”) & national solo champion from Bengaluru. 20+ instruments · Alternative rock × jazz × progressive metal. New album Words on a Paper coming 2026.',
 };
 
 /** Downloadable / linked press assets. */

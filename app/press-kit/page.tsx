@@ -91,8 +91,8 @@ export default async function PressKit() {
             Shaan <span className="row2">Belchada</span>
           </h1>
           <p className="pk-cover-tag">
-            Singer-songwriter, composer, producer and multi-instrumentalist — eleven years behind the kit, twenty-plus
-            instruments, and a sound where alternative rock meets jazz and progressive metal.
+            Singer-songwriter, IFP award-winning composer, producer and multi-instrumentalist — eleven years behind the kit,
+            twenty-plus instruments, and a sound where alternative rock meets jazz and progressive metal.
           </p>
           <p className="pk-cover-roles">
             Alternative Rock <em>·</em> Jazz <em>·</em> Progressive Metal
@@ -142,7 +142,10 @@ export default async function PressKit() {
                 <p>
                   Trained in <strong>Western classical piano and drums</strong>, with roots in{' '}
                   <strong>Hindustani classical music</strong>, Shaan taught himself eight-string guitar, five-string bass,
-                  violin, synthesizers, and more by ear, and is a <span className="hl">national solo-instrumentalist champion</span>.
+                  violin, synthesizers, and more by ear. He is both a{' '}
+                  <span className="hl">national solo-instrumentalist champion</span> and an{' '}
+                  <span className="hl">IFP (India Film Project) award-winning composer</span>, honoured at Asia&apos;s
+                  largest creativity and culture festival for composing the original track <em>&ldquo;Monster Inside.&rdquo;</em>
                 </p>
                 <p>
                   His debut album <em>Echoes of the Undiscovered Earth</em> and solo-piano EP <em>The Harrowing</em> introduced
@@ -160,8 +163,9 @@ export default async function PressKit() {
                   ['Playing Since', `Age ${artist.startedAge} (${artist.yearsPlaying} years)`],
                   ['Instruments', `${artist.instrumentsCount} and counting`],
                   ['Training', 'Western Classical · Hindustani Classical · Self-taught'],
-                  ['Role', 'Singer-Songwriter · Composer · Producer'],
-                  ['Recognition', 'National solo-instrumentalist champion'],
+                  ['Role', 'Singer-Songwriter · Award-Winning Composer · Producer'],
+                  ['Recognition', 'National Solo Champion · Award-Winning Composer'],
+                  ['IFP Award', 'Winner for Original Song "Monster Inside" (India Film Project)'],
                   ['Releases', '1 Album · 1 EP · Next album 2026'],
                 ].map(([k, v]) => (
                   <div className="f-row" key={k}>

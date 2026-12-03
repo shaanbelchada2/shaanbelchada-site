@@ -30,8 +30,16 @@ const CHAPTERS = [
     copy: 'His debut album Echoes of the Undiscovered Earth and solo-piano EP The Harrowing introduced an instrumental voice already fully formed: cinematic, atmospheric, and harmonically fearless.',
   },
   {
-    id: 'next',
+    id: 'ifp',
     num: '04',
+    label: 'IFP Award · "Monster Inside"',
+    title: 'Honoured at Asia’s largest creative festival.',
+    photo: '/images/gallery/mv-eight-string-portal.jpg',
+    copy: 'Shaan won an IFP (India Film Project) award for composing the original song "Monster Inside" — standing out at Asia’s largest creativity and culture festival, renowned for its high-intensity 50-Hour Music Challenge.',
+  },
+  {
+    id: 'next',
+    num: '05',
     label: 'Words on a Paper',
     title: 'The turn inward — arriving 2026.',
     photo: '/images/shoot/hero-1.jpg',
@@ -116,9 +124,12 @@ export default function InteractiveStory({ text }: { text: SiteText }) {
                     </p>
                     <p>
                       Trained in <strong>Western classical piano and drums</strong>, with roots in{' '}
-                      <strong>Hindustani classical music</strong>, he is a{' '}
-                      <span className="hl">national solo-instrumentalist champion</span> writing, performing, and producing
-                      every part of his records himself.
+                      <strong>Hindustani classical music</strong>, he is both a{' '}
+                      <span className="hl">national solo-instrumentalist champion</span> and an{' '}
+                      <span className="hl">award-winning composer</span> — honoured at{' '}
+                      <strong>IFP (India Film Project)</strong>, Asia&apos;s largest creativity and culture festival, for
+                      composing his original song <em>&ldquo;Monster Inside&rdquo;</em> while writing, performing, and
+                      producing every part of his records himself.
                     </p>
                   </>
                 )}
@@ -133,7 +144,8 @@ export default function InteractiveStory({ text }: { text: SiteText }) {
                   ['Based In', artist.city],
                   ['Playing Since', `Age ${artist.startedAge}`],
                   ['Instruments', `${artist.instrumentsCount} and counting`],
-                  ['Recognition', 'National solo-instrumentalist champion'],
+                  ['Recognition', 'National Solo Champion · Award-Winning Composer'],
+                  ['IFP Award', 'Winner for Original Song "Monster Inside" (India Film Project)'],
                 ].map(([k, v]) => (
                   <div className="f-row" key={k}>
                     <span className="f-key">{k}</span>

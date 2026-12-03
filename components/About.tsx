@@ -38,9 +38,10 @@ export default function About({ text }: { text: SiteText }) {
             </p>
             <p>
               Formally trained in <strong>Western classical piano and drums</strong>, with roots in{' '}
-              <strong>Hindustani classical music</strong>, Shaan taught himself the rest by ear and instinct. He is a{' '}
-              <span className="hl">national solo-instrumentalist champion</span> — recognition that points as much to his
-              expressive maturity as to his technique.
+              <strong>Hindustani classical music</strong>, Shaan taught himself the rest by ear and instinct. He is both a{' '}
+              <span className="hl">national solo-instrumentalist champion</span> and an{' '}
+              <span className="hl">award-winning composer</span> — honoured at <strong>IFP (India Film Project)</strong>,
+              Asia&apos;s largest creativity and culture festival, for his original song <em>&ldquo;Monster Inside.&rdquo;</em>
             </p>
             <p>
               His debut album <em>Echoes of the Undiscovered Earth</em> and solo-piano EP <em>The Harrowing</em> introduced
@@ -62,8 +63,8 @@ export default function About({ text }: { text: SiteText }) {
               ['Playing Since', `Age ${artist.startedAge}`],
               ['Instruments', `${artist.instrumentsCount} and counting`],
               ['Training', 'Western Classical (Piano & Drums) · Hindustani Classical · Self-taught'],
-              ['Role', 'Singer-Songwriter · Composer · Producer'],
-              ['Accolades', 'National solo champion'],
+              ['Role', 'Singer-Songwriter · Award-Winning Composer · Producer'],
+              ['Accolades', 'National Solo Champion · IFP Winner ("Monster Inside")'],
               ['Releases', '1 Album · 1 EP · Next album 2026'],
             ].map(([k, v]) => (
               <div className="f-row" key={k}>

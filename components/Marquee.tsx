@@ -1,7 +1,7 @@
 import { artist } from '@/lib/content';
 
 export default function Marquee() {
-  const items = [...artist.genres, 'Words on a Paper — 2026'];
+  const items = ['IFP Award-Winning Composer', 'National Solo Champion', ...artist.genres, 'Words on a Paper — 2026'];
   return (
     <div className="marquee" aria-hidden="true">
       <div className="marquee-track" id="mq">
