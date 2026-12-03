@@ -1,10 +1,10 @@
-import type { CSSProperties } from 'react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { pressAssets } from '@/lib/content';
-import { getContent } from '@/lib/cms';
+import { getContent, getThemeStyle } from '@/lib/cms';
 import AdminPanel from '@/components/AdminPanel';
+import PromoteButton from '@/components/PromoteButton';
 
 export const metadata: Metadata = {
   title: 'Team Admin',
@@ -17,29 +17,40 @@ export const dynamic = 'force-dynamic';
 export default async function AdminDashboard() {
   const content = await getContent();
   const { theme } = content;
-  const themeVars = {
-    '--bg': theme.bg,
-    '--bg-2': theme.bg2,
-    '--panel': theme.panel,
-    '--red': theme.accent,
-    '--red-hot': theme.accentHot,
-    '--cream': theme.ink,
-    '--ash': theme.muted,
-  } as CSSProperties;
+  const themeVars = getThemeStyle(theme);
+  const isDev = process.env['APP_ENV'] === 'development';
 
   return (
-    <div className="adm site-theme-root" data-radius={theme.radius} style={themeVars}>
+    <div className="adm site-theme-root" data-preset={theme.preset} data-radius={theme.radius} style={themeVars}>
       <header className="adm-top">
         <div className="adm-brand">
           <Image src="/images/sb-monogram-white.png" alt="" width={30} height={30} />
           <span className="display">Shaan Belchada · Team Admin</span>
+          {isDev && (
+            <span
+              style={{
+                fontSize: 10,
+                fontWeight: 700,
+                letterSpacing: '0.18em',
+                textTransform: 'uppercase',
+                padding: '4px 10px',
+                borderRadius: 9999,
+                background: 'rgba(245, 158, 11, 0.16)',
+                border: '1px solid rgba(245, 158, 11, 0.55)',
+                color: '#fbbf24',
+              }}
+            >
+              Dev / Staging
+            </span>
+          )}
         </div>
         <div className="adm-top-actions">
           {content.updatedAt && (
             <span className="adm-updated">Last update: {new Date(content.updatedAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</span>
           )}
+          {isDev && <PromoteButton />}
           <Link className="pk-btn" href="/">
-            ← Public site
+            ← {isDev ? 'Dev site' : 'Public site'}
           </Link>
           <form method="post" action="/api/admin/logout" style={{ display: 'inline' }}>
             <button className="pk-btn red" type="submit">

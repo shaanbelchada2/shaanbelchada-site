@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import type { Release } from './content';
 
 export type SectionId =
@@ -80,7 +81,64 @@ export const THEME_PRESETS: Record<string, Omit<SiteTheme, 'preset'> & { label: 
     muted: '#b3b3bc',
     radius: 'apple',
   },
+  monochrome: {
+    label: 'Luxury Monochrome',
+    bg: '#050505',
+    bg2: '#0d0d0f',
+    panel: '#161618',
+    accent: '#e4e4e7',
+    accentHot: '#ffffff',
+    ink: '#f5f5f7',
+    muted: '#8e8e93',
+    radius: 'apple',
+  },
 };
+
+function hexToRgbTuple(hex: string, fallback: string): string {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
+  if (!m) return fallback;
+  const n = parseInt(m[1], 16);
+  return `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`;
+}
+
+function isLightHex(hex: string): boolean {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
+  if (!m) return false;
+  const n = parseInt(m[1], 16);
+  const r = ((n >> 16) & 255) / 255;
+  const g = ((n >> 8) & 255) / 255;
+  const b = (n & 255) / 255;
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.55;
+}
+
+export function getThemeStyle(theme: SiteTheme): CSSProperties {
+  const bgRgb = hexToRgbTuple(theme.bg, '7, 6, 13');
+  const panelRgb = hexToRgbTuple(theme.panel, '23, 19, 38');
+  const inkRgb = hexToRgbTuple(theme.ink, '245, 243, 255');
+  const accentRgb = hexToRgbTuple(theme.accent, '124, 58, 237');
+  const accentHotRgb = hexToRgbTuple(theme.accentHot, '168, 85, 247');
+  const lightAccent = isLightHex(theme.accent);
+  const lightBg = isLightHex(theme.bg);
+
+  return {
+    '--bg': theme.bg,
+    '--bg-2': theme.bg2,
+    '--panel': theme.panel,
+    '--red': theme.accent,
+    '--red-hot': theme.accentHot,
+    '--cream': theme.ink,
+    '--ash': theme.muted,
+    '--bg-rgb': bgRgb,
+    '--panel-rgb': panelRgb,
+    '--ink-rgb': inkRgb,
+    '--accent-rgb': accentRgb,
+    '--accent-hot-rgb': accentHotRgb,
+    '--on-accent': lightAccent ? '#09090b' : '#ffffff',
+    '--on-accent-muted': lightAccent ? 'rgba(9, 9, 11, 0.65)' : 'rgba(255, 255, 255, 0.7)',
+    '--line': lightBg ? 'rgba(0, 0, 0, 0.1)' : `rgba(${inkRgb}, 0.12)`,
+    '--line-red': `rgba(${accentHotRgb}, 0.36)`,
+  } as CSSProperties;
+}
 
 export type SiteLayout = {
   order: SectionId[];

@@ -1,9 +1,8 @@
-import type { CSSProperties } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { artist, site, stats, instruments, pillars, genreTags, pressAssets, contact } from '@/lib/content';
 import CopyButton from '@/components/CopyButton';
-import { getContent } from '@/lib/cms';
+import { getContent, getThemeStyle } from '@/lib/cms';
 import PrintButton from '@/components/PrintButton';
 import ClientFX from '@/components/ClientFX';
 
@@ -30,15 +29,7 @@ export const revalidate = 3600;
 export default async function PressKit() {
   const c = await getContent();
   const { theme } = c;
-  const themeVars = {
-    '--bg': theme.bg,
-    '--bg-2': theme.bg2,
-    '--panel': theme.panel,
-    '--red': theme.accent,
-    '--red-hot': theme.accentHot,
-    '--cream': theme.ink,
-    '--ash': theme.muted,
-  } as CSSProperties;
+  const themeVars = getThemeStyle(theme);
 
   const linkRows = [
     { p: 'Official Website', href: site.url },
@@ -51,7 +42,7 @@ export default async function PressKit() {
   ].map((r) => ({ ...r, u: stripScheme(r.href) }));
 
   return (
-    <div className="site-theme-root epk-modern" data-radius={theme.radius} style={themeVars}>
+    <div className="site-theme-root epk-modern" data-preset={theme.preset} data-radius={theme.radius} style={themeVars}>
       <div className="pk-toolbar">
         <Link className="pk-brand" href="/">
           {/* eslint-disable-next-line @next/next/no-img-element */}

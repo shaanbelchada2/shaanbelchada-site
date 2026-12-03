@@ -1531,3 +1531,191 @@ html.has-custom-cursor .c-ring {
   .pk-footer { padding: 12px 0 0 !important; }
   a { text-decoration: none; }
 }
+
+/* ============================================================
+   DYNAMIC ACCENT HARMONY & LUXURY MONOCHROME THEME
+   ============================================================ */
+.site-theme-root ::selection {
+  background: var(--red);
+  color: var(--on-accent, #ffffff);
+}
+.site-theme-root .nav {
+  background: rgba(var(--bg-rgb, 7, 6, 13), 0.84);
+}
+.site-theme-root .pk-toolbar,
+.site-theme-root .adm-top {
+  background: rgba(var(--bg-rgb, 7, 6, 13), 0.9);
+}
+.site-theme-root .nav-cta {
+  color: var(--on-accent, #ffffff) !important;
+}
+.site-theme-root .btn-red,
+.site-theme-root .pk-btn.red,
+.site-theme-root .adm-tab.on,
+.site-theme-root .pf-pill.on,
+.site-theme-root .ch-tab.on,
+.site-theme-root .ch-tab.on span,
+.site-theme-root .copy-btn:hover,
+.site-theme-root .copy-btn.done,
+.site-theme-root .epk-dl-chip:hover i,
+.site-theme-root .adm-upload:hover,
+.site-theme-root .gtag.hot,
+.site-theme-root .inst-cell.hot .inst-name,
+.site-theme-root .c-ring.labeled .c-label,
+.site-theme-root .marquee-track span {
+  color: var(--on-accent, #ffffff);
+}
+.site-theme-root .inst-cell.hot .inst-idx,
+.site-theme-root .inst-cell.hot .inst-sub,
+.site-theme-root .marquee-track span i {
+  color: var(--on-accent-muted, rgba(255, 255, 255, 0.7));
+}
+.site-theme-root .cover-play::after,
+.site-theme-root .vplay span::after {
+  border-left-color: var(--on-accent, #ffffff);
+}
+.site-theme-root .vplay span {
+  background: rgba(var(--accent-rgb, 124, 58, 237), 0.92);
+}
+.site-theme-root .wp-art,
+.site-theme-root .pk-wp-mini {
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(var(--accent-rgb, 124, 58, 237), 0.22), transparent 60%),
+    radial-gradient(ellipse at 80% 90%, rgba(var(--accent-hot-rgb, 168, 85, 247), 0.12), transparent 55%),
+    linear-gradient(160deg, var(--panel), var(--bg));
+}
+.site-theme-root .press-band-dark {
+  background: radial-gradient(ellipse at 18% 0%, rgba(var(--accent-rgb, 124, 58, 237), 0.12), transparent 58%), var(--bg-2);
+}
+.site-theme-root .epk-showcase-card {
+  background: linear-gradient(155deg, rgba(var(--accent-rgb, 124, 58, 237), 0.1), rgba(var(--panel-rgb, 23, 19, 38), 0.96) 52%);
+}
+.site-theme-root .epk-dl-chip {
+  background: rgba(var(--bg-rgb, 7, 6, 13), 0.65);
+}
+.site-theme-root .epk-dl-chip:hover,
+.site-theme-root .disc-drop-btn:hover,
+.site-theme-root .c-ring.hover,
+.site-theme-root .adm-error,
+.site-theme-root .hsw-btn.on {
+  background: rgba(var(--accent-rgb, 124, 58, 237), 0.13);
+}
+.site-theme-root .epk-dl-chip i {
+  background: rgba(var(--accent-rgb, 124, 58, 237), 0.14);
+}
+.site-theme-root .copy-btn {
+  background: rgba(var(--accent-rgb, 124, 58, 237), 0.09);
+}
+.site-theme-root .pk-usage,
+.site-theme-root .adm-note {
+  background: rgba(var(--accent-rgb, 124, 58, 237), 0.06);
+}
+.site-theme-root .pk-contact {
+  background: linear-gradient(155deg, rgba(var(--accent-rgb, 124, 58, 237), 0.1), var(--panel) 58%);
+}
+.site-theme-root .contact {
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(var(--accent-rgb, 124, 58, 237), 0.15), transparent 65%),
+    linear-gradient(180deg, var(--bg-2), var(--bg));
+}
+.site-theme-root.adm-login,
+.site-theme-root .adm-login {
+  background: radial-gradient(ellipse at 50% 0%, var(--panel), var(--bg) 62%);
+}
+.site-theme-root .how-pill.on,
+.site-theme-root .rec-tab.on {
+  background: linear-gradient(155deg, rgba(var(--accent-hot-rgb, 168, 85, 247), 0.13), var(--panel));
+}
+.site-theme-root .logo-intro-ring {
+  box-shadow: 0 0 36px rgba(var(--accent-hot-rgb, 168, 85, 247), 0.28);
+}
+.site-theme-root .stage-curtain {
+  background: var(--bg);
+}
+
+/* ---- Signature Architectural Luxury Monochrome ---- */
+.site-theme-root[data-preset='monochrome'] {
+  --line: rgba(255, 255, 255, 0.11);
+  --line-red: rgba(255, 255, 255, 0.28);
+}
+.site-theme-root[data-preset='monochrome'] .story-text p,
+.site-theme-root[data-preset='monochrome'] .release-desc,
+.site-theme-root[data-preset='monochrome'] .inst-copy p,
+.site-theme-root[data-preset='monochrome'] .pk-text p,
+.site-theme-root[data-preset='monochrome'] .pk-bio-body,
+.site-theme-root[data-preset='monochrome'] .pk-disc-desc,
+.site-theme-root[data-preset='monochrome'] .pk-usage,
+.site-theme-root[data-preset='monochrome'] .adm-note {
+  color: #d4d4d8;
+}
+.site-theme-root[data-preset='monochrome'] .pillar p {
+  color: #a1a1aa;
+}
+.site-theme-root[data-preset='monochrome'] .btn-red,
+.site-theme-root[data-preset='monochrome'] .nav-cta,
+.site-theme-root[data-preset='monochrome'] .pk-btn.red {
+  background: linear-gradient(180deg, #fafafa 0%, #d4d4d8 100%);
+  color: #09090b !important;
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 26px rgba(255, 255, 255, 0.1);
+}
+.site-theme-root[data-preset='monochrome'] .btn-red:hover,
+.site-theme-root[data-preset='monochrome'] .nav-cta:hover,
+.site-theme-root[data-preset='monochrome'] .pk-btn.red:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  box-shadow: 0 12px 32px rgba(255, 255, 255, 0.18);
+}
+.site-theme-root[data-preset='monochrome'] .marquee {
+  background: linear-gradient(90deg, #0d0d0f 0%, #18181b 50%, #0d0d0f 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.site-theme-root[data-preset='monochrome'] .marquee-track span {
+  color: #f4f4f5;
+}
+.site-theme-root[data-preset='monochrome'] .marquee-track span i {
+  color: #71717a;
+}
+.site-theme-root[data-preset='monochrome'] .facts,
+.site-theme-root[data-preset='monochrome'] .disc-card,
+.site-theme-root[data-preset='monochrome'] .how-spotlight,
+.site-theme-root[data-preset='monochrome'] .rec-stage,
+.site-theme-root[data-preset='monochrome'] .epk-showcase-card,
+.site-theme-root[data-preset='monochrome'] .pillar,
+.site-theme-root[data-preset='monochrome'] .mgr,
+.site-theme-root[data-preset='monochrome'] .pk-bio-card,
+.site-theme-root[data-preset='monochrome'] .pk-contact,
+.site-theme-root[data-preset='monochrome'] .pk-links {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 22px 48px rgba(0, 0, 0, 0.55);
+}
+.site-theme-root[data-preset='monochrome'] .epk-showcase-card,
+.site-theme-root[data-preset='monochrome'] .pk-contact {
+  background: linear-gradient(155deg, #1f1f23 0%, #121214 58%);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+.site-theme-root[data-preset='monochrome'] .soc {
+  --brand: #e4e4e7 !important;
+}
+.site-theme-root[data-preset='monochrome'] .soc:hover .soc-logo {
+  background: #f4f4f5;
+  color: #09090b;
+  border-color: #f4f4f5;
+}
+.site-theme-root[data-preset='monochrome'] .rl.spotify:hover,
+.site-theme-root[data-preset='monochrome'] .rl.apple:hover,
+.site-theme-root[data-preset='monochrome'] .pk-disc-link {
+  border-color: #ffffff;
+  color: #ffffff;
+}
+.site-theme-root[data-preset='monochrome'] .adm-status.ok {
+  color: #e4e4e7;
+}
+.site-theme-root[data-preset='monochrome'] .release-art img,
+.site-theme-root[data-preset='monochrome'] .pk-disc-art,
+.site-theme-root[data-preset='monochrome'] .adm-img > img,
+.site-theme-root[data-preset='monochrome'] .adm-release-thumb,
+.site-theme-root[data-preset='monochrome'] .adm-img-empty {
+  background: #0a0a0c;
+}
+
