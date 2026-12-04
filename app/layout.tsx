@@ -70,6 +70,7 @@ const jsonLd = {
   name: 'Shaan Belchada',
   alternateName: 'Shaan Belchada',
   url: site.url,
+  email: 'management@shaanbelchada.com',
   image: `${site.url}/images/shaan-hero.jpg`,
   genre: artist.genres,
   foundingLocation: { '@type': 'Place', name: 'Bengaluru, India' },

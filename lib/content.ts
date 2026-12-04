@@ -64,13 +64,15 @@ export const links = {
   linktree: 'https://linktr.ee/ShaanBelchada',
 };
 
-/** Manager / contact — pulled from the original EPK. */
+/** Manager / contact — official @shaanbelchada.com addresses. */
 export const contact = {
   managerName: 'Sonal',
   managerRole: 'Artist Manager',
   phone: '+91 97426 27776',
   phoneHref: 'tel:+919742627776',
-  email: 'sonal.belchada@gmail.com',
+  email: 'management@shaanbelchada.com',
+  bookingsEmail: 'bookings@shaanbelchada.com',
+  generalEmail: 'contact@shaanbelchada.com',
   instagramDm: '@shaanbelchada.official',
   scope: 'Bookings · Press · Collaborations · Licensing',
 };

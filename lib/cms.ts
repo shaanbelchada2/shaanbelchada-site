@@ -304,7 +304,13 @@ export async function getContent(): Promise<SiteContent> {
       return o.photoCategories;
     })(),
     reels: Array.isArray(o.reels) ? o.reels.filter((r) => typeof r === 'string' && r.includes('instagram.com')) : DEFAULTS.reels,
-    contact: { ...DEFAULTS.contact, ...cleanStrings<SiteContact>(o.contact) },
+    contact: (() => {
+      const merged = { ...DEFAULTS.contact, ...cleanStrings<SiteContact>(o.contact) };
+      if (merged.email === 'sonal.belchada@gmail.com') {
+        merged.email = DEFAULTS.contact.email;
+      }
+      return merged;
+    })(),
     links: { ...DEFAULTS.links, ...cleanStrings<SiteLinks>(o.links) },
     updatedAt: o.updatedAt ?? null,
   };
