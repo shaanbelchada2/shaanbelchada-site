@@ -153,8 +153,8 @@ export const releases: Release[] = [
     year: '2027',
     date: 'January 2027',
     status: 'coming',
-    badge: 'Merchant Records · Jan 2027',
-    desc: 'Releasing in January 2027 under Merchant Records, Words on a Paper unfolds as an ambitious, deeply creative concept album coming out of India — pairing smooth, expressive vocals with jazz-inflected piano passages and unapologetically heavy eight-string guitar arrangements. Every lyric, melody, riff, beat and harmony written, performed and produced entirely by Shaan. A landmark upcoming release to watch out for.',
+    badge: 'Singer-Songwriter Debut · Jan 2027',
+    desc: 'Arriving in January 2027 under Merchant Records, Words on a Paper marks Shaan’s debut album as a singer-songwriter — and his official singing debut on record. Following two purely instrumental releases, he steps to the microphone for the first time on an ambitious concept album that pairs smooth, expressive lead vocals and original lyrics with jazz-inflected piano passages and crushing eight-string guitar arrangements — every part written, sung, performed and produced entirely by Shaan.',
   },
 ];
 

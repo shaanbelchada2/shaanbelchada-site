@@ -274,7 +274,18 @@ export async function getContent(): Promise<SiteContent> {
       coverWordsOnPaper: o.images?.coverWordsOnPaper ?? DEFAULTS.images.coverWordsOnPaper,
     },
     imageFrames: o.imageFrames ?? {},
-    releases: Array.isArray(o.releases) && o.releases.length > 0 ? o.releases : DEFAULTS.releases,
+    releases: (() => {
+      if (!Array.isArray(o.releases) || o.releases.length === 0) return DEFAULTS.releases;
+      const isPreVocalDebutCopy = !o.updatedAt || new Date(o.updatedAt).getTime() < Date.parse('2026-12-04T15:30:00Z');
+      if (!isPreVocalDebutCopy) return o.releases;
+      const defaultWop = DEFAULTS.releases.find((r) => r.slug === 'words-on-a-paper');
+      if (!defaultWop) return o.releases;
+      return o.releases.map((r) =>
+        r.slug === 'words-on-a-paper'
+          ? { ...r, kind: defaultWop.kind, badge: defaultWop.badge, desc: defaultWop.desc }
+          : r,
+      );
+    })(),
     photoCategories: (() => {
       if (!Array.isArray(o.photoCategories)) return DEFAULTS.photoCategories;
       const legacyOrder = 'drums,guitar,bass,keys,vocals,violin,solo';
