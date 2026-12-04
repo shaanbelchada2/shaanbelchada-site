@@ -30,7 +30,7 @@ export default function Press() {
             </div>
           </div>
 
-          <PressAssetsGrid className="epk-sc-assets" />
+          <PressAssetsGrid className="epk-sc-assets" isHome />
         </div>
       </div>
     </section>

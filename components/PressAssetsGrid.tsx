@@ -6,11 +6,13 @@ import { LOGO_PACK_ZIP, logoPackVariants, pressAssets } from '@/lib/content';
 
 type Props = {
   className: string;
+  isHome?: boolean;
 };
 
-export default function PressAssetsGrid({ className }: Props) {
+export default function PressAssetsGrid({ className, isHome = false }: Props) {
   const [open, setOpen] = useState(false);
   const [portalTarget, setPortalTarget] = useState<Element | null>(null);
+  const visibleAssets = isHome ? pressAssets.filter((a) => !a.hideOnHome) : pressAssets;
 
   useEffect(() => {
     setPortalTarget(document.querySelector('.site-theme-root') ?? document.body);
@@ -35,7 +37,7 @@ export default function PressAssetsGrid({ className }: Props) {
   return (
     <>
       <div className={className}>
-        {pressAssets.map((a) =>
+        {visibleAssets.map((a) =>
           a.isLogoPack ? (
             <button
               key={a.name}

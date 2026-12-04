@@ -231,12 +231,13 @@ export type PressAsset = {
   spec: string;
   note: string;
   isLogoPack?: boolean;
+  hideOnHome?: boolean;
 };
 
 /** Downloadable / linked press assets (only exposed in the Press Kit sections). */
 export const pressAssets: PressAsset[] = [
   { name: 'Official Press Portrait', file: '/images/gallery/mr-solo-03.jpg', spec: 'High-Res · JPG', note: 'Primary press portrait. Credit “Shaan Belchada”.' },
-  { name: 'Stage Silhouette Photo', file: '/images/shoot/hero-1.jpg', spec: '2880px · JPG', note: 'Wide editorial hero photo.' },
+  { name: 'Stage Silhouette Photo', file: '/images/shoot/hero-1.jpg', spec: '2880px · JPG', note: 'Wide editorial hero photo.', hideOnHome: true },
   { name: 'Official Logos & Monograms', file: LOGO_PACK_ZIP, spec: '4 Variants · ZIP Pack', note: 'Full logo & SB monogram in white and black (transparent PNGs).', isLogoPack: true },
   { name: 'Full Press Kit (PDF)', file: '/press/Shaan-Belchada-Press-Kit.pdf', spec: 'PDF · print-ready', note: 'Complete 2026 EPK document.' },
 ];
