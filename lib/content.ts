@@ -193,7 +193,7 @@ export const pressAssets = [
   { name: 'Official Press Portrait', file: '/images/gallery/mr-solo-03.jpg', spec: 'High-Res · JPG', note: 'Primary press portrait. Credit “Shaan Belchada”.' },
   { name: 'Stage Silhouette Photo', file: '/images/shoot/hero-1.jpg', spec: '2880px · JPG', note: 'Wide editorial hero photo.' },
   { name: 'SB Monogram — White', file: '/press/sb-monogram-white.png', spec: '500 × 500 · PNG · transparent', note: 'For dark backgrounds.' },
-  { name: 'Echoes — Album Art', file: '/press/cover-echoes-undiscovered-earth.png', spec: '470 × 470 · PNG', note: 'Use uncropped.' },
+  { name: 'SB Monogram — Black', file: '/press/sb-monogram-black.png', spec: '500 × 500 · PNG · transparent', note: 'For light backgrounds.' },
   { name: 'The Harrowing — EP Art', file: '/press/cover-the-harrowing.png', spec: '470 × 470 · PNG', note: 'Use uncropped.' },
   { name: 'Full Press Kit (PDF)', file: '/press/Shaan-Belchada-Press-Kit.pdf', spec: 'PDF · print-ready', note: 'Complete 2026 EPK document.' },
 ];
