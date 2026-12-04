@@ -135,7 +135,7 @@ export default function Music({
                   <h3 className="disc-title display">{r.title}</h3>
                   <p className="disc-desc">{r.desc}</p>
 
-                  {(r.tracks?.length || r.spotifyEmbed) && (
+                  {(r.tracks?.length || r.spotifyEmbed) ? (
                     <div className="disc-dropdown">
                       <button
                         type="button"
@@ -172,6 +172,27 @@ export default function Music({
                           )}
                         </div>
                       )}
+                    </div>
+                  ) : (
+                    <div className="disc-upcoming-specs">
+                      <div className="disc-up-head">Album Highlights</div>
+                      <div className="disc-tracks">
+                        <span className="track">
+                          <b>01</b> Singer-Songwriter &amp; Vocal Debut
+                        </span>
+                        <span className="track">
+                          <b>02</b> Concept Album · Merchant Records
+                        </span>
+                        <span className="track">
+                          <b>03</b> Smooth Vocals · Jazz Piano · 8-String Metal
+                        </span>
+                        <span className="track">
+                          <b>04</b> Written, Sung, Played &amp; Produced Solo
+                        </span>
+                        <span className="track">
+                          <b>05</b> Worldwide Release · {r.date}
+                        </span>
+                      </div>
                     </div>
                   )}
                 </div>

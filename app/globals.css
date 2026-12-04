@@ -2244,7 +2244,7 @@ html.has-custom-cursor .c-ring {
   }
 }
 
-@media print {
+  @media print {
   .pk-award-embed {
     display: none !important;
   }
@@ -2252,6 +2252,224 @@ html.has-custom-cursor .c-ring {
     grid-template-columns: 1fr !important;
     padding: 10px 14px !important;
     margin-bottom: 10px !important;
+  }
+}
+
+/* ============================================================
+   HOMEPAGE SPACE UTILIZATION & ARCHITECTURAL GRID BALANCE
+   ============================================================ */
+section {
+  padding: clamp(64px, 7vw, 92px) 0;
+}
+.music-sec {
+  padding-top: clamp(64px, 7vw, 92px);
+}
+
+/* 01 What I Do — Equal-height 2-col story + full-width 3×3 Quick Reference */
+.story-interactive-grid {
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(24px, 3.6vw, 44px);
+  align-items: stretch;
+}
+.story-visual-card {
+  aspect-ratio: auto;
+  min-height: 430px;
+  height: 100%;
+}
+.story-visual-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.story-right {
+  justify-content: center;
+}
+.story-text p:last-of-type {
+  margin-bottom: 0;
+}
+.story-text .pull {
+  margin-top: 24px;
+  margin-bottom: 0;
+}
+
+.facts-bento {
+  margin-top: 28px;
+  border-radius: 20px;
+  padding: 24px 26px 26px;
+  overflow: hidden;
+}
+.facts-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.facts-sub {
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ash);
+  font-weight: 600;
+}
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.f-cell {
+  background: rgba(var(--bg-rgb, 7, 6, 13), 0.52);
+  padding: 15px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.f-cell .f-key {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ash);
+  font-weight: 600;
+}
+.f-cell .f-val {
+  text-align: left;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--cream);
+  font-weight: 500;
+}
+
+/* 02 How I Do It — Stretch instrument tiles evenly beside spotlight */
+.how-stage {
+  align-items: stretch;
+}
+.how-pills {
+  grid-auto-rows: 1fr;
+}
+.how-pill {
+  justify-content: center;
+}
+
+/* 03 Discography — Upcoming release highlights fill Card 3 symmetrically */
+.disc-upcoming-specs {
+  margin-top: 4px;
+  margin-bottom: 14px;
+}
+.disc-up-head {
+  width: 100%;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--red-hot);
+  padding: 10px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+/* 06 Instagram — Full-width 2-column showcase with zero dead side margins */
+.ig-showcase {
+  display: grid;
+  grid-template-columns: 0.84fr 1.16fr;
+  gap: 24px;
+  align-items: stretch;
+}
+.ig-side-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 3.2vw, 36px);
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 20px 44px rgba(0, 0, 0, 0.38);
+}
+.ig-side-title {
+  font-size: clamp(24px, 2.8vw, 34px);
+  color: var(--cream);
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+.ig-side-desc {
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: var(--ash);
+  margin-bottom: 20px;
+}
+.site-theme-root[data-preset='monochrome'] .ig-side-desc,
+.site-theme-root[data-preset='monochromeNocturne'] .ig-side-desc {
+  color: #d4d4d8;
+}
+.ig-side-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 26px;
+}
+.ig-side-tags span {
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--cream);
+  border: 1px solid var(--line);
+  background: rgba(var(--bg-rgb, 7, 6, 13), 0.55);
+  border-radius: 9999px;
+  padding: 6px 13px;
+}
+.ig-showcase .ig-profile {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  border-radius: 20px;
+}
+.ig-showcase .ig-profile iframe {
+  height: 540px;
+}
+
+/* 07 Connect & 08 Contact — Crisp rounding & vertical alignment */
+.site-theme-root[data-radius='apple'] .socials {
+  border-radius: 20px;
+  overflow: hidden;
+}
+.site-theme-root[data-radius='apple'] .mgr {
+  border-radius: 20px;
+}
+.contact-grid {
+  align-items: center;
+}
+
+@media (max-width: 960px) {
+  .story-visual-card {
+    position: relative;
+    min-height: 340px;
+    height: auto;
+    aspect-ratio: 16 / 11;
+  }
+  .facts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ig-showcase {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .facts-grid {
+    grid-template-columns: 1fr;
+  }
+  .facts-bento {
+    padding: 18px 16px !important;
+  }
+  .ig-showcase .ig-profile iframe {
+    height: 480px;
   }
 }
 

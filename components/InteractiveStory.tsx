@@ -147,34 +147,40 @@ export default function InteractiveStory({ text }: { text: SiteText }) {
                       </a>{' '}
                       Watch out for his upcoming{' '}
                       <strong>concept album <em>Words on a Paper</em></strong>, releasing in{' '}
-                      <strong>January 2027 under Merchant Records</strong> — written, performed, and produced entirely solo.
+                      <strong>January 2027 under Merchant Records</strong> — marking his singing debut as a singer-songwriter,
+                      written, performed, and produced entirely solo.
                     </p>
                   </>
                 )}
                 <div className="pull">&ldquo;{text.quote}&rdquo;</div>
               </div>
-
-              <aside className="facts" data-scrub="pop">
-                <div className="facts-title">Quick Reference</div>
-                {[
-                  ['Artist', artist.fullName],
-                  ['Age & Journey', `${artist.age} years old · Started music at age ${artist.startedAge}`],
-                  ['Based In', artist.city],
-                  ['Signature Sound', 'Heavy 8-String Metal · Smooth Vocals · Jazz Piano'],
-                  ['Instruments', `${artist.instrumentsCount} (written, played & produced solo)`],
-                  ['Recognition', 'National Solo Champion · Award-Winning Composer'],
-                  ['IFP Festival Award', 'Track of the Year (Rock) — "Monster Inside"'],
-                  ['Label', 'Merchant Records (Upcoming Release)'],
-                  ['Watch Out For', 'Words on a Paper — Concept Album (January 2027)'],
-                ].map(([k, v]) => (
-                  <div className="f-row" key={k}>
-                    <span className="f-key">{k}</span>
-                    <span className="f-val">{v}</span>
-                  </div>
-                ))}
-              </aside>
             </div>
           </div>
+
+          <aside className="facts facts-bento" data-scrub="up">
+            <div className="facts-head">
+              <span className="facts-title" style={{ marginBottom: 0 }}>Quick Reference</span>
+              <span className="facts-sub">Artist Snapshot &amp; Milestones</span>
+            </div>
+            <div className="facts-grid">
+              {[
+                ['Artist', artist.fullName],
+                ['Age & Journey', `${artist.age} years old · Started music at age ${artist.startedAge}`],
+                ['Based In', artist.city],
+                ['Signature Sound', 'Heavy 8-String Metal · Smooth Vocals · Jazz Piano'],
+                ['Instruments', `${artist.instrumentsCount} (written, played & produced solo)`],
+                ['Recognition', 'National Solo Champion · Award-Winning Composer'],
+                ['IFP Festival Award', 'Track of the Year (Rock) — "Monster Inside"'],
+                ['Label', 'Merchant Records (Upcoming Release)'],
+                ['Watch Out For', 'Words on a Paper — Vocal Debut Concept Album (Jan 2027)'],
+              ].map(([k, v]) => (
+                <div className="f-cell" key={k}>
+                  <span className="f-key">{k}</span>
+                  <span className="f-val">{v}</span>
+                </div>
+              ))}
+            </div>
+          </aside>
         </div>
       </section>
 

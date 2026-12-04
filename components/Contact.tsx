@@ -7,7 +7,7 @@ export default function Contact({ contact: c, links }: { contact: SiteContact; l
     <section id="contact" className="contact">
       <div className="wrap">
         <div className="chapter rv">
-          <span className="chapter-n">09</span>
+          <span className="chapter-n">08</span>
           <span className="chapter-l">Get In Touch</span>
         </div>
         <div className="contact-grid">

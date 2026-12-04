@@ -27,7 +27,7 @@ export default function Videos({ videos, links }: { videos: Video[]; links: Site
         <div className="vid-head">
           <div>
             <div className="chapter rv" style={{ marginBottom: 8 }}>
-              <span className="chapter-n">03</span>
+              <span className="chapter-n">04</span>
               <span className="chapter-l">Videos</span>
             </div>
             <h2 className="h2 display" data-scrub="up" style={{ marginBottom: 0 }}>

@@ -43,7 +43,7 @@ const DEFAULTS: SiteContent = {
     ...DEFAULT_HERO_MOTION,
   },
   layout: {
-    order: ['about', 'music', 'videos', 'instruments', 'identity', 'instagram', 'press', 'connect', 'contact'],
+    order: ['about', 'music', 'videos', 'instruments', 'identity', 'press', 'instagram', 'connect', 'contact'],
     hidden: [],
   },
   text: {
@@ -256,7 +256,14 @@ export async function getContent(): Promise<SiteContent> {
       slideIntervalSec: clampNum(hm?.slideIntervalSec, 2.5, 20, DEFAULTS.heroMotion.slideIntervalSec),
     },
     layout: {
-      order: validOrder.length ? [...validOrder, ...missingSections] : DEFAULTS.layout.order,
+      order: (() => {
+        if (!validOrder.length) return DEFAULTS.layout.order;
+        const joined = validOrder.join(',');
+        if (joined === 'about,music,videos,instruments,identity,instagram,press,connect,contact') {
+          return DEFAULTS.layout.order;
+        }
+        return [...validOrder, ...missingSections];
+      })(),
       hidden: Array.isArray(o.layout?.hidden)
         ? o.layout!.hidden.filter((id): id is SectionId => ALL_SECTIONS.some((s) => s.id === id))
         : DEFAULTS.layout.hidden,
