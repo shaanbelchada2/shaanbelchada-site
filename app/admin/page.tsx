@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { pressAssets } from '@/lib/content';
 import { getContent, getThemeStyle } from '@/lib/cms';
 import AdminPanel from '@/components/AdminPanel';
 import PromoteButton from '@/components/PromoteButton';
@@ -63,29 +62,10 @@ export default async function AdminDashboard() {
       <div className="adm-wrap">
         <AdminPanel content={content} />
 
-        {/* 06 — DOWNLOADS */}
-        <section className="adm-blk">
-          <div className="pk-blk-head">
-            <span className="pk-blk-n">07</span>
-            <span className="pk-blk-l">Press Assets · downloads</span>
-          </div>
-          <div className="adm-assets">
-            {pressAssets.map((a) => (
-              <a className="epk-dl-chip" key={a.name} href={a.file} download>
-                <div>
-                  <b>{a.name}</b>
-                  <span>{a.spec}</span>
-                </div>
-                <i>↓</i>
-              </a>
-            ))}
-          </div>
-        </section>
-
         {/* 07 — QUICK LINKS */}
         <section className="adm-blk">
           <div className="pk-blk-head">
-            <span className="pk-blk-n">08</span>
+            <span className="pk-blk-n">07</span>
             <span className="pk-blk-l">Quick links</span>
           </div>
           <div className="adm-links">

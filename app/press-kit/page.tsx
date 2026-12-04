@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { artist, site, stats, instruments, pillars, genreTags, pressAssets, contact } from '@/lib/content';
+import { artist, site, stats, instruments, pillars, genreTags, contact } from '@/lib/content';
 import CopyButton from '@/components/CopyButton';
+import PressAssetsGrid from '@/components/PressAssetsGrid';
 import { getContent, getThemeStyle } from '@/lib/cms';
 import PrintButton from '@/components/PrintButton';
 import ClientFX from '@/components/ClientFX';
@@ -319,17 +320,7 @@ export default async function PressKit() {
             <h2 className="pk-h2 display">
               Photos, logos &amp; <em>artwork</em>
             </h2>
-            <div className="pk-assets">
-              {pressAssets.map((a) => (
-                <a className="epk-dl-chip" key={a.name} href={a.file} download>
-                  <div>
-                    <b>{a.name}</b>
-                    <span>{a.spec}</span>
-                  </div>
-                  <i>↓</i>
-                </a>
-              ))}
-            </div>
+            <PressAssetsGrid className="pk-assets" />
             <div className="pk-usage">
               <b>Usage Guidelines</b>Credit photos to &ldquo;Courtesy of Shaan Belchada&rdquo;. Always spell the artist name{' '}
               <strong style={{ color: 'var(--cream)' }}>Shaan Belchada</strong>. Logos and artwork must not be stretched,

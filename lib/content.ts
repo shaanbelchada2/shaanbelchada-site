@@ -188,13 +188,56 @@ export const bios = {
     'Shaan Belchada — redefining the alternative metal scene in India with smooth vocals, jazz piano elements & heavy 8-string guitar arrangements. IFP award-winning composer (“Monster Inside”) · Upcoming concept album Words on a Paper arriving January 2027 via Merchant Records.',
 };
 
-/** Downloadable / linked press assets. */
-export const pressAssets = [
+/** Official Logo & Monogram media pack (ZIP + 4 transparent 500×500 PNGs). */
+export const LOGO_PACK_ZIP = '/press/Shaan-Belchada-Logo-Pack.zip';
+
+export type LogoPackVariant = {
+  name: string;
+  file: string;
+  swatch: 'dark' | 'light';
+  spec: string;
+};
+
+export const logoPackVariants: LogoPackVariant[] = [
+  {
+    name: 'Full Logo — White',
+    file: '/press/logos/Shaan-Belchada-Logo-White.png',
+    swatch: 'dark',
+    spec: 'Dark backgrounds · 500 × 500 PNG',
+  },
+  {
+    name: 'Full Logo — Black',
+    file: '/press/logos/Shaan-Belchada-Logo-Black.png',
+    swatch: 'light',
+    spec: 'Light backgrounds · 500 × 500 PNG',
+  },
+  {
+    name: 'SB Monogram — White',
+    file: '/press/logos/SB-Monogram-White.png',
+    swatch: 'dark',
+    spec: 'Dark backgrounds · 500 × 500 PNG',
+  },
+  {
+    name: 'SB Monogram — Black',
+    file: '/press/logos/SB-Monogram-Black.png',
+    swatch: 'light',
+    spec: 'Light backgrounds · 500 × 500 PNG',
+  },
+];
+
+export type PressAsset = {
+  name: string;
+  file: string;
+  spec: string;
+  note: string;
+  isLogoPack?: boolean;
+};
+
+/** Downloadable / linked press assets (only exposed in the Press Kit sections). */
+export const pressAssets: PressAsset[] = [
   { name: 'Official Press Portrait', file: '/images/gallery/mr-solo-03.jpg', spec: 'High-Res · JPG', note: 'Primary press portrait. Credit “Shaan Belchada”.' },
   { name: 'Stage Silhouette Photo', file: '/images/shoot/hero-1.jpg', spec: '2880px · JPG', note: 'Wide editorial hero photo.' },
-  { name: 'SB Monogram — White', file: '/press/sb-monogram-white.png', spec: '500 × 500 · PNG · transparent', note: 'For dark backgrounds.' },
-  { name: 'SB Monogram — Black', file: '/press/sb-monogram-black.png', spec: '500 × 500 · PNG · transparent', note: 'For light backgrounds.' },
-  { name: 'The Harrowing — EP Art', file: '/press/cover-the-harrowing.png', spec: '470 × 470 · PNG', note: 'Use uncropped.' },
+  { name: 'Official Logos & Monograms', file: LOGO_PACK_ZIP, spec: '4 Variants · ZIP Pack', note: 'Full logo & SB monogram in white and black (transparent PNGs).', isLogoPack: true },
   { name: 'Full Press Kit (PDF)', file: '/press/Shaan-Belchada-Press-Kit.pdf', spec: 'PDF · print-ready', note: 'Complete 2026 EPK document.' },
 ];
 
