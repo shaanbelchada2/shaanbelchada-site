@@ -19,7 +19,10 @@ export default function Music({
   links: SiteLinks;
   heading?: string;
 }) {
-  const [openSlug, setOpenSlug] = useState<string | null>(releases[0]?.slug ?? null);
+  const [collapsedSlugs, setCollapsedSlugs] = useState<Record<string, boolean>>({});
+
+  const toggleSlug = (slug: string) =>
+    setCollapsedSlugs((prev) => ({ ...prev, [slug]: !prev[slug] }));
 
   const slotFor = (r: Release): keyof SiteImages | null =>
     r.slug === 'echoes-of-the-undiscovered-earth'
@@ -81,7 +84,7 @@ export default function Music({
             const coverSrc = coverFor(r);
             const slot = slotFor(r);
             const frame = slot ? imageFrames?.[slot] : undefined;
-            const isOpen = openSlug === r.slug;
+            const isOpen = !collapsedSlugs[r.slug];
 
             return (
               <article className={`disc-card${isOpen ? ' expanded' : ''}`} data-scrub="drop" data-scrub-offset={i * 0.08} key={r.slug}>
@@ -138,7 +141,7 @@ export default function Music({
                         type="button"
                         className="disc-drop-btn"
                         aria-expanded={isOpen}
-                        onClick={() => setOpenSlug(isOpen ? null : r.slug)}
+                        onClick={() => toggleSlug(r.slug)}
                       >
                         <span>{isOpen ? 'Hide Tracklist & Player' : `Tracklist & Player (${r.tracks?.length ?? 0})`}</span>
                         <i>{isOpen ? '▴' : '▾'}</i>
