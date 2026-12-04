@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { artist, instruments, pillars } from '@/lib/content';
+import { artist, awardTrack, instruments, pillars } from '@/lib/content';
 import type { SiteText } from '@/lib/cmsTypes';
 
 const CHAPTERS = [
@@ -32,10 +32,11 @@ const CHAPTERS = [
   {
     id: 'ifp',
     num: '04',
-    label: 'IFP Award · "Monster Inside"',
-    title: 'Honoured at Asia’s largest creative festival.',
+    label: 'IFP Winner · Track of the Year',
+    title: '“Monster Inside” — IFP Track of the Year (Rock).',
     photo: '/images/gallery/mv-eight-string-portal.jpg',
-    copy: 'Shaan won an IFP (India Film Project) award for composing the original song "Monster Inside" — standing out at Asia’s largest creativity and culture festival, renowned for its high-intensity 50-Hour Music Challenge.',
+    copy: 'Shaan won Track of the Year in the Rock category at the IFP (India Film Project) festival for his original song “Monster Inside” — standing out at Asia’s largest creativity and culture festival.',
+    listenHref: awardTrack.spotifyUrl,
   },
   {
     id: 'next',
@@ -110,6 +111,15 @@ export default function InteractiveStory({ text }: { text: SiteText }) {
                 <span className="sv-num">{ch.num}</span>
                 <h3 className="display sv-title">{ch.title}</h3>
                 <p>{ch.copy}</p>
+                {'listenHref' in ch && ch.listenHref && (
+                  <a
+                    className="story-listen-chip"
+                    href="#monster-inside"
+                    data-cursor="PLAY"
+                  >
+                    ▶ Listen to “Monster Inside” ↓
+                  </a>
+                )}
               </div>
             </div>
 
@@ -130,9 +140,12 @@ export default function InteractiveStory({ text }: { text: SiteText }) {
                     <p>
                       Trained in <strong>Western classical piano and drums</strong> with roots in{' '}
                       <strong>Hindustani classical music</strong>, he is both a{' '}
-                      <span className="hl">national solo-instrumentalist champion</span> and an{' '}
-                      <span className="hl">IFP (India Film Project) award-winning composer</span> for{' '}
-                      <em>&ldquo;Monster Inside.&rdquo;</em> Watch out for his upcoming{' '}
+                      <span className="hl">national solo-instrumentalist champion</span> and winner of{' '}
+                      <span className="hl">Track of the Year (Rock) at the IFP Festival</span> for{' '}
+                      <a href="#monster-inside" style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>
+                        <em>&ldquo;Monster Inside.&rdquo;</em>
+                      </a>{' '}
+                      Watch out for his upcoming{' '}
                       <strong>concept album <em>Words on a Paper</em></strong>, releasing in{' '}
                       <strong>January 2027 under Merchant Records</strong> — written, performed, and produced entirely solo.
                     </p>
@@ -150,7 +163,7 @@ export default function InteractiveStory({ text }: { text: SiteText }) {
                   ['Signature Sound', 'Heavy 8-String Metal · Smooth Vocals · Jazz Piano'],
                   ['Instruments', `${artist.instrumentsCount} (written, played & produced solo)`],
                   ['Recognition', 'National Solo Champion · Award-Winning Composer'],
-                  ['IFP Award', 'Winner for Original Song "Monster Inside" (India Film Project)'],
+                  ['IFP Festival Award', 'Track of the Year (Rock) — "Monster Inside"'],
                   ['Label', 'Merchant Records (Upcoming Release)'],
                   ['Watch Out For', 'Words on a Paper — Concept Album (January 2027)'],
                 ].map(([k, v]) => (

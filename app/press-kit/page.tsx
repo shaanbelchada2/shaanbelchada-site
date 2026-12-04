@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { artist, site, stats, instruments, pillars, genreTags, contact } from '@/lib/content';
+import { artist, awardTrack, site, stats, instruments, pillars, genreTags, contact } from '@/lib/content';
 import CopyButton from '@/components/CopyButton';
 import PressAssetsGrid from '@/components/PressAssetsGrid';
 import { getContent, getThemeStyle } from '@/lib/cms';
@@ -148,9 +148,9 @@ export default async function PressKit() {
                   Trained in <strong>Western classical piano and drums</strong>, with roots in{' '}
                   <strong>Hindustani classical music</strong>, Shaan taught himself eight-string guitar, five-string bass,
                   violin, synthesizers, and more by ear. He is both a{' '}
-                  <span className="hl">national solo-instrumentalist champion</span> and an{' '}
-                  <span className="hl">IFP (India Film Project) award-winning composer</span>, honoured at Asia&apos;s
-                  largest creativity and culture festival for composing the original track <em>&ldquo;Monster Inside.&rdquo;</em>
+                  <span className="hl">national solo-instrumentalist champion</span> and winner of{' '}
+                  <span className="hl">Track of the Year (Rock) at the IFP (India Film Project) festival</span> — Asia&apos;s
+                  largest creativity and culture festival — for composing the original track <em>&ldquo;Monster Inside.&rdquo;</em>
                 </p>
                 <p>
                   Following his debut album <em>Echoes of the Undiscovered Earth</em> and solo-piano EP <em>The Harrowing</em>,
@@ -172,7 +172,7 @@ export default async function PressKit() {
                   ['Training', 'Western Classical · Hindustani Classical · Self-taught'],
                   ['Role', 'Singer-Songwriter · Award-Winning Composer · Producer'],
                   ['Recognition', 'National Solo Champion · Award-Winning Composer'],
-                  ['IFP Award', 'Winner for Original Song "Monster Inside" (India Film Project)'],
+                  ['IFP Festival Award', 'Track of the Year (Rock) — "Monster Inside"'],
                   ['Label', 'Merchant Records (Upcoming Release)'],
                   ['Upcoming', 'Words on a Paper — Concept Album (January 2027)'],
                 ].map(([k, v]) => (
@@ -222,6 +222,25 @@ export default async function PressKit() {
             <h2 className="pk-h2 display">
               The music <em>so far</em>
             </h2>
+            <div className="pk-award-single">
+              <div>
+                <div className="pk-disc-meta">★ IFP Festival Winner · {awardTrack.award}</div>
+                <h3 className="pk-disc-title display">{awardTrack.title}</h3>
+                <p className="pk-disc-desc" style={{ marginBottom: 8 }}>{awardTrack.desc}</p>
+                <a className="pk-disc-link" href={awardTrack.spotifyUrl} target="_blank" rel="noopener">
+                  Listen to &ldquo;{awardTrack.title}&rdquo; on Spotify →
+                </a>
+              </div>
+              <div className="pk-award-embed">
+                <iframe
+                  src={`https://open.spotify.com/embed/track/${awardTrack.spotifyTrackId}?utm_source=generator&theme=0`}
+                  height={80}
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                  loading="lazy"
+                  title={`${awardTrack.title} on Spotify`}
+                />
+              </div>
+            </div>
             {c.releases.map((r) => {
               const cover =
                 r.slug === 'echoes-of-the-undiscovered-earth'

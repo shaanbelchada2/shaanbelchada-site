@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import type { Release } from '@/lib/content';
+import { awardTrack, type Release } from '@/lib/content';
 import BrandIcon from './BrandIcon';
 import type { ImageFrame, SiteImages, SiteLinks } from '@/lib/cmsTypes';
 
@@ -41,9 +41,40 @@ export default function Music({
       <div className="wrap">
         <div className="chapter">
           <span className="chapter-n">03</span>
-          <span className="chapter-l">Discography</span>
+          <span className="chapter-l">Discography &amp; Featured Single</span>
         </div>
         <h2 className="h2 display" data-scrub="up">{heading}</h2>
+
+        {/* IFP Track of the Year (Rock) — Playable Single Spotlight */}
+        <article className="award-track-card" id="monster-inside" data-scrub="up">
+          <div className="award-track-copy">
+            <span className="award-track-pill">
+              ★ IFP Festival Winner · {awardTrack.award}
+            </span>
+            <h3 className="display award-track-title">{awardTrack.title}</h3>
+            <p className="award-track-desc">{awardTrack.desc}</p>
+            <div className="award-track-actions">
+              <a
+                className="rl rl-ico spotify"
+                href={awardTrack.spotifyUrl}
+                target="_blank"
+                rel="noopener"
+                data-cursor="PLAY"
+              >
+                <BrandIcon brand="spotify" size={15} /> Stream on Spotify →
+              </a>
+            </div>
+          </div>
+          <div className="award-track-player">
+            <iframe
+              src={`https://open.spotify.com/embed/track/${awardTrack.spotifyTrackId}?utm_source=generator&theme=0`}
+              height={152}
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"
+              title={`${awardTrack.title} — IFP Track of the Year (Rock) on Spotify`}
+            />
+          </div>
+        </article>
 
         <div className="disc-grid">
           {releases.map((r, i) => {

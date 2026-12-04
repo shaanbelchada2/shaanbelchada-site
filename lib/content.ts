@@ -41,7 +41,7 @@ export const artist = {
   startedAge: 3,
   accolades: [
     'National solo-instrumentalist champion',
-    'IFP (India Film Project) Award-Winning Composer — "Monster Inside"',
+    'IFP Festival Winner — Track of the Year (Rock) for "Monster Inside"',
   ],
 };
 
@@ -80,6 +80,16 @@ export const youtube = {
   handle: '@ShaanBelchada',
   channelId: 'UC4chuccCzMyvJhVg93zgY8w',
   channelUrl: 'https://www.youtube.com/@ShaanBelchada',
+};
+
+/** Award-winning single spotlighted for immediate streaming on the site. */
+export const awardTrack = {
+  title: 'Monster Inside',
+  award: 'Track of the Year · Rock Category',
+  festival: 'IFP Festival (India Film Project)',
+  spotifyUrl: 'https://open.spotify.com/track/1PZzY2MZS7SMh6U7UTdw9h',
+  spotifyTrackId: '1PZzY2MZS7SMh6U7UTdw9h',
+  desc: 'Winner of Track of the Year in the Rock category at the IFP (India Film Project) festival — Asia’s largest creativity and culture festival. Written, performed and produced by Shaan.',
 };
 
 export type Release = {
@@ -183,9 +193,9 @@ export const bios = {
   short:
     'Shaan Belchada is a Bengaluru-based singer-songwriter, IFP award-winning composer and multi-instrumentalist redefining the alternative metal scene pouring out of India — blending smooth vocals, jazz-inflected piano and heavy eight-string guitar arrangements ahead of his upcoming concept album Words on a Paper, releasing in January 2027 under Merchant Records.',
   full:
-    'Shaan Belchada is a singer-songwriter, award-winning composer, producer and multi-instrumentalist from Bengaluru who is redefining the alternative and progressive metal scene pouring out of India. Having started music behind a drum kit at the age of three — and now at 14 years old commanding more than twenty instruments — Shaan stays uncompromisingly heavy with crushing eight-string guitar arrangements while weaving smooth, expressive vocals and rich jazz piano voicings straight into modern metal songcraft. Both a national solo-instrumentalist champion and an IFP (India Film Project) award winner — honoured at Asia’s largest creativity and culture festival for his original composition “Monster Inside” — he writes, performs and produces every part of his music himself. Following his debut album Echoes of the Undiscovered Earth and solo-piano EP The Harrowing (2025), his upcoming concept album Words on a Paper releases in January 2027 under Merchant Records — cementing him as one of the standout artists to watch out of India.',
+    'Shaan Belchada is a singer-songwriter, award-winning composer, producer and multi-instrumentalist from Bengaluru who is redefining the alternative and progressive metal scene pouring out of India. Having started music behind a drum kit at the age of three — and now at 14 years old commanding more than twenty instruments — Shaan stays uncompromisingly heavy with crushing eight-string guitar arrangements while weaving smooth, expressive vocals and rich jazz piano voicings straight into modern metal songcraft. Both a national solo-instrumentalist champion and winner of Track of the Year in the Rock category at the IFP (India Film Project) festival for his original composition “Monster Inside”, he writes, performs and produces every part of his music himself. Following his debut album Echoes of the Undiscovered Earth and solo-piano EP The Harrowing (2025), his upcoming concept album Words on a Paper releases in January 2027 under Merchant Records — cementing him as one of the standout artists to watch out of India.',
   caption:
-    'Shaan Belchada — redefining the alternative metal scene in India with smooth vocals, jazz piano elements & heavy 8-string guitar arrangements. IFP award-winning composer (“Monster Inside”) · Upcoming concept album Words on a Paper arriving January 2027 via Merchant Records.',
+    'Shaan Belchada — redefining the alternative metal scene in India with smooth vocals, jazz piano elements & heavy 8-string guitar arrangements. IFP Festival Track of the Year (Rock) winner for “Monster Inside” · Upcoming concept album Words on a Paper arriving January 2027 via Merchant Records.',
 };
 
 /** Official Logo & Monogram media pack (ZIP + 4 transparent 500×500 PNGs). */
