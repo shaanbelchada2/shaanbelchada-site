@@ -92,6 +92,17 @@ export const THEME_PRESETS: Record<string, Omit<SiteTheme, 'preset'> & { label: 
     muted: '#8e8e93',
     radius: 'apple',
   },
+  monochromeNocturne: {
+    label: 'Monochrome Nocturne',
+    bg: '#050505',
+    bg2: '#0e0016',
+    panel: '#14001f',
+    accent: '#e4e4e7',
+    accentHot: '#ffffff',
+    ink: '#f5f5f7',
+    muted: '#8e8e93',
+    radius: 'apple',
+  },
 };
 
 function hexToRgbTuple(hex: string, fallback: string): string {

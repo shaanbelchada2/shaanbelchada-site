@@ -1694,8 +1694,9 @@ html.has-custom-cursor .c-ring {
   background: var(--bg);
 }
 
-/* ---- Signature Architectural Luxury Monochrome ---- */
-.site-theme-root[data-preset='monochrome'] {
+/* ---- Signature Architectural Luxury Monochrome & Monochrome Nocturne (#14001F) ---- */
+.site-theme-root[data-preset='monochrome'],
+.site-theme-root[data-preset='monochromeNocturne'] {
   --line: rgba(255, 255, 255, 0.11);
   --line-red: rgba(255, 255, 255, 0.28);
 }
@@ -1706,15 +1707,27 @@ html.has-custom-cursor .c-ring {
 .site-theme-root[data-preset='monochrome'] .pk-bio-body,
 .site-theme-root[data-preset='monochrome'] .pk-disc-desc,
 .site-theme-root[data-preset='monochrome'] .pk-usage,
-.site-theme-root[data-preset='monochrome'] .adm-note {
+.site-theme-root[data-preset='monochrome'] .adm-note,
+.site-theme-root[data-preset='monochromeNocturne'] .story-text p,
+.site-theme-root[data-preset='monochromeNocturne'] .release-desc,
+.site-theme-root[data-preset='monochromeNocturne'] .inst-copy p,
+.site-theme-root[data-preset='monochromeNocturne'] .pk-text p,
+.site-theme-root[data-preset='monochromeNocturne'] .pk-bio-body,
+.site-theme-root[data-preset='monochromeNocturne'] .pk-disc-desc,
+.site-theme-root[data-preset='monochromeNocturne'] .pk-usage,
+.site-theme-root[data-preset='monochromeNocturne'] .adm-note {
   color: #d4d4d8;
 }
-.site-theme-root[data-preset='monochrome'] .pillar p {
+.site-theme-root[data-preset='monochrome'] .pillar p,
+.site-theme-root[data-preset='monochromeNocturne'] .pillar p {
   color: #a1a1aa;
 }
 .site-theme-root[data-preset='monochrome'] .btn-red,
 .site-theme-root[data-preset='monochrome'] .nav-cta,
-.site-theme-root[data-preset='monochrome'] .pk-btn.red {
+.site-theme-root[data-preset='monochrome'] .pk-btn.red,
+.site-theme-root[data-preset='monochromeNocturne'] .btn-red,
+.site-theme-root[data-preset='monochromeNocturne'] .nav-cta,
+.site-theme-root[data-preset='monochromeNocturne'] .pk-btn.red {
   background: linear-gradient(180deg, #fafafa 0%, #d4d4d8 100%);
   color: #09090b !important;
   border-color: rgba(255, 255, 255, 0.9);
@@ -1722,7 +1735,10 @@ html.has-custom-cursor .c-ring {
 }
 .site-theme-root[data-preset='monochrome'] .btn-red:hover,
 .site-theme-root[data-preset='monochrome'] .nav-cta:hover,
-.site-theme-root[data-preset='monochrome'] .pk-btn.red:hover {
+.site-theme-root[data-preset='monochrome'] .pk-btn.red:hover,
+.site-theme-root[data-preset='monochromeNocturne'] .btn-red:hover,
+.site-theme-root[data-preset='monochromeNocturne'] .nav-cta:hover,
+.site-theme-root[data-preset='monochromeNocturne'] .pk-btn.red:hover {
   background: #ffffff;
   border-color: #ffffff;
   box-shadow: 0 12px 32px rgba(255, 255, 255, 0.18);
@@ -1732,10 +1748,17 @@ html.has-custom-cursor .c-ring {
   border-top: 1px solid rgba(255, 255, 255, 0.14);
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
-.site-theme-root[data-preset='monochrome'] .marquee-track span {
+.site-theme-root[data-preset='monochromeNocturne'] .marquee {
+  background: linear-gradient(90deg, #09000f 0%, #14001f 50%, #09000f 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.site-theme-root[data-preset='monochrome'] .marquee-track span,
+.site-theme-root[data-preset='monochromeNocturne'] .marquee-track span {
   color: #f4f4f5;
 }
-.site-theme-root[data-preset='monochrome'] .marquee-track span i {
+.site-theme-root[data-preset='monochrome'] .marquee-track span i,
+.site-theme-root[data-preset='monochromeNocturne'] .marquee-track span i {
   color: #71717a;
 }
 .site-theme-root[data-preset='monochrome'] .facts,
@@ -1747,7 +1770,17 @@ html.has-custom-cursor .c-ring {
 .site-theme-root[data-preset='monochrome'] .mgr,
 .site-theme-root[data-preset='monochrome'] .pk-bio-card,
 .site-theme-root[data-preset='monochrome'] .pk-contact,
-.site-theme-root[data-preset='monochrome'] .pk-links {
+.site-theme-root[data-preset='monochrome'] .pk-links,
+.site-theme-root[data-preset='monochromeNocturne'] .facts,
+.site-theme-root[data-preset='monochromeNocturne'] .disc-card,
+.site-theme-root[data-preset='monochromeNocturne'] .how-spotlight,
+.site-theme-root[data-preset='monochromeNocturne'] .rec-stage,
+.site-theme-root[data-preset='monochromeNocturne'] .epk-showcase-card,
+.site-theme-root[data-preset='monochromeNocturne'] .pillar,
+.site-theme-root[data-preset='monochromeNocturne'] .mgr,
+.site-theme-root[data-preset='monochromeNocturne'] .pk-bio-card,
+.site-theme-root[data-preset='monochromeNocturne'] .pk-contact,
+.site-theme-root[data-preset='monochromeNocturne'] .pk-links {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 22px 48px rgba(0, 0, 0, 0.55);
 }
 .site-theme-root[data-preset='monochrome'] .epk-showcase-card,
@@ -1755,21 +1788,48 @@ html.has-custom-cursor .c-ring {
   background: linear-gradient(155deg, #1f1f23 0%, #121214 58%);
   border-color: rgba(255, 255, 255, 0.18);
 }
-.site-theme-root[data-preset='monochrome'] .soc {
+.site-theme-root[data-preset='monochromeNocturne'] .hero-shade {
+  background: linear-gradient(to top, var(--bg) 2%, rgba(20, 0, 31, 0.72) 26%, rgba(20, 0, 31, 0.14) 48%, rgba(5, 5, 5, 0) 62%);
+}
+.site-theme-root[data-preset='monochromeNocturne'] .vid-band {
+  background: linear-gradient(180deg, #0b0012 0%, #14001f 50%, #0b0012 100%);
+}
+.site-theme-root[data-preset='monochromeNocturne'] .press-band-dark {
+  background:
+    radial-gradient(ellipse at 18% 0%, rgba(255, 255, 255, 0.05), transparent 58%),
+    linear-gradient(180deg, #14001f 0%, #09000f 100%);
+}
+.site-theme-root[data-preset='monochromeNocturne'] .epk-showcase-card,
+.site-theme-root[data-preset='monochromeNocturne'] .pk-contact {
+  background: linear-gradient(155deg, #1f0330 0%, #14001f 58%, #0b0012 100%);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+.site-theme-root[data-preset='monochromeNocturne'] .contact {
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(255, 255, 255, 0.06), transparent 65%),
+    linear-gradient(180deg, #0e0016 0%, #14001f 52%, #050505 100%);
+}
+.site-theme-root[data-preset='monochrome'] .soc,
+.site-theme-root[data-preset='monochromeNocturne'] .soc {
   --brand: #e4e4e7 !important;
 }
-.site-theme-root[data-preset='monochrome'] .soc:hover .soc-logo {
+.site-theme-root[data-preset='monochrome'] .soc:hover .soc-logo,
+.site-theme-root[data-preset='monochromeNocturne'] .soc:hover .soc-logo {
   background: #f4f4f5;
   color: #09090b;
   border-color: #f4f4f5;
 }
 .site-theme-root[data-preset='monochrome'] .rl.spotify:hover,
 .site-theme-root[data-preset='monochrome'] .rl.apple:hover,
-.site-theme-root[data-preset='monochrome'] .pk-disc-link {
+.site-theme-root[data-preset='monochrome'] .pk-disc-link,
+.site-theme-root[data-preset='monochromeNocturne'] .rl.spotify:hover,
+.site-theme-root[data-preset='monochromeNocturne'] .rl.apple:hover,
+.site-theme-root[data-preset='monochromeNocturne'] .pk-disc-link {
   border-color: #ffffff;
   color: #ffffff;
 }
-.site-theme-root[data-preset='monochrome'] .adm-status.ok {
+.site-theme-root[data-preset='monochrome'] .adm-status.ok,
+.site-theme-root[data-preset='monochromeNocturne'] .adm-status.ok {
   color: #e4e4e7;
 }
 .site-theme-root[data-preset='monochrome'] .release-art img,
@@ -1778,6 +1838,13 @@ html.has-custom-cursor .c-ring {
 .site-theme-root[data-preset='monochrome'] .adm-release-thumb,
 .site-theme-root[data-preset='monochrome'] .adm-img-empty {
   background: #0a0a0c;
+}
+.site-theme-root[data-preset='monochromeNocturne'] .release-art img,
+.site-theme-root[data-preset='monochromeNocturne'] .pk-disc-art,
+.site-theme-root[data-preset='monochromeNocturne'] .adm-img > img,
+.site-theme-root[data-preset='monochromeNocturne'] .adm-release-thumb,
+.site-theme-root[data-preset='monochromeNocturne'] .adm-img-empty {
+  background: #0c0013;
 }
 
 /* ============================================================
@@ -1962,7 +2029,8 @@ html.has-custom-cursor .c-ring {
   border-color: var(--red);
   color: var(--on-accent, #ffffff);
 }
-.site-theme-root[data-preset='monochrome'] .logo-variant-dl:hover {
+.site-theme-root[data-preset='monochrome'] .logo-variant-dl:hover,
+.site-theme-root[data-preset='monochromeNocturne'] .logo-variant-dl:hover {
   background: #ffffff;
   border-color: #ffffff;
   color: #09090b;
