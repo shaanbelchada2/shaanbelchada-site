@@ -313,6 +313,16 @@ export default function AdminPanel({ content }: { content: SiteContent }) {
     setPhotoCategories((prev) => prev.filter((c) => c.id !== catId));
   }
 
+  function movePhotoCategory(index: number, dir: -1 | 1) {
+    setPhotoCategories((prev) => {
+      const next = [...prev];
+      const target = index + dir;
+      if (target < 0 || target >= next.length) return prev;
+      [next[index], next[target]] = [next[target], next[index]];
+      return next;
+    });
+  }
+
   function updatePhotoCategory(catId: string, patch: Partial<PhotoCategory>) {
     setPhotoCategories((prev) => prev.map((c) => (c.id === catId ? { ...c, ...patch } : c)));
   }
@@ -692,13 +702,33 @@ export default function AdminPanel({ content }: { content: SiteContent }) {
                 </button>
               </div>
 
-              {photoCategories.map((cat) => (
+              {photoCategories.map((cat, idx) => (
                 <div className="adm-release-card" key={cat.id}>
                   <div className="adm-label-row" style={{ marginBottom: 8 }}>
                     <b className="display" style={{ fontSize: 16 }}>{cat.title}</b>
-                    <button type="button" className="pk-btn" onClick={() => removePhotoCategory(cat.id)}>
-                      Remove Type
-                    </button>
+                    <div className="adm-sec-btns">
+                      <button
+                        type="button"
+                        className="pk-btn"
+                        disabled={idx === 0}
+                        onClick={() => movePhotoCategory(idx, -1)}
+                        aria-label={`Move ${cat.title} up`}
+                      >
+                        ↑
+                      </button>
+                      <button
+                        type="button"
+                        className="pk-btn"
+                        disabled={idx === photoCategories.length - 1}
+                        onClick={() => movePhotoCategory(idx, 1)}
+                        aria-label={`Move ${cat.title} down`}
+                      >
+                        ↓
+                      </button>
+                      <button type="button" className="pk-btn" onClick={() => removePhotoCategory(cat.id)}>
+                        Remove Type
+                      </button>
+                    </div>
                   </div>
 
                   <label className="adm-label">Category Name</label>

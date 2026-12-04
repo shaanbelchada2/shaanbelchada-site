@@ -90,6 +90,21 @@ const DEFAULTS: SiteContent = {
   releases: releaseDefaults,
   photoCategories: [
     {
+      id: 'solo',
+      title: 'Solo & Portraits',
+      description: 'Official artist portraits and stage silhouettes.',
+      photos: [
+        { id: 'sl-1', url: '/images/gallery/mv-stage-silhouette.jpg', caption: 'Stage Silhouette' },
+        { id: 'sl-2', url: '/images/gallery/mr-solo-01.jpg', caption: 'Portrait I' },
+        { id: 'sl-3', url: '/images/gallery/mr-solo-02.jpg', caption: 'Portrait II' },
+        { id: 'sl-4', url: '/images/gallery/mr-solo-03.jpg', caption: 'Portrait III' },
+        { id: 'sl-5', url: '/images/gallery/mr-solo-04.jpg', caption: 'Portrait IV' },
+        { id: 'sl-6', url: '/images/gallery/mr-solo-05.jpg', caption: 'Portrait V' },
+        { id: 'sl-7', url: '/images/gallery/mr-solo-06.jpg', caption: 'Portrait VI' },
+        { id: 'sl-8', url: '/images/gallery/mr-solo-07.jpg', caption: 'Portrait VII' },
+      ],
+    },
+    {
       id: 'drums',
       title: 'Drums',
       description: 'Behind the kit — music video and studio sessions.',
@@ -155,21 +170,6 @@ const DEFAULTS: SiteContent = {
         { id: 'vl-1', url: '/images/gallery/mr-violin-01.jpg', caption: 'Violin — Studio I' },
         { id: 'vl-2', url: '/images/gallery/mr-violin-02.jpg', caption: 'Violin — Studio II' },
         { id: 'vl-3', url: '/images/gallery/mr-violin-03.jpg', caption: 'Violin — Studio III' },
-      ],
-    },
-    {
-      id: 'solo',
-      title: 'Solo & Portraits',
-      description: 'Official artist portraits and stage silhouettes.',
-      photos: [
-        { id: 'sl-1', url: '/images/gallery/mv-stage-silhouette.jpg', caption: 'Stage Silhouette' },
-        { id: 'sl-2', url: '/images/gallery/mr-solo-01.jpg', caption: 'Portrait I' },
-        { id: 'sl-3', url: '/images/gallery/mr-solo-02.jpg', caption: 'Portrait II' },
-        { id: 'sl-4', url: '/images/gallery/mr-solo-03.jpg', caption: 'Portrait III' },
-        { id: 'sl-5', url: '/images/gallery/mr-solo-04.jpg', caption: 'Portrait IV' },
-        { id: 'sl-6', url: '/images/gallery/mr-solo-05.jpg', caption: 'Portrait V' },
-        { id: 'sl-7', url: '/images/gallery/mr-solo-06.jpg', caption: 'Portrait VI' },
-        { id: 'sl-8', url: '/images/gallery/mr-solo-07.jpg', caption: 'Portrait VII' },
       ],
     },
   ],
@@ -275,7 +275,16 @@ export async function getContent(): Promise<SiteContent> {
     },
     imageFrames: o.imageFrames ?? {},
     releases: Array.isArray(o.releases) && o.releases.length > 0 ? o.releases : DEFAULTS.releases,
-    photoCategories: Array.isArray(o.photoCategories) ? o.photoCategories : DEFAULTS.photoCategories,
+    photoCategories: (() => {
+      if (!Array.isArray(o.photoCategories)) return DEFAULTS.photoCategories;
+      const legacyOrder = 'drums,guitar,bass,keys,vocals,violin,solo';
+      if (o.photoCategories.map((c) => c.id).join(',') === legacyOrder) {
+        const preferred = ['solo', 'drums', 'guitar', 'bass', 'keys', 'vocals', 'violin'];
+        const byId = new Map(o.photoCategories.map((c) => [c.id, c]));
+        return preferred.map((id) => byId.get(id)!).filter(Boolean);
+      }
+      return o.photoCategories;
+    })(),
     reels: Array.isArray(o.reels) ? o.reels.filter((r) => typeof r === 'string' && r.includes('instagram.com')) : DEFAULTS.reels,
     contact: { ...DEFAULTS.contact, ...cleanStrings<SiteContact>(o.contact) },
     links: { ...DEFAULTS.links, ...cleanStrings<SiteLinks>(o.links) },
