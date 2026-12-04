@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { artist, stats } from '@/lib/content';
 import HeroStage, { HERO_SCENES } from './HeroStage';
 import { DEFAULT_HERO_MOTION, type HeroMotion, type ImageFrame, type SiteImages, type SiteLinks, type SiteText } from '@/lib/cmsTypes';
@@ -64,9 +65,9 @@ export default function Hero({
       <div className="hero-top">
         <Image className="hero-logo" src="/images/sb-monogram-white.png" alt="SB monogram" width={50} height={50} />
         <div className="hero-top-right">
-          <a className="btn btn-ghost hero-photos-link" href="/photos" data-cursor="VIEW">
+          <Link className="btn btn-ghost hero-photos-link" href="/photos" data-cursor="VIEW">
             Photos →
-          </a>
+          </Link>
         </div>
       </div>
 

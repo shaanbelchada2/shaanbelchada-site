@@ -1086,8 +1086,13 @@ html.has-custom-cursor .c-ring {
 /* ============ HERO TOP BAR & PHOTOS SUBPAGE ============ */
 .hero-top {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  z-index: 6;
+}
+.hero-top-right {
+  pointer-events: auto;
 }
 .hero-photos-link {
+  pointer-events: auto;
   padding: 9px 18px !important; font-size: 11px !important;
   background: rgba(7, 6, 13, 0.55); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
 }
