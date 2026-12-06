@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const slide1 = content.images.heroSlide1 || '/images/shoot/hero-1.jpg';
   const ogImageUrl =
     slide1 === '/images/shoot/hero-1.jpg'
-      ? `${baseHost}/og-hero.jpg?v=2`
+      ? `${baseHost}/og-hero-v3.jpg`
       : slide1.startsWith('http')
         ? slide1
         : `${baseHost}${slide1}`;

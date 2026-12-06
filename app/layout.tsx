@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const slide1 = content.images.heroSlide1 || '/images/shoot/hero-1.jpg';
   const ogImageUrl =
     slide1 === '/images/shoot/hero-1.jpg'
-      ? `${baseHost}/og-hero.jpg?v=2`
+      ? `${baseHost}/og-hero-v3.jpg`
       : slide1.startsWith('http')
         ? slide1
         : `${baseHost}${slide1}`;
@@ -47,14 +47,8 @@ export async function generateMetadata(): Promise<Metadata> {
     authors: [{ name: 'Shaan Belchada' }],
     creator: 'Shaan Belchada',
     alternates: { canonical: '/' },
-    icons: {
-      icon: [
-        { url: '/icon-purple.svg', type: 'image/svg+xml' },
-        { url: '/icon-192.png?v=purple', sizes: '192x192', type: 'image/png' },
-      ],
-      shortcut: ['/icon-purple.svg'],
-      apple: [{ url: '/apple-touch-icon-purple.png', sizes: '180x180', type: 'image/png' }],
-    },
+    // Favicon (app/icon.svg) and Apple touch icon (app/apple-icon.png) are
+    // auto-detected and content-hashed by Next from the app directory.
     openGraph: {
       type: 'website',
       title: 'Shaan Belchada — Official Website',
@@ -98,7 +92,7 @@ const jsonLd = {
   alternateName: 'Shaan Belchada',
   url: site.url,
   email: 'management@shaanbelchada.com',
-  image: 'https://www.shaanbelchada.com/og-hero.jpg',
+  image: 'https://www.shaanbelchada.com/og-hero-v3.jpg',
   genre: artist.genres,
   foundingLocation: { '@type': 'Place', name: 'Bengaluru, India' },
   member: {
