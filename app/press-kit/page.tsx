@@ -425,9 +425,8 @@ export default async function PressKit() {
                 </div>
                 <div className="mgr-row">
                   <span className="mgr-k">Bookings &amp; General</span>
-                  <span className="mgr-v" style={{ fontSize: 14 }}>
+                  <span className="mgr-v mgr-v-multi">
                     <a href={`mailto:${contact.bookingsEmail}`}>{contact.bookingsEmail}</a>
-                    {' · '}
                     <a href={`mailto:${contact.generalEmail}`}>{contact.generalEmail}</a>
                   </span>
                 </div>

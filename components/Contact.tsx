@@ -45,9 +45,8 @@ export default function Contact({ contact: c, links }: { contact: SiteContact; l
             </div>
             <div className="mgr-row">
               <span className="mgr-k">Bookings &amp; General</span>
-              <span className="mgr-v" style={{ fontSize: 15 }}>
+              <span className="mgr-v mgr-v-multi">
                 <a href={`mailto:${base.bookingsEmail}`}>{base.bookingsEmail}</a>
-                {' · '}
                 <a href={`mailto:${base.generalEmail}`}>{base.generalEmail}</a>
               </span>
             </div>
