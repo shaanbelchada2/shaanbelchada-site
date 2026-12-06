@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const slide1 = content.images.heroSlide1 || '/images/shoot/hero-1.jpg';
   const ogImageUrl =
     slide1 === '/images/shoot/hero-1.jpg'
-      ? `${baseHost}/og-hero.jpg`
+      ? `${baseHost}/og-hero.jpg?v=2`
       : slide1.startsWith('http')
         ? slide1
         : `${baseHost}${slide1}`;
@@ -25,12 +25,21 @@ export async function generateMetadata(): Promise<Metadata> {
       'Official electronic press kit for Shaan Belchada — biography, discography, approved bios, press photos, logos and contact. Bengaluru singer-songwriter, composer & multi-instrumentalist.',
     alternates: { canonical: '/press-kit' },
     openGraph: {
-      type: 'profile',
+      type: 'website',
       title: 'Shaan Belchada — Electronic Press Kit',
       description: 'Biography, discography, approved bios, press photos, logos and contact for Shaan Belchada.',
       url: `${baseHost}/press-kit`,
       siteName: 'Shaan Belchada',
-      images: [{ url: ogImageUrl, width: 1200, height: 630, alt: 'Shaan Belchada — Electronic Press Kit' }],
+      images: [
+        {
+          url: ogImageUrl,
+          secureUrl: ogImageUrl,
+          type: 'image/jpeg',
+          width: 1200,
+          height: 630,
+          alt: 'Shaan Belchada — Electronic Press Kit',
+        },
+      ],
       locale: 'en_IN',
     },
     twitter: {

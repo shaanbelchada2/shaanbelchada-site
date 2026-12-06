@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const slide1 = content.images.heroSlide1 || '/images/shoot/hero-1.jpg';
   const ogImageUrl =
     slide1 === '/images/shoot/hero-1.jpg'
-      ? `${baseHost}/og-hero.jpg`
+      ? `${baseHost}/og-hero.jpg?v=2`
       : slide1.startsWith('http')
         ? slide1
         : `${baseHost}${slide1}`;
@@ -56,7 +56,7 @@ export async function generateMetadata(): Promise<Metadata> {
       apple: [{ url: '/apple-touch-icon-purple.png', sizes: '180x180', type: 'image/png' }],
     },
     openGraph: {
-      type: 'profile',
+      type: 'website',
       title: 'Shaan Belchada — Official Website',
       description:
         'Redefining the alternative metal scene pouring out of India with smooth vocals, jazz piano voicings & heavy eight-string guitar arrangements. Upcoming singer-songwriter debut concept album Words on a Paper releasing January 2027 under Merchant Records.',
@@ -65,6 +65,8 @@ export async function generateMetadata(): Promise<Metadata> {
       images: [
         {
           url: ogImageUrl,
+          secureUrl: ogImageUrl,
+          type: 'image/jpeg',
           width: 1200,
           height: 630,
           alt: 'Shaan Belchada — Official Website',

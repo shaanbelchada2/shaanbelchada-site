@@ -20,6 +20,6 @@ rsync -az --delete \
     "$LOCAL_DIR/" "${SERVER}:${DEV_DIR}/"
 
 echo "🏗️ Building & restarting shaanbelchada-development (https://dev.shaanbelchada.com)..."
-ssh -o BatchMode=yes "$SERVER" "cd ${DEV_DIR} && ([ -d node_modules ] || npm ci) && NODE_OPTIONS='--max-old-space-size=1536' npm run build && sudo systemctl restart shaanbelchada-development"
+ssh -o BatchMode=yes "$SERVER" "cd ${DEV_DIR} && ([ -d node_modules ] || npm ci) && APP_ENV=development NODE_OPTIONS='--max-old-space-size=1536' npm run build && sudo systemctl restart shaanbelchada-development"
 
 echo "✅ Development deployed: https://dev.shaanbelchada.com (Production untouched)"
