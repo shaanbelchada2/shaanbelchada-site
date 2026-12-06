@@ -7,21 +7,40 @@ import { getContent, getThemeStyle } from '@/lib/cms';
 import PrintButton from '@/components/PrintButton';
 import ClientFX from '@/components/ClientFX';
 
-export const metadata: Metadata = {
-  title: 'Electronic Press Kit',
-  description:
-    'Official electronic press kit for Shaan Belchada — biography, discography, approved bios, press photos, logos and contact. Bengaluru singer-songwriter, composer & multi-instrumentalist.',
-  alternates: { canonical: '/press-kit' },
-  openGraph: {
-    type: 'profile',
-    title: 'Shaan Belchada — Electronic Press Kit',
-    description: 'Biography, discography, approved bios, press photos, logos and contact for Shaan Belchada.',
-    url: 'https://shaanbelchada.com/press-kit',
-    siteName: 'Shaan Belchada',
-    images: [{ url: `${site.shareBase}/og.jpg`, width: 1200, height: 630, alt: 'Shaan Belchada — Electronic Press Kit' }],
-    locale: 'en_IN',
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const isDev = process.env['APP_ENV'] === 'development';
+  const baseHost = isDev ? 'https://dev.shaanbelchada.com' : 'https://www.shaanbelchada.com';
+  const content = await getContent();
+  const slide1 = content.images.heroSlide1 || '/images/shoot/hero-1.jpg';
+  const ogImageUrl =
+    slide1 === '/images/shoot/hero-1.jpg'
+      ? `${baseHost}/og-hero.jpg`
+      : slide1.startsWith('http')
+        ? slide1
+        : `${baseHost}${slide1}`;
+
+  return {
+    title: 'Electronic Press Kit',
+    description:
+      'Official electronic press kit for Shaan Belchada — biography, discography, approved bios, press photos, logos and contact. Bengaluru singer-songwriter, composer & multi-instrumentalist.',
+    alternates: { canonical: '/press-kit' },
+    openGraph: {
+      type: 'profile',
+      title: 'Shaan Belchada — Electronic Press Kit',
+      description: 'Biography, discography, approved bios, press photos, logos and contact for Shaan Belchada.',
+      url: `${baseHost}/press-kit`,
+      siteName: 'Shaan Belchada',
+      images: [{ url: ogImageUrl, width: 1200, height: 630, alt: 'Shaan Belchada — Electronic Press Kit' }],
+      locale: 'en_IN',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: 'Shaan Belchada — Electronic Press Kit',
+      description: 'Biography, discography, approved bios, press photos, logos and contact for Shaan Belchada.',
+      images: [ogImageUrl],
+    },
+  };
+}
 
 const stripScheme = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
