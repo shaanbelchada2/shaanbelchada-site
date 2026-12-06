@@ -79,7 +79,7 @@ export async function generateMetadata(): Promise<Metadata> {
         'Smooth vocals, jazz piano elements & heavy 8-string guitar arrangements redefining alternative metal out of India. Concept album Words on a Paper arriving Jan 2027 via Merchant Records.',
       images: [ogImageUrl],
     },
-    robots: { index: !isDev, follow: !isDev },
+    robots: { index: true, follow: true },
   };
 }
 
