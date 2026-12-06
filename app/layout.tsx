@@ -12,13 +12,13 @@ export async function generateMetadata(): Promise<Metadata> {
   const isDev = process.env['APP_ENV'] === 'development';
   const baseHost = isDev ? 'https://dev.shaanbelchada.com' : 'https://www.shaanbelchada.com';
   const content = await getContent();
-  const slide1 = content.images.heroSlide1 || '/images/shoot/hero-1.jpg';
+  const slide2 = content.images.heroSlide2 || '/images/shoot/hero-2.jpg';
   const ogImageUrl =
-    slide1 === '/images/shoot/hero-1.jpg'
-      ? `${baseHost}/og-hero-v3.jpg`
-      : slide1.startsWith('http')
-        ? slide1
-        : `${baseHost}${slide1}`;
+    slide2 === '/images/shoot/hero-2.jpg'
+      ? `${baseHost}/og-guitar.jpg`
+      : slide2.startsWith('http')
+        ? slide2
+        : `${baseHost}${slide2}`;
 
   return {
     metadataBase: new URL(baseHost),
@@ -92,7 +92,7 @@ const jsonLd = {
   alternateName: 'Shaan Belchada',
   url: site.url,
   email: 'management@shaanbelchada.com',
-  image: 'https://www.shaanbelchada.com/og-hero-v3.jpg',
+  image: 'https://www.shaanbelchada.com/og-guitar.jpg',
   genre: artist.genres,
   foundingLocation: { '@type': 'Place', name: 'Bengaluru, India' },
   member: {
