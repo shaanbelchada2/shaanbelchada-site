@@ -2553,6 +2553,25 @@ section {
     border-right: 1px solid var(--line) !important;
   }
 
+  /* 01 What I Do: stack all 5 chapter tabs one below another on mobile (desktop unchanged) */
+  .chapter-tabs {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    overflow-x: visible !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 18px !important;
+    gap: 8px !important;
+  }
+  .ch-tab {
+    width: 100% !important;
+    justify-content: flex-start !important;
+    padding: 10px 16px !important;
+    font-size: 12px !important;
+    border-radius: 12px !important;
+    text-align: left;
+  }
+
   /* 01 What I Do: full-width visual card on top + detail section stacked cleanly below */
   .music-sec {
     padding-top: 44px !important;
