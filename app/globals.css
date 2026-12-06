@@ -2448,8 +2448,16 @@ section {
 }
 
 @media (max-width: 960px) {
+  .story-interactive-grid,
+  .how-stage,
+  .rec-stage,
+  .epk-showcase-card,
+  .contact-grid {
+    grid-template-columns: 1fr !important;
+  }
   .story-visual-card {
     position: relative;
+    width: 100%;
     min-height: 0 !important;
     height: auto !important;
     aspect-ratio: auto !important;
@@ -2472,6 +2480,9 @@ section {
     border-top: 1px solid var(--line);
     padding: 18px 20px 20px !important;
   }
+  .story-right {
+    width: 100%;
+  }
   .how-pills {
     grid-auto-rows: auto;
   }
@@ -2479,7 +2490,7 @@ section {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .ig-showcase {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr !important;
   }
 }
 
@@ -2542,16 +2553,20 @@ section {
     border-right: 1px solid var(--line) !important;
   }
 
-  /* 01 What I Do: properly proportioned 16:10 photo + clean stacked caption */
+  /* 01 What I Do: full-width visual card on top + detail section stacked cleanly below */
+  .music-sec {
+    padding-top: 44px !important;
+  }
   .story-interactive-grid {
-    gap: 20px;
+    grid-template-columns: 1fr !important;
+    gap: 22px !important;
   }
   .story-visual-card {
     border-radius: 16px !important;
   }
   .story-visual-card img {
     aspect-ratio: 16 / 10 !important;
-    max-height: 240px;
+    max-height: none;
   }
   .story-visual-cap {
     padding: 15px 16px 17px !important;
@@ -2634,6 +2649,7 @@ section {
     justify-content: center;
   }
   .disc-grid {
+    grid-template-columns: 1fr !important;
     gap: 18px;
     margin-top: 18px;
   }
