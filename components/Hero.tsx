@@ -63,7 +63,7 @@ export default function Hero({
       <HeroStage activeScene={scene} images={images} imageFrames={imageFrames} heroMotion={motion} />
 
       <div className="hero-top">
-        <Image className="hero-logo" src="/images/sb-monogram-white.png" alt="SB monogram" width={50} height={50} />
+        <Image className="hero-logo" src="/images/sb-monogram-white.png" alt="Shaan Belchada official monogram logo" width={50} height={50} />
         <div className="hero-top-right">
           <Link className="btn btn-ghost hero-photos-link" href="/photos" data-cursor="VIEW">
             Photos →

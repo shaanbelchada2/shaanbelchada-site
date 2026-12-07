@@ -1,11 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { getOverrides, saveOverrides, type Overrides } from '@/lib/cms';
+import { runSeoRefreshAndAudit } from '@/lib/seo';
 
 /**
- * Save team content, theme, layout, and release edits.
- * Auth enforced by middleware. Merges over current snapshot and persists
- * to Vercel Blob (production) or .local-cms.json (local dev).
+ * Save team content, theme, layout, SEO settings, and release edits.
+ * Auth enforced by middleware. Merges over current snapshot, persists
+ * to Vercel Blob or .local-cms.json, revalidates routes, and updates SEO audit.
  */
 export async function POST(req: NextRequest) {
   let body: Overrides;
@@ -30,15 +31,20 @@ export async function POST(req: NextRequest) {
       : current.reels,
     contact: body.contact ? { ...current.contact, ...body.contact } : current.contact,
     links: body.links ? { ...current.links, ...body.links } : current.links,
+    seo: body.seo ? { ...current.seo, ...body.seo } : current.seo,
     updatedAt: new Date().toISOString(),
   };
 
   await saveOverrides(next);
 
+  revalidatePath('/', 'layout');
   revalidatePath('/');
   revalidatePath('/photos');
   revalidatePath('/press-kit');
+  revalidatePath('/sitemap.xml');
   revalidatePath('/admin');
 
-  return NextResponse.json({ ok: true, updatedAt: next.updatedAt });
+  const seoSnapshot = await runSeoRefreshAndAudit('cms-save');
+
+  return NextResponse.json({ ok: true, updatedAt: next.updatedAt, seo: seoSnapshot });
 }

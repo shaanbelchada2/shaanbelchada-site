@@ -100,7 +100,7 @@ export default function Music({
                     >
                       <Image
                         src={coverSrc}
-                        alt={`${r.title} — cover art`}
+                        alt={`${r.title} by Shaan Belchada (${r.kind}, ${r.date}) — Official Cover Art`}
                         width={800}
                         height={800}
                         style={

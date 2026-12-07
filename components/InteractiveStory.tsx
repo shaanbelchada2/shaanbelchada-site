@@ -106,7 +106,7 @@ export default function InteractiveStory({ text }: { text: SiteText }) {
           <div className="story-interactive-grid">
             <div className="story-visual-card">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={ch.photo} alt={ch.title} />
+              <img src={ch.photo} alt={`Shaan Belchada — ${ch.label}: ${ch.title}`} />
               <div className="story-visual-cap">
                 <span className="sv-num">{ch.num}</span>
                 <h3 className="display sv-title">{ch.title}</h3>
@@ -216,7 +216,7 @@ export default function InteractiveStory({ text }: { text: SiteText }) {
               <div className="hs-feature">
                 <div className="hs-photo-wrap">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={instPhoto} alt={inst.name} />
+                  <img src={instPhoto} alt={`Shaan Belchada playing ${inst.name} — ${inst.sub}`} />
                 </div>
                 <div className="hs-copy-wrap">
                   <div className="hs-kicker">{inst.idx} · {inst.sub}</div>

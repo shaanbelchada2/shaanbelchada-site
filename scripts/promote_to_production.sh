@@ -21,6 +21,7 @@ rsync -a --delete \
     --exclude '.next' \
     --exclude '.env.local' \
     --exclude '.local-cms.json' \
+    --exclude '.local-seo-status.json' \
     --exclude 'public/uploads' \
     "$DEV_DIR/" "$PROD_DIR/"
 

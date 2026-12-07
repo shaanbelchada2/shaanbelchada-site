@@ -47,8 +47,8 @@ export default function PhotosGallery({ categories }: { categories: PhotoCategor
           Behind the <em>sound</em>
         </h1>
         <p className="photos-lead">
-          Studio sessions, live performances, and press photography — organized by collection with full high-resolution
-          downloads on every photo.
+          Official high-resolution studio sessions, stage performances, and press portraits of Bengaluru alternative metal
+          singer-songwriter and multi-instrumentalist Shaan Belchada — organized by instrument with instant downloads.
         </p>
 
         <div className="photos-filters" role="tablist" aria-label="Filter photo categories">
@@ -101,7 +101,7 @@ export default function PhotosGallery({ categories }: { categories: PhotoCategor
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={ph.url}
-                          alt={ph.caption || cat.title}
+                          alt={`Shaan Belchada — ${cat.title}${ph.caption ? `: ${ph.caption}` : ''}`}
                           loading="lazy"
                           style={
                             ph.frame

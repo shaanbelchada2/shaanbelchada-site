@@ -229,6 +229,38 @@ export type SiteLinks = {
   linktree: string;
 };
 
+export type SiteSeo = {
+  homeTitle: string;
+  homeDescription: string;
+  pressKitTitle: string;
+  pressKitDescription: string;
+  photosTitle: string;
+  photosDescription: string;
+  keywords: string;
+  googleSiteVerification: string;
+  bingSiteVerification: string;
+  indexNowEnabled: boolean;
+  refreshIntervalHours: number;
+};
+
+export const DEFAULT_SEO: SiteSeo = {
+  homeTitle: 'Shaan Belchada | Indian Alternative Metal Singer-Songwriter',
+  homeDescription:
+    'Official site of Shaan Belchada — Bengaluru alternative metal singer-songwriter, 20+ multi-instrumentalist & IFP winner. Words on a Paper arrives Jan 2027.',
+  pressKitTitle: 'Electronic Press Kit (EPK) & Bookings',
+  pressKitDescription:
+    'Official Shaan Belchada EPK for press, festivals & bookings — approved biographies, discography, high-res press photos, official logos & management contact.',
+  photosTitle: 'Official Photos & High-Res Gallery',
+  photosDescription:
+    'Download 34 high-resolution studio, stage & portrait photos of Shaan Belchada across eight-string guitar, drums, piano, bass, vocals & violin.',
+  keywords:
+    'Shaan Belchada, alternative metal India, progressive metal India, Indian metal musician, Bengaluru singer-songwriter, multi-instrumentalist India, Words on a Paper album, Merchant Records, Monster Inside IFP Track of the Year, Echoes of the Undiscovered Earth, The Harrowing EP, eight-string guitar metal, jazz piano metal',
+  googleSiteVerification: '',
+  bingSiteVerification: '',
+  indexNowEnabled: true,
+  refreshIntervalHours: 6,
+};
+
 export type EditableRelease = Release;
 
 export type ImageFrame = {
@@ -271,6 +303,7 @@ export type Overrides = {
   reels?: string[];
   contact?: Partial<SiteContact>;
   links?: Partial<SiteLinks>;
+  seo?: Partial<SiteSeo>;
   updatedAt?: string;
 };
 
@@ -286,6 +319,7 @@ export type SiteContent = {
   reels: string[];
   contact: SiteContact;
   links: SiteLinks;
+  seo: SiteSeo;
   updatedAt: string | null;
 };
 

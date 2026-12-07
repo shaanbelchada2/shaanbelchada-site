@@ -13,13 +13,16 @@ import type {
   SiteImages,
   SiteLayout,
   SiteLinks,
+  SiteSeo,
   SiteTheme,
 } from '@/lib/cmsTypes';
-import { ALL_SECTIONS, DEFAULT_FRAME, DEFAULT_HERO_MOTION, IMAGE_SLOTS, LINK_FIELDS, THEME_PRESETS } from '@/lib/cmsTypes';
+import { ALL_SECTIONS, DEFAULT_FRAME, DEFAULT_HERO_MOTION, DEFAULT_SEO, IMAGE_SLOTS, LINK_FIELDS, THEME_PRESETS } from '@/lib/cmsTypes';
+import type { SeoStatusSnapshot } from '@/lib/seo';
 import CopyButton from './CopyButton';
+import SeoAdminTab from './SeoAdminTab';
 
 type Status = { kind: 'idle' | 'saving' | 'ok' | 'err'; msg?: string };
-type TabId = 'theme' | 'layout' | 'copy' | 'albums' | 'photos' | 'images' | 'social' | 'press';
+type TabId = 'theme' | 'layout' | 'copy' | 'albums' | 'photos' | 'images' | 'social' | 'press' | 'seo';
 
 function StatusChip({ s }: { s: Status }) {
   if (s.kind === 'idle') return null;
@@ -174,9 +177,16 @@ const TABS: { id: TabId; label: string }[] = [
   { id: 'images', label: 'Hero & Images' },
   { id: 'social', label: 'Reels & Links' },
   { id: 'press', label: 'Press & Contact' },
+  { id: 'seo', label: 'SEO & Search' },
 ];
 
-export default function AdminPanel({ content }: { content: SiteContent }) {
+export default function AdminPanel({
+  content,
+  initialSeoStatus,
+}: {
+  content: SiteContent;
+  initialSeoStatus: SeoStatusSnapshot;
+}) {
   const router = useRouter();
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const previewWrapRef = useRef<HTMLDivElement>(null);
@@ -195,6 +205,9 @@ export default function AdminPanel({ content }: { content: SiteContent }) {
   const [reels, setReels] = useState<string[]>([...content.reels, '', '', '', '', '', ''].slice(0, 6));
   const [images, setImages] = useState(content.images);
   const [imageFrames, setImageFrames] = useState<Partial<Record<keyof SiteImages, ImageFrame>>>(content.imageFrames ?? {});
+  const [seo, setSeo] = useState<SiteSeo>(content.seo ?? DEFAULT_SEO);
+  const [seoStatus, setSeoStatus] = useState<SeoStatusSnapshot>(initialSeoStatus);
+  const [seoRefreshing, setSeoRefreshing] = useState(false);
   const [status, setStatus] = useState<Record<string, Status>>({});
 
   useEffect(() => {
@@ -237,12 +250,27 @@ export default function AdminPanel({ content }: { content: SiteContent }) {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || res.statusText);
+      if (data.seo) setSeoStatus(data.seo);
       setS(section, { kind: 'ok' });
       router.refresh();
       refreshPreview();
       setTimeout(() => setS(section, { kind: 'idle' }), 3500);
     } catch (e) {
       setS(section, { kind: 'err', msg: e instanceof Error ? e.message : 'failed' });
+    }
+  }
+
+  async function refreshSeoAudit() {
+    setSeoRefreshing(true);
+    try {
+      const res = await fetch('/api/admin/seo', { method: 'POST' });
+      const data = await res.json();
+      if (res.ok && data && typeof data.score === 'number') {
+        setSeoStatus(data);
+      }
+      router.refresh();
+    } finally {
+      setSeoRefreshing(false);
     }
   }
 
@@ -394,7 +422,7 @@ export default function AdminPanel({ content }: { content: SiteContent }) {
               className={`adm-tab${tab === t.id ? ' on' : ''}`}
               onClick={() => setTab(t.id)}
             >
-              {t.label}
+              {t.id === 'seo' ? `SEO (${seoStatus.score})` : t.label}
             </button>
           ))}
         </div>
@@ -977,6 +1005,18 @@ export default function AdminPanel({ content }: { content: SiteContent }) {
                 </div>
               </div>
             </section>
+          )}
+
+          {tab === 'seo' && (
+            <SeoAdminTab
+              seo={seo}
+              onChange={setSeo}
+              onSave={() => save('seo', { seo })}
+              saveStatus={status.seo ?? { kind: 'idle' }}
+              seoStatus={seoStatus}
+              onRefreshAudit={refreshSeoAudit}
+              refreshing={seoRefreshing}
+            />
           )}
         </div>
       </div>

@@ -12,6 +12,7 @@ import Footer from '@/components/Footer';
 import ClientFX from '@/components/ClientFX';
 import { getLatestVideos } from '@/lib/youtube';
 import { getContent, getThemeStyle, type SectionId } from '@/lib/cms';
+import { buildSiteJsonLd, getBaseHost } from '@/lib/seo';
 
 // Revalidate hourly (YouTube feed); team saves in /admin revalidate instantly.
 export const revalidate = 3600;
@@ -34,9 +35,11 @@ export default async function Home() {
   };
 
   const visibleOrder = layout.order.filter((id) => !layout.hidden.includes(id));
+  const jsonLd = buildSiteJsonLd(content, videos, getBaseHost());
 
   return (
     <div className="site-theme-root" data-preset={theme.preset} data-radius={theme.radius} style={themeVars}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Nav />
       <main>
         <Hero

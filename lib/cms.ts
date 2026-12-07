@@ -18,6 +18,7 @@ import {
 import {
   ALL_SECTIONS,
   DEFAULT_HERO_MOTION,
+  DEFAULT_SEO,
   THEME_PRESETS,
   type HeroMotionStyle,
   type Overrides,
@@ -180,6 +181,7 @@ const DEFAULTS: SiteContent = {
     email: contactDefaults.email,
   },
   links: { ...linkDefaults },
+  seo: { ...DEFAULT_SEO },
   updatedAt: null,
 };
 
@@ -314,6 +316,21 @@ export async function getContent(): Promise<SiteContent> {
       return merged;
     })(),
     links: { ...DEFAULTS.links, ...cleanStrings<SiteLinks>(o.links) },
+    seo: {
+      ...DEFAULTS.seo,
+      ...(cleanStrings(o.seo as Record<string, unknown> | undefined) as Partial<typeof DEFAULTS.seo>),
+      googleSiteVerification:
+        typeof o.seo?.googleSiteVerification === 'string'
+          ? o.seo.googleSiteVerification.trim()
+          : DEFAULTS.seo.googleSiteVerification,
+      bingSiteVerification:
+        typeof o.seo?.bingSiteVerification === 'string'
+          ? o.seo.bingSiteVerification.trim()
+          : DEFAULTS.seo.bingSiteVerification,
+      indexNowEnabled:
+        typeof o.seo?.indexNowEnabled === 'boolean' ? o.seo.indexNowEnabled : DEFAULTS.seo.indexNowEnabled,
+      refreshIntervalHours: clampNum(o.seo?.refreshIntervalHours, 1, 168, DEFAULTS.seo.refreshIntervalHours),
+    },
     updatedAt: o.updatedAt ?? null,
   };
 }

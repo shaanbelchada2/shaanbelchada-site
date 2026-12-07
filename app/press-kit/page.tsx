@@ -4,30 +4,23 @@ import { artist, awardTrack, site, stats, instruments, pillars, genreTags, conta
 import CopyButton from '@/components/CopyButton';
 import PressAssetsGrid from '@/components/PressAssetsGrid';
 import { getContent, getThemeStyle } from '@/lib/cms';
+import { buildPressKitJsonLd, getBaseHost, getOgImageUrl } from '@/lib/seo';
 import PrintButton from '@/components/PrintButton';
 import ClientFX from '@/components/ClientFX';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const isDev = process.env['APP_ENV'] === 'development';
-  const baseHost = isDev ? 'https://dev.shaanbelchada.com' : 'https://www.shaanbelchada.com';
+  const baseHost = getBaseHost();
   const content = await getContent();
-  const slide2 = content.images.heroSlide2 || '/images/shoot/hero-2.jpg';
-  const ogImageUrl =
-    slide2 === '/images/shoot/hero-2.jpg'
-      ? `${baseHost}/og-guitar.jpg`
-      : slide2.startsWith('http')
-        ? slide2
-        : `${baseHost}${slide2}`;
+  const ogImageUrl = getOgImageUrl(content, baseHost);
 
   return {
-    title: 'Electronic Press Kit',
-    description:
-      'Official electronic press kit for Shaan Belchada — biography, discography, approved bios, press photos, logos and contact. Bengaluru singer-songwriter, composer & multi-instrumentalist.',
+    title: content.seo.pressKitTitle,
+    description: content.seo.pressKitDescription,
     alternates: { canonical: '/press-kit' },
     openGraph: {
       type: 'website',
-      title: 'Shaan Belchada — Electronic Press Kit',
-      description: 'Biography, discography, approved bios, press photos, logos and contact for Shaan Belchada.',
+      title: `${content.seo.pressKitTitle} | Shaan Belchada`,
+      description: content.seo.pressKitDescription,
       url: `${baseHost}/press-kit`,
       siteName: 'Shaan Belchada',
       images: [
@@ -37,15 +30,15 @@ export async function generateMetadata(): Promise<Metadata> {
           type: 'image/jpeg',
           width: 1200,
           height: 630,
-          alt: 'Shaan Belchada — Electronic Press Kit',
+          alt: 'Shaan Belchada — Official Electronic Press Kit',
         },
       ],
       locale: 'en_IN',
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Shaan Belchada — Electronic Press Kit',
-      description: 'Biography, discography, approved bios, press photos, logos and contact for Shaan Belchada.',
+      title: `${content.seo.pressKitTitle} | Shaan Belchada`,
+      description: content.seo.pressKitDescription,
       images: [ogImageUrl],
     },
   };
@@ -59,6 +52,7 @@ export default async function PressKit() {
   const c = await getContent();
   const { theme } = c;
   const themeVars = getThemeStyle(theme);
+  const jsonLd = buildPressKitJsonLd(c, getBaseHost());
 
   const linkRows = [
     { p: 'Official Website', href: site.url },
@@ -72,6 +66,7 @@ export default async function PressKit() {
 
   return (
     <div className="site-theme-root epk-modern" data-preset={theme.preset} data-radius={theme.radius} style={themeVars}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="pk-toolbar">
         <Link className="pk-brand" href="/">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -142,16 +137,16 @@ export default async function PressKit() {
       <div className="pk-doc">
         <div className="pk-print-sheet">
           {/* PHOTO STRIP */}
-          <section className="pk-blk pk-strip-blk">
+          <div className="pk-blk pk-strip-blk">
             <div className="pk-photo-strip">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/gallery/mv-eight-string-halo.jpg" alt="Eight-string guitar" loading="eager" />
+              <img src="/images/gallery/mv-eight-string-halo.jpg" alt="Shaan Belchada performing on eight-string guitar" loading="eager" />
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/gallery/mv-drums-mono.jpg" alt="Drums" loading="eager" />
+              <img src="/images/gallery/mv-drums-mono.jpg" alt="Shaan Belchada performing behind the drum kit" loading="eager" />
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/gallery/mv-piano-keys.jpg" alt="Piano and keys" loading="eager" />
+              <img src="/images/gallery/mv-piano-keys.jpg" alt="Shaan Belchada performing jazz and progressive piano" loading="eager" />
             </div>
-          </section>
+          </div>
 
           {/* 01 BIOGRAPHY */}
           <section className="pk-blk">

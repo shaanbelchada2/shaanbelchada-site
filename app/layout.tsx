@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter, Instrument_Serif, Plus_Jakarta_Sans } from 'next/font/google';
-import { site, artist, links } from '@/lib/content';
 import { getContent } from '@/lib/cms';
+import { getBaseHost, getOgImageUrl, getRobotsConfig, parseKeywords } from '@/lib/seo';
 import './globals.css';
 
 const display = Plus_Jakarta_Sans({ weight: ['600', '700', '800'], subsets: ['latin'], variable: '--font-display', display: 'swap' });
@@ -9,51 +9,37 @@ const serif = Instrument_Serif({ weight: '400', style: ['normal', 'italic'], sub
 const body = Inter({ weight: ['300', '400', '500', '600', '700'], subsets: ['latin'], variable: '--font-body', display: 'swap' });
 
 export async function generateMetadata(): Promise<Metadata> {
-  const isDev = process.env['APP_ENV'] === 'development';
-  const baseHost = isDev ? 'https://dev.shaanbelchada.com' : 'https://www.shaanbelchada.com';
+  const baseHost = getBaseHost();
   const content = await getContent();
-  const slide2 = content.images.heroSlide2 || '/images/shoot/hero-2.jpg';
-  const ogImageUrl =
-    slide2 === '/images/shoot/hero-2.jpg'
-      ? `${baseHost}/og-guitar.jpg`
-      : slide2.startsWith('http')
-        ? slide2
-        : `${baseHost}${slide2}`;
+  const ogImageUrl = getOgImageUrl(content, baseHost);
+  const keywords = parseKeywords(content.seo.keywords);
+
+  const verification: Metadata['verification'] = {};
+  if (content.seo.googleSiteVerification) {
+    verification.google = content.seo.googleSiteVerification;
+  }
+  if (content.seo.bingSiteVerification) {
+    verification.other = { 'msvalidate.01': content.seo.bingSiteVerification };
+  }
 
   return {
     metadataBase: new URL(baseHost),
     title: {
-      default: 'Shaan Belchada — Singer-Songwriter · Composer · Multi-Instrumentalist',
-      template: '%s — Shaan Belchada',
+      default: content.seo.homeTitle,
+      template: '%s | Shaan Belchada',
     },
-    description: site.description,
-    keywords: [
-      'Shaan Belchada',
-      'alternative metal India',
-      'Indian metal scene',
-      'progressive metal India',
-      'Bengaluru musician',
-      'singer-songwriter India',
-      'multi-instrumentalist',
-      'progressive metal',
-      'jazz',
-      'alternative rock',
-      'Monster Inside IFP',
-      'Echoes of the Undiscovered Earth',
-      'The Harrowing',
-      'Words on a Paper',
-      'Merchant Records',
-    ],
-    authors: [{ name: 'Shaan Belchada' }],
+    description: content.seo.homeDescription,
+    applicationName: 'Shaan Belchada',
+    category: 'music',
+    keywords,
+    authors: [{ name: 'Shaan Belchada', url: baseHost }],
     creator: 'Shaan Belchada',
+    publisher: 'Shaan Belchada',
     alternates: { canonical: '/' },
-    // Favicon (app/icon.svg) and Apple touch icon (app/apple-icon.png) are
-    // auto-detected and content-hashed by Next from the app directory.
     openGraph: {
       type: 'website',
-      title: 'Shaan Belchada — Official Website',
-      description:
-        'Redefining the alternative metal scene pouring out of India with smooth vocals, jazz piano voicings & heavy eight-string guitar arrangements. Upcoming singer-songwriter debut concept album Words on a Paper releasing January 2027 under Merchant Records.',
+      title: content.seo.homeTitle,
+      description: content.seo.homeDescription,
       url: baseHost,
       siteName: 'Shaan Belchada',
       images: [
@@ -63,19 +49,19 @@ export async function generateMetadata(): Promise<Metadata> {
           type: 'image/jpeg',
           width: 1200,
           height: 630,
-          alt: 'Shaan Belchada — Official Website',
+          alt: 'Shaan Belchada — Official Website & Music',
         },
       ],
       locale: 'en_IN',
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Shaan Belchada — Official Website',
-      description:
-        'Smooth vocals, jazz piano elements & heavy 8-string guitar arrangements redefining alternative metal out of India. Concept album Words on a Paper arriving Jan 2027 via Merchant Records.',
+      title: content.seo.homeTitle,
+      description: content.seo.homeDescription,
       images: [ogImageUrl],
     },
-    robots: { index: true, follow: true },
+    robots: getRobotsConfig(),
+    ...(Object.keys(verification).length > 0 ? { verification } : {}),
   };
 }
 
@@ -84,38 +70,10 @@ export const viewport: Viewport = {
   colorScheme: 'dark',
 };
 
-// JSON-LD structured data for rich results.
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'MusicGroup',
-  name: 'Shaan Belchada',
-  alternateName: 'Shaan Belchada',
-  url: site.url,
-  email: 'management@shaanbelchada.com',
-  image: 'https://www.shaanbelchada.com/og-guitar.jpg',
-  genre: artist.genres,
-  foundingLocation: { '@type': 'Place', name: 'Bengaluru, India' },
-  member: {
-    '@type': 'Person',
-    name: 'Shaan Belchada',
-    jobTitle: 'Singer-Songwriter, Composer, Producer, Multi-Instrumentalist',
-    birthPlace: { '@type': 'Place', name: 'Bengaluru, India' },
-  },
-  album: [
-    { '@type': 'MusicAlbum', name: 'Echoes of the Undiscovered Earth', datePublished: '2025-07' },
-    { '@type': 'MusicAlbum', name: 'The Harrowing', datePublished: '2025-10' },
-    { '@type': 'MusicAlbum', name: 'Words on a Paper', datePublished: '2027-01', recordLabel: 'Merchant Records' },
-  ],
-  sameAs: [links.spotify, links.appleMusic, links.youtube, links.instagram, links.facebook, links.linktree],
-};
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${display.variable} ${serif.variable} ${body.variable}`}>
-      <body>
-        {children}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
