@@ -83,7 +83,7 @@ const DEFAULTS: SiteContent = {
     heroDrums: '/images/hero-drums.jpg',
     coverEchoes: '/images/cover-echoes.jpg',
     coverHarrowing: '/images/cover-harrowing.jpg',
-    coverWordsOnPaper: '',
+    coverWordsOnPaper: '/images/cover-words-on-a-paper.jpg',
     pressPhoto: '/press/shaan-belchada-press-photo.png',
   },
   imageFrames: {},
@@ -278,20 +278,22 @@ export async function getContent(): Promise<SiteContent> {
     images: {
       ...DEFAULTS.images,
       ...cleanStrings<SiteImages>(o.images),
-      coverWordsOnPaper: o.images?.coverWordsOnPaper ?? DEFAULTS.images.coverWordsOnPaper,
     },
     imageFrames: o.imageFrames ?? {},
     releases: (() => {
       if (!Array.isArray(o.releases) || o.releases.length === 0) return DEFAULTS.releases;
-      const isPreVocalDebutCopy = !o.updatedAt || new Date(o.updatedAt).getTime() < Date.parse('2026-12-04T15:30:00Z');
-      if (!isPreVocalDebutCopy) return o.releases;
       const defaultWop = DEFAULTS.releases.find((r) => r.slug === 'words-on-a-paper');
-      if (!defaultWop) return o.releases;
-      return o.releases.map((r) =>
-        r.slug === 'words-on-a-paper'
-          ? { ...r, kind: defaultWop.kind, badge: defaultWop.badge, desc: defaultWop.desc }
-          : r,
-      );
+      const isPreVocalDebutCopy = !o.updatedAt || new Date(o.updatedAt).getTime() < Date.parse('2026-12-04T15:30:00Z');
+      return o.releases.map((r) => {
+        if (r.slug !== 'words-on-a-paper' || !defaultWop) return r;
+        return {
+          ...r,
+          cover: r.cover || defaultWop.cover,
+          ...(isPreVocalDebutCopy
+            ? { kind: defaultWop.kind, badge: defaultWop.badge, desc: defaultWop.desc }
+            : {}),
+        };
+      });
     })(),
     photoCategories: (() => {
       if (!Array.isArray(o.photoCategories)) return DEFAULTS.photoCategories;

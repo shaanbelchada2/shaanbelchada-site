@@ -872,6 +872,11 @@ html.has-custom-cursor .c-ring {
   border-radius: 12px; overflow: hidden; aspect-ratio: 1;
 }
 .disc-art-wrap .cover-link img { width: 100%; height: auto; display: block; transform: scale(1.04); }
+.disc-art-wrap .cover-link img[src*='cover-words-on-a-paper'],
+.release-art img[src*='cover-words-on-a-paper'],
+.pk-disc-art img[src*='cover-words-on-a-paper'] {
+  transform: scale(1.006);
+}
 .disc-badge {
   position: absolute; top: 10px; left: 10px; z-index: 4;
   background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);

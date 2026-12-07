@@ -96,7 +96,7 @@ export default function Music({
                       href={r.spotify || '#contact'}
                       target={r.spotify ? '_blank' : undefined}
                       rel={r.spotify ? 'noopener' : undefined}
-                      data-cursor="PLAY"
+                      data-cursor={r.spotify ? 'PLAY' : 'JAN 2027'}
                     >
                       <Image
                         src={coverSrc}
@@ -114,8 +114,8 @@ export default function Music({
                         }
                       />
                       <span className="cover-listen">
-                        <span className="cover-play" />
-                        {r.spotify ? 'Listen on Spotify' : 'Preview'}
+                        {r.spotify && <span className="cover-play" />}
+                        {r.spotify ? 'Listen on Spotify' : `Coming ${r.date}`}
                       </span>
                     </a>
                   ) : (

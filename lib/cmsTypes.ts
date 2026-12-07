@@ -305,6 +305,6 @@ export const IMAGE_SLOTS: { key: keyof SiteImages; label: string; hint: string }
   { key: 'heroSlide4', label: 'Hero Slide 4 — Bass', hint: 'Wide hero backdrop (Slide 4)' },
   { key: 'coverEchoes', label: 'Cover — Echoes of the Undiscovered Earth', hint: 'Square album art' },
   { key: 'coverHarrowing', label: 'Cover — The Harrowing', hint: 'Square EP art' },
-  { key: 'coverWordsOnPaper', label: 'Cover — Words on a Paper', hint: 'Square album art (optional)' },
+  { key: 'coverWordsOnPaper', label: 'Cover — Words on a Paper', hint: 'Square album art' },
   { key: 'pressPhoto', label: 'Press photo', hint: 'Primary photo journalists download' },
 ];
