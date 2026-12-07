@@ -6,29 +6,19 @@ export async function register() {
   if (g.__sbSeoSchedulerStarted) return;
   g.__sbSeoSchedulerStarted = true;
 
-  const { getContent } = await import('./lib/cms');
-  const { getInternalSeoSecret, isDevEnvironment, readSavedSeoStatus } = await import('./lib/seo');
+  const isDev = process.env['APP_ENV'] === 'development';
+  const port = process.env['PORT'] || (isDev ? '3001' : '3000');
+  const token = process.env['ADMIN_PASSWORD'] || 'shaanbelchada-local-seo-secret';
 
-  const getLocalPort = () =>
-    process.env.PORT || (isDevEnvironment() ? '3001' : '3000');
-
-  const checkAndTrigger = async (isStartup: boolean) => {
+  const pingRefresh = async (isStartup: boolean) => {
     try {
-      const [saved, content] = await Promise.all([readSavedSeoStatus(), getContent()]);
-      const intervalMs = (content.seo.refreshIntervalHours || 6) * 3600_000;
-      const lastRunMs = saved?.lastRunAt ? Date.parse(saved.lastRunAt) : 0;
-      const isDue = !saved || !lastRunMs || Date.now() - lastRunMs >= intervalMs;
-
-      if (!isDue) return;
-
-      const port = getLocalPort();
-      await fetch(`http://127.0.0.1:${port}/api/seo/refresh`, {
+      await fetch(`http://127.0.0.1:${port}/api/seo/refresh?checkDue=1`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'x-seo-internal-key': getInternalSeoSecret(),
+          Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify({ trigger: isStartup && !saved ? 'startup' : 'scheduled' }),
+        body: JSON.stringify({ trigger: isStartup ? 'startup' : 'scheduled' }),
         signal: AbortSignal.timeout(15_000),
       });
     } catch {
@@ -37,12 +27,16 @@ export async function register() {
   };
 
   const bootTimer = setTimeout(() => {
-    void checkAndTrigger(true);
+    void pingRefresh(true);
   }, 12_000);
-  if (typeof bootTimer.unref === 'function') bootTimer.unref();
+  if (typeof (bootTimer as unknown as { unref?: () => void }).unref === 'function') {
+    (bootTimer as unknown as { unref: () => void }).unref();
+  }
 
   const heartbeat = setInterval(() => {
-    void checkAndTrigger(false);
+    void pingRefresh(false);
   }, 15 * 60_000);
-  if (typeof heartbeat.unref === 'function') heartbeat.unref();
+  if (typeof (heartbeat as unknown as { unref?: () => void }).unref === 'function') {
+    (heartbeat as unknown as { unref: () => void }).unref();
+  }
 }

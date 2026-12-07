@@ -9,6 +9,7 @@ import type {
   ImageFrame,
   PhotoCategory,
   SectionId,
+  SeoStatusSnapshot,
   SiteContent,
   SiteImages,
   SiteLayout,
@@ -17,7 +18,6 @@ import type {
   SiteTheme,
 } from '@/lib/cmsTypes';
 import { ALL_SECTIONS, DEFAULT_FRAME, DEFAULT_HERO_MOTION, DEFAULT_SEO, IMAGE_SLOTS, LINK_FIELDS, THEME_PRESETS } from '@/lib/cmsTypes';
-import type { SeoStatusSnapshot } from '@/lib/seo';
 import CopyButton from './CopyButton';
 import SeoAdminTab from './SeoAdminTab';
 

@@ -261,6 +261,72 @@ export const DEFAULT_SEO: SiteSeo = {
   refreshIntervalHours: 6,
 };
 
+export type SeoTrigger = 'scheduled' | 'cms-save' | 'manual' | 'startup';
+
+export type SeoCheck = {
+  id: string;
+  category: 'Metadata' | 'Content' | 'Schema' | 'Technical' | 'Freshness';
+  label: string;
+  status: 'pass' | 'warn' | 'fail';
+  detail: string;
+};
+
+export type SeoPageSnapshot = {
+  path: string;
+  url: string;
+  title: string;
+  titleLen: number;
+  description: string;
+  descLen: number;
+  imageCount: number;
+  lastModified: string;
+};
+
+export type SeoHistoryEntry = {
+  runAt: string;
+  trigger: SeoTrigger;
+  score: number;
+  youtubeVideos: number;
+  sitemapImages: number;
+  indexNowResult: string;
+};
+
+export type SeoStatusSnapshot = {
+  score: number;
+  grade: 'Optimal' | 'Good' | 'Needs Attention';
+  lastRunAt: string;
+  nextRunAt: string;
+  lastTrigger: SeoTrigger;
+  totalRuns: number;
+  environment: 'development' | 'production';
+  baseHost: string;
+  indexingStatus: string;
+  refreshIntervalHours: number;
+  youtubeFeed: {
+    ok: boolean;
+    count: number;
+    latestTitle: string;
+    latestPublished: string;
+  };
+  indexNow: {
+    enabled: boolean;
+    keyUrl: string;
+    lastPingAt: string | null;
+    lastResult: string;
+  };
+  metrics: {
+    pagesIndexed: number;
+    sitemapImages: number;
+    schemaEntities: number;
+    keywordCount: number;
+    galleryPhotos: number;
+    galleryAltCoveragePct: number;
+  };
+  pages: SeoPageSnapshot[];
+  checks: SeoCheck[];
+  history: SeoHistoryEntry[];
+};
+
 export type EditableRelease = Release;
 
 export type ImageFrame = {

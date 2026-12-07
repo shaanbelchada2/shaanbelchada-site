@@ -1,78 +1,22 @@
-import { createHash } from 'node:crypto';
-import { promises as fs } from 'node:fs';
-import path from 'node:path';
+import { createHash } from 'crypto';
+import { promises as fs } from 'fs';
+import path from 'path';
 import { artist, awardTrack, youtube } from './content';
-import { getContent, type SiteContent } from './cms';
+import {
+  getContent,
+  type SeoCheck,
+  type SeoHistoryEntry,
+  type SeoPageSnapshot,
+  type SeoStatusSnapshot,
+  type SeoTrigger,
+  type SiteContent,
+} from './cms';
 import { getLatestVideos, type Video } from './youtube';
+
+export type { SeoCheck, SeoHistoryEntry, SeoPageSnapshot, SeoStatusSnapshot, SeoTrigger };
 
 export const INDEXNOW_KEY = 'sb7c3aed2026indexnow8f4a1c9e2b5d';
 const SEO_STATUS_PATH = path.join(process.cwd(), '.local-seo-status.json');
-
-export type SeoTrigger = 'scheduled' | 'cms-save' | 'manual' | 'startup';
-
-export type SeoCheck = {
-  id: string;
-  category: 'Metadata' | 'Content' | 'Schema' | 'Technical' | 'Freshness';
-  label: string;
-  status: 'pass' | 'warn' | 'fail';
-  detail: string;
-};
-
-export type SeoPageSnapshot = {
-  path: string;
-  url: string;
-  title: string;
-  titleLen: number;
-  description: string;
-  descLen: number;
-  imageCount: number;
-  lastModified: string;
-};
-
-export type SeoHistoryEntry = {
-  runAt: string;
-  trigger: SeoTrigger;
-  score: number;
-  youtubeVideos: number;
-  sitemapImages: number;
-  indexNowResult: string;
-};
-
-export type SeoStatusSnapshot = {
-  score: number;
-  grade: 'Optimal' | 'Good' | 'Needs Attention';
-  lastRunAt: string;
-  nextRunAt: string;
-  lastTrigger: SeoTrigger;
-  totalRuns: number;
-  environment: 'development' | 'production';
-  baseHost: string;
-  indexingStatus: string;
-  refreshIntervalHours: number;
-  youtubeFeed: {
-    ok: boolean;
-    count: number;
-    latestTitle: string;
-    latestPublished: string;
-  };
-  indexNow: {
-    enabled: boolean;
-    keyUrl: string;
-    lastPingAt: string | null;
-    lastResult: string;
-  };
-  metrics: {
-    pagesIndexed: number;
-    sitemapImages: number;
-    schemaEntities: number;
-    keywordCount: number;
-    galleryPhotos: number;
-    galleryAltCoveragePct: number;
-  };
-  pages: SeoPageSnapshot[];
-  checks: SeoCheck[];
-  history: SeoHistoryEntry[];
-};
 
 export function isDevEnvironment(): boolean {
   return process.env['APP_ENV'] === 'development';

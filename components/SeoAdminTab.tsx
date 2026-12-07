@@ -1,8 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { DEFAULT_SEO, type SiteSeo } from '@/lib/cmsTypes';
-import type { SeoStatusSnapshot } from '@/lib/seo';
+import { DEFAULT_SEO, type SeoStatusSnapshot, type SiteSeo } from '@/lib/cmsTypes';
 
 type SaveStatus = { kind: 'idle' | 'saving' | 'ok' | 'err'; msg?: string };
 
