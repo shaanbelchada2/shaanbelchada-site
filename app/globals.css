@@ -3259,4 +3259,399 @@ section {
   }
 }
 
+/* ============================================================
+   FLUID MULTI-DISPLAY RESPONSIVE ENGINE
+   Adapts seamlessly across phones, tablets, 13"–16" laptops
+   (including short 16:9 / 125%–150% DPI screens), 1080p desktops,
+   and 2K / 4K / Ultrawide big monitors.
+   ============================================================ */
+:root {
+  --site-max: min(94vw, 1680px);
+  --site-pad: clamp(20px, 3.2vw, 56px);
+  --epk-max: min(94vw, 1440px);
+}
+
+@media (min-width: 1800px) {
+  :root {
+    --site-max: min(90vw, 1960px);
+    --site-pad: clamp(48px, 3.8vw, 84px);
+    --epk-max: min(88vw, 1680px);
+  }
+}
+
+@media (min-width: 2300px) {
+  :root {
+    --site-max: min(86vw, 2240px);
+    --site-pad: clamp(60px, 4vw, 108px);
+    --epk-max: min(84vw, 1880px);
+  }
+}
+
+/* Fluid primary containers */
+.wrap {
+  width: 100%;
+  max-width: var(--site-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--site-pad);
+  padding-right: var(--site-pad);
+}
+
+@media screen {
+  .pk-doc {
+    width: 100%;
+    max-width: var(--epk-max);
+    padding-left: var(--site-pad);
+    padding-right: var(--site-pad);
+  }
+  .pk-cover-top {
+    width: 100%;
+    max-width: var(--epk-max);
+    padding-left: var(--site-pad);
+    padding-right: var(--site-pad);
+  }
+  .pk-cover-body {
+    width: 100%;
+    max-width: var(--epk-max);
+    padding: clamp(104px, 14svh, 156px) var(--site-pad) clamp(32px, 5.5svh, 56px);
+  }
+  .pk-hero-title {
+    font-size: clamp(42px, min(8.2vw, 12.6svh), 118px);
+  }
+  .pk-cover-stats {
+    max-width: min(100%, 1080px);
+  }
+}
+
+/* Fluid Navbar & Responsive Drawer */
+.nav {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  padding: 0;
+  height: auto;
+  min-height: 64px;
+}
+.nav.menu-open {
+  transform: none;
+  background: rgba(var(--bg-rgb, 7, 6, 13), 0.96);
+}
+.nav-inner {
+  width: 100%;
+  max-width: var(--site-max);
+  margin: 0 auto;
+  padding: 0 var(--site-pad);
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.nav-links {
+  gap: clamp(14px, 1.8vw, 30px);
+}
+.nav-burger {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4.5px;
+  cursor: pointer;
+  padding: 0;
+}
+.nav-burger span {
+  display: block;
+  width: 17px;
+  height: 1.6px;
+  background: var(--cream);
+  border-radius: 2px;
+  transition: transform 0.22s ease, opacity 0.2s ease;
+}
+.nav.menu-open .nav-burger span:nth-child(1) {
+  transform: translateY(6.1px) rotate(45deg);
+}
+.nav.menu-open .nav-burger span:nth-child(2) {
+  opacity: 0;
+}
+.nav.menu-open .nav-burger span:nth-child(3) {
+  transform: translateY(-6.1px) rotate(-45deg);
+}
+.nav-drawer {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .nav-links a:not(.nav-cta) {
+    display: none;
+  }
+  .nav-burger {
+    display: inline-flex;
+  }
+  .nav-drawer {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px var(--site-pad) 18px;
+    border-top: 1px solid var(--line);
+    background: rgba(var(--bg-rgb, 7, 6, 13), 0.97);
+  }
+  .nav-drawer a {
+    padding: 11px 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--cream);
+    transition: background 0.18s ease, color 0.18s ease;
+  }
+  .nav-drawer a:hover {
+    background: rgba(var(--accent-rgb, 124, 58, 237), 0.16);
+    color: var(--red-hot);
+  }
+  .nav-drawer .nav-drawer-cta {
+    margin-top: 6px;
+    text-align: center;
+    background: var(--red);
+    color: var(--on-accent, #ffffff);
+  }
+}
+
+/* Fluid Footer aligned to container axis */
+.footer {
+  padding: 0;
+  display: block;
+}
+.footer-inner {
+  width: 100%;
+  max-width: var(--site-max);
+  margin: 0 auto;
+  padding: 34px var(--site-pad);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 28px;
+  flex-wrap: wrap;
+}
+
+/* Desktop, Laptop & Big-Screen 2D (Width × Height) Fluid Layout (>= 761px) */
+@media (min-width: 761px) {
+  .hero-top {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: var(--site-max);
+    padding: clamp(18px, 3svh, 34px) var(--site-pad) 0;
+  }
+  .cinema-body {
+    width: 100%;
+    max-width: var(--site-max);
+    margin-left: auto;
+    margin-right: auto;
+    padding: clamp(86px, 11.5svh, 138px) var(--site-pad) clamp(50px, 6.2svh, 76px) !important;
+  }
+  .hero-name {
+    font-size: clamp(46px, min(8.8vw, 13.2svh), 162px);
+    line-height: 0.95;
+  }
+  .cinema-tagline {
+    font-size: clamp(15.5px, min(1.55vw, 2.45svh), 25px);
+    margin-top: clamp(10px, 1.8svh, 22px);
+    max-width: min(100%, 780px);
+  }
+  .hero-roles {
+    font-size: clamp(10px, 0.78vw, 12px);
+    margin-top: clamp(8px, 1.4svh, 16px);
+  }
+  .cinema-actions {
+    margin-top: clamp(14px, 2.4svh, 30px);
+  }
+  .hero-stats {
+    margin-top: clamp(18px, 3.4svh, 44px);
+    padding-top: clamp(14px, 2.2svh, 24px);
+    max-width: min(100%, 1240px);
+  }
+  .hstat-n {
+    font-size: clamp(24px, min(2.8vw, 4.4svh), 46px);
+  }
+}
+
+/* Short Widescreen Laptops (e.g. 1280×720, 1366×768, 1440×800, Windows 125%/150% DPI) */
+@media (min-width: 761px) and (max-height: 780px) {
+  .hero-logo {
+    width: 46px;
+    height: 46px;
+  }
+  .cinema-intro-tag {
+    margin-bottom: 8px;
+    font-size: 10px;
+  }
+  .hero-ctas .btn {
+    padding: 11px 20px;
+    font-size: 11px;
+  }
+  .hstat {
+    padding-right: 16px;
+    margin-right: 16px;
+  }
+  .hstat-l {
+    margin-top: 4px;
+    font-size: 9.5px;
+  }
+  .scene-dots {
+    bottom: 12px;
+    padding: 7px 12px;
+  }
+}
+
+/* Fluid Section Grids & Component Proportions */
+section {
+  padding: clamp(56px, 6.2vw, 108px) 0;
+}
+.music-sec {
+  padding-top: clamp(56px, 6.2vw, 108px);
+}
+.h2 {
+  font-size: clamp(30px, 4.1vw, 74px);
+  margin-bottom: clamp(24px, 3vw, 44px);
+}
+.story-visual-card {
+  min-height: clamp(360px, 29vw, 580px);
+}
+.how-stage {
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+  gap: clamp(18px, 2.2vw, 34px);
+}
+.hs-feature {
+  grid-template-columns: clamp(155px, 13.5vw, 255px) minmax(0, 1fr);
+  gap: clamp(16px, 2vw, 28px);
+}
+.pillars-mini {
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+.disc-grid {
+  gap: clamp(18px, 2vw, 32px);
+}
+.disc-card {
+  padding: clamp(18px, 1.7vw, 28px);
+}
+.vid-grid {
+  gap: clamp(16px, 1.8vw, 28px);
+}
+.ig-showcase {
+  gap: clamp(18px, 2.2vw, 34px);
+}
+.ig-showcase .ig-profile iframe {
+  height: clamp(440px, 54svh, 660px);
+}
+
+/* Tablet Landscape & Compact Split-Screen Windows (761px – 1080px) */
+@media (max-width: 1080px) and (min-width: 761px) {
+  .how-stage {
+    grid-template-columns: 1fr;
+  }
+  .how-pills {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: auto;
+  }
+  .disc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Large Desktop, QHD & 4K / Ultrawide Big Screens (>= 1760px) */
+@media (min-width: 1760px) {
+  .photo-grid {
+    column-count: 4;
+    column-gap: 22px;
+  }
+  .hero-stats {
+    max-width: min(100%, 1460px);
+  }
+  .cinema-tagline {
+    max-width: 880px;
+  }
+  .story-text p {
+    font-size: 17.5px;
+  }
+  .f-cell {
+    padding: 18px 22px;
+  }
+  .f-cell .f-val {
+    font-size: 14.5px;
+  }
+  .how-pill {
+    padding: 20px 22px;
+  }
+  .hp-name {
+    font-size: 17.5px;
+  }
+  .how-spotlight {
+    padding: 30px;
+  }
+  .disc-title {
+    font-size: clamp(24px, 1.7vw, 32px);
+  }
+  .disc-desc {
+    font-size: 15px;
+  }
+  .vtitle {
+    font-size: 15.5px;
+  }
+  .epk-sc-copy p {
+    font-size: 16px;
+    max-width: 58ch;
+  }
+  .soc {
+    padding: 38px 36px 40px;
+  }
+  .mgr {
+    padding: 44px 42px;
+  }
+}
+
+@media (min-width: 2300px) {
+  .photo-grid {
+    column-count: 5;
+    column-gap: 24px;
+  }
+  .hero-name {
+    font-size: clamp(120px, min(8vw, 13.5svh), 184px);
+  }
+}
+
+/* Mobile Overrides Preserved Cleanly (<= 760px) */
+@media (max-width: 760px) {
+  :root {
+    --site-max: 100%;
+    --site-pad: 18px;
+    --epk-max: 100%;
+  }
+  .nav {
+    min-height: 58px;
+  }
+  .nav-inner {
+    min-height: 58px;
+    padding: 0 16px;
+  }
+  .nav-drawer {
+    padding: 8px 16px 16px;
+  }
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+    padding: 26px 18px;
+    gap: 12px;
+  }
+}
+
+
 

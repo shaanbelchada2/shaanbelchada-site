@@ -191,7 +191,7 @@ export default function AdminPanel({
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const previewWrapRef = useRef<HTMLDivElement>(null);
   const [tab, setTab] = useState<TabId>('theme');
-  const [viewport, setViewport] = useState<'desktop' | 'mobile'>('desktop');
+  const [viewport, setViewport] = useState<'bigscreen' | 'laptop' | 'tablet' | 'mobile'>('laptop');
   const [scale, setScale] = useState(1);
   const [theme, setTheme] = useState<SiteTheme>(content.theme);
   const [heroMotion, setHeroMotion] = useState<HeroMotion>(content.heroMotion ?? DEFAULT_HERO_MOTION);
@@ -210,11 +210,20 @@ export default function AdminPanel({
   const [seoRefreshing, setSeoRefreshing] = useState(false);
   const [status, setStatus] = useState<Record<string, Status>>({});
 
+  const previewDims =
+    viewport === 'bigscreen'
+      ? { w: 1920, h: 1080, label: '1920 × 1080 (Big Screen)' }
+      : viewport === 'laptop'
+        ? { w: 1366, h: 768, label: '1366 × 768 (Laptop)' }
+        : viewport === 'tablet'
+          ? { w: 820, h: 1080, label: '820 × 1080 (Tablet)' }
+          : { w: 390, h: 844, label: '390 × 844 (Phone)' };
+
   useEffect(() => {
     const el = previewWrapRef.current;
     if (!el) return;
-    const targetW = viewport === 'desktop' ? 1440 : 390;
-    const targetH = viewport === 'desktop' ? 900 : 844;
+    const targetW = previewDims.w;
+    const targetH = previewDims.h;
     const update = () => {
       const availW = Math.max(240, el.clientWidth - 28);
       const availH = Math.max(320, window.innerHeight * 0.72);
@@ -228,7 +237,7 @@ export default function AdminPanel({
       ro.disconnect();
       window.removeEventListener('resize', update);
     };
-  }, [viewport]);
+  }, [previewDims.w, previewDims.h]);
 
   function setS(section: string, s: Status) {
     setStatus((prev) => ({ ...prev, [section]: s }));
@@ -1024,16 +1033,28 @@ export default function AdminPanel({
       {/* RIGHT LIVE PREVIEW */}
       <div className="adm-preview">
         <div className="adm-preview-bar">
-          <span>
-            Live Preview · {viewport === 'desktop' ? '1440 × 900' : '390 × 844'}
-          </span>
+          <span>Live Preview · {previewDims.label}</span>
           <div className="adm-preview-btns">
             <button
               type="button"
-              className={`pk-btn${viewport === 'desktop' ? ' red' : ''}`}
-              onClick={() => setViewport('desktop')}
+              className={`pk-btn${viewport === 'bigscreen' ? ' red' : ''}`}
+              onClick={() => setViewport('bigscreen')}
             >
-              Computer
+              Big Screen
+            </button>
+            <button
+              type="button"
+              className={`pk-btn${viewport === 'laptop' ? ' red' : ''}`}
+              onClick={() => setViewport('laptop')}
+            >
+              Laptop
+            </button>
+            <button
+              type="button"
+              className={`pk-btn${viewport === 'tablet' ? ' red' : ''}`}
+              onClick={() => setViewport('tablet')}
+            >
+              Tablet
             </button>
             <button
               type="button"
@@ -1051,15 +1072,15 @@ export default function AdminPanel({
           <div
             className="adm-device-sizer"
             style={{
-              width: Math.round((viewport === 'desktop' ? 1440 : 390) * scale),
-              height: Math.round((viewport === 'desktop' ? 900 : 844) * scale),
+              width: Math.round(previewDims.w * scale),
+              height: Math.round(previewDims.h * scale),
             }}
           >
             <div
               className="adm-device-frame"
               style={{
-                width: viewport === 'desktop' ? 1440 : 390,
-                height: viewport === 'desktop' ? 900 : 844,
+                width: previewDims.w,
+                height: previewDims.h,
                 transform: `scale(${scale})`,
               }}
             >
