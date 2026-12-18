@@ -1,4 +1,4 @@
-import { pressAssets } from '@/lib/content';
+import PressAssetsGrid from '@/components/PressAssetsGrid';
 
 export default function Press() {
   return (
@@ -30,17 +30,7 @@ export default function Press() {
             </div>
           </div>
 
-          <div className="epk-sc-assets">
-            {pressAssets.slice(0, 4).map((a) => (
-              <a className="epk-dl-chip" key={a.name} href={a.file} download>
-                <div>
-                  <b>{a.name}</b>
-                  <span>{a.spec}</span>
-                </div>
-                <i>↓</i>
-              </a>
-            ))}
-          </div>
+          <PressAssetsGrid className="epk-sc-assets" isHome />
         </div>
       </div>
     </section>

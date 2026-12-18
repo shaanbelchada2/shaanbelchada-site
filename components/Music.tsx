@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import type { Release } from '@/lib/content';
+import { awardTrack, type Release } from '@/lib/content';
 import BrandIcon from './BrandIcon';
 import type { ImageFrame, SiteImages, SiteLinks } from '@/lib/cmsTypes';
 
@@ -19,7 +19,10 @@ export default function Music({
   links: SiteLinks;
   heading?: string;
 }) {
-  const [openSlug, setOpenSlug] = useState<string | null>(releases[0]?.slug ?? null);
+  const [collapsedSlugs, setCollapsedSlugs] = useState<Record<string, boolean>>({});
+
+  const toggleSlug = (slug: string) =>
+    setCollapsedSlugs((prev) => ({ ...prev, [slug]: !prev[slug] }));
 
   const slotFor = (r: Release): keyof SiteImages | null =>
     r.slug === 'echoes-of-the-undiscovered-earth'
@@ -41,16 +44,47 @@ export default function Music({
       <div className="wrap">
         <div className="chapter">
           <span className="chapter-n">03</span>
-          <span className="chapter-l">Discography</span>
+          <span className="chapter-l">Discography &amp; Featured Single</span>
         </div>
         <h2 className="h2 display" data-scrub="up">{heading}</h2>
+
+        {/* IFP Track of the Year (Rock) — Playable Single Spotlight */}
+        <article className="award-track-card" id="monster-inside" data-scrub="up">
+          <div className="award-track-copy">
+            <span className="award-track-pill">
+              ★ IFP Festival Winner · {awardTrack.award}
+            </span>
+            <h3 className="display award-track-title">{awardTrack.title}</h3>
+            <p className="award-track-desc">{awardTrack.desc}</p>
+            <div className="award-track-actions">
+              <a
+                className="rl rl-ico spotify"
+                href={awardTrack.spotifyUrl}
+                target="_blank"
+                rel="noopener"
+                data-cursor="PLAY"
+              >
+                <BrandIcon brand="spotify" size={15} /> Stream on Spotify →
+              </a>
+            </div>
+          </div>
+          <div className="award-track-player">
+            <iframe
+              src={`https://open.spotify.com/embed/track/${awardTrack.spotifyTrackId}?utm_source=generator&theme=0`}
+              height={152}
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"
+              title={`${awardTrack.title} — IFP Track of the Year (Rock) on Spotify`}
+            />
+          </div>
+        </article>
 
         <div className="disc-grid">
           {releases.map((r, i) => {
             const coverSrc = coverFor(r);
             const slot = slotFor(r);
             const frame = slot ? imageFrames?.[slot] : undefined;
-            const isOpen = openSlug === r.slug;
+            const isOpen = !collapsedSlugs[r.slug];
 
             return (
               <article className={`disc-card${isOpen ? ' expanded' : ''}`} data-scrub="drop" data-scrub-offset={i * 0.08} key={r.slug}>
@@ -62,11 +96,11 @@ export default function Music({
                       href={r.spotify || '#contact'}
                       target={r.spotify ? '_blank' : undefined}
                       rel={r.spotify ? 'noopener' : undefined}
-                      data-cursor="PLAY"
+                      data-cursor={r.spotify ? 'PLAY' : 'JAN 2027'}
                     >
                       <Image
                         src={coverSrc}
-                        alt={`${r.title} — cover art`}
+                        alt={`${r.title} by Shaan Belchada (${r.kind}, ${r.date}) — Official Cover Art`}
                         width={800}
                         height={800}
                         style={
@@ -80,8 +114,8 @@ export default function Music({
                         }
                       />
                       <span className="cover-listen">
-                        <span className="cover-play" />
-                        {r.spotify ? 'Listen on Spotify' : 'Preview'}
+                        {r.spotify && <span className="cover-play" />}
+                        {r.spotify ? 'Listen on Spotify' : `Coming ${r.date}`}
                       </span>
                     </a>
                   ) : (
@@ -101,13 +135,13 @@ export default function Music({
                   <h3 className="disc-title display">{r.title}</h3>
                   <p className="disc-desc">{r.desc}</p>
 
-                  {(r.tracks?.length || r.spotifyEmbed) && (
+                  {(r.tracks?.length || r.spotifyEmbed) ? (
                     <div className="disc-dropdown">
                       <button
                         type="button"
                         className="disc-drop-btn"
                         aria-expanded={isOpen}
-                        onClick={() => setOpenSlug(isOpen ? null : r.slug)}
+                        onClick={() => toggleSlug(r.slug)}
                       >
                         <span>{isOpen ? 'Hide Tracklist & Player' : `Tracklist & Player (${r.tracks?.length ?? 0})`}</span>
                         <i>{isOpen ? '▴' : '▾'}</i>
@@ -138,6 +172,27 @@ export default function Music({
                           )}
                         </div>
                       )}
+                    </div>
+                  ) : (
+                    <div className="disc-upcoming-specs">
+                      <div className="disc-up-head">Album Highlights</div>
+                      <div className="disc-tracks">
+                        <span className="track">
+                          <b>01</b> Singer-Songwriter &amp; Vocal Debut
+                        </span>
+                        <span className="track">
+                          <b>02</b> Concept Album · Merchant Records
+                        </span>
+                        <span className="track">
+                          <b>03</b> Smooth Vocals · Jazz Piano · 8-String Metal
+                        </span>
+                        <span className="track">
+                          <b>04</b> Written, Sung, Played &amp; Produced Solo
+                        </span>
+                        <span className="track">
+                          <b>05</b> Worldwide Release · {r.date}
+                        </span>
+                      </div>
                     </div>
                   )}
                 </div>

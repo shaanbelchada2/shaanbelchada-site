@@ -1,10 +1,25 @@
 import type { MetadataRoute } from 'next';
-import { site } from '@/lib/content';
+import { getBaseHost, isDevEnvironment } from '@/lib/seo';
 
 export default function robots(): MetadataRoute.Robots {
+  const baseHost = getBaseHost();
+
+  if (isDevEnvironment()) {
+    return {
+      rules: { userAgent: '*', disallow: '/' },
+      host: baseHost,
+    };
+  }
+
   return {
-    rules: { userAgent: '*', allow: '/', disallow: ['/admin', '/api/'] },
-    sitemap: `${site.url}/sitemap.xml`,
-    host: site.url,
+    rules: [
+      {
+        userAgent: '*',
+        allow: '/',
+        disallow: ['/admin', '/api/'],
+      },
+    ],
+    sitemap: `${baseHost}/sitemap.xml`,
+    host: baseHost,
   };
 }

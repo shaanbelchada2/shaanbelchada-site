@@ -1,7 +1,6 @@
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import Nav from '@/components/Nav';
 import Hero from '@/components/Hero';
-import Marquee from '@/components/Marquee';
 import InteractiveStory from '@/components/InteractiveStory';
 import Music from '@/components/Music';
 import Videos from '@/components/Videos';
@@ -12,7 +11,8 @@ import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import ClientFX from '@/components/ClientFX';
 import { getLatestVideos } from '@/lib/youtube';
-import { getContent, type SectionId } from '@/lib/cms';
+import { getContent, getThemeStyle, type SectionId } from '@/lib/cms';
+import { buildSiteJsonLd, getBaseHost } from '@/lib/seo';
 
 // Revalidate hourly (YouTube feed); team saves in /admin revalidate instantly.
 export const revalidate = 3600;
@@ -20,16 +20,7 @@ export const revalidate = 3600;
 export default async function Home() {
   const [videos, content] = await Promise.all([getLatestVideos(6), getContent()]);
   const { theme, layout } = content;
-
-  const themeVars = {
-    '--bg': theme.bg,
-    '--bg-2': theme.bg2,
-    '--panel': theme.panel,
-    '--red': theme.accent,
-    '--red-hot': theme.accentHot,
-    '--cream': theme.ink,
-    '--ash': theme.muted,
-  } as CSSProperties;
+  const themeVars = getThemeStyle(theme);
 
   const sections: Record<SectionId, ReactNode> = {
     about: <InteractiveStory key="about" text={content.text} />,
@@ -44,13 +35,20 @@ export default async function Home() {
   };
 
   const visibleOrder = layout.order.filter((id) => !layout.hidden.includes(id));
+  const jsonLd = buildSiteJsonLd(content, videos, getBaseHost());
 
   return (
-    <div className="site-theme-root" data-radius={theme.radius} style={themeVars}>
+    <div className="site-theme-root" data-preset={theme.preset} data-radius={theme.radius} style={themeVars}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Nav />
       <main>
-        <Hero text={content.text} images={content.images} imageFrames={content.imageFrames} links={content.links} />
-        <Marquee />
+        <Hero
+          text={content.text}
+          images={content.images}
+          imageFrames={content.imageFrames}
+          heroMotion={content.heroMotion}
+          links={content.links}
+        />
         {visibleOrder.map((id) => sections[id])}
       </main>
       <Footer links={content.links} />

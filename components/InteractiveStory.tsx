@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { artist, instruments, pillars } from '@/lib/content';
+import { artist, awardTrack, instruments, pillars } from '@/lib/content';
 import type { SiteText } from '@/lib/cmsTypes';
 
 const CHAPTERS = [
@@ -24,18 +24,27 @@ const CHAPTERS = [
   {
     id: 'sound',
     num: '03',
-    label: 'The Sound',
-    title: 'Alternative rock × Jazz × Prog metal.',
+    label: 'Signature Metal Sound',
+    title: 'Heavy 8-string riffs, jazz piano & smooth vocals.',
     photo: '/images/shoot/hero-2.jpg',
-    copy: 'His debut album Echoes of the Undiscovered Earth and solo-piano EP The Harrowing introduced an instrumental voice already fully formed: cinematic, atmospheric, and harmonically fearless.',
+    copy: 'Staying unapologetically heavy while bringing smooth, emotive vocals and jazz-inflected piano passages into eight-string metal arrangements — redefining the heavy sound pouring out of India.',
+  },
+  {
+    id: 'ifp',
+    num: '04',
+    label: 'IFP Winner · Track of the Year',
+    title: '“Monster Inside” — IFP Track of the Year (Rock).',
+    photo: '/images/gallery/mv-eight-string-portal.jpg',
+    copy: 'Shaan won Track of the Year in the Rock category at the IFP (India Film Project) festival for his original song “Monster Inside” — standing out at Asia’s largest creativity and culture festival.',
+    listenHref: awardTrack.spotifyUrl,
   },
   {
     id: 'next',
-    num: '04',
-    label: 'Words on a Paper',
-    title: 'The turn inward — arriving 2026.',
+    num: '05',
+    label: 'Vocal Debut · Jan 2027',
+    title: 'Words on a Paper — Singer-Songwriter Debut (Jan 2027).',
     photo: '/images/shoot/hero-1.jpg',
-    copy: 'Every lyric, melody, riff, beat, and vocal written, performed, and produced by Shaan alone. A complete singer-songwriter statement at fourteen.',
+    copy: 'Releasing in January 2027 under Merchant Records, Words on a Paper marks Shaan’s official singing debut and first album as a singer-songwriter after two instrumental releases — a deeply creative concept album pairing smooth lead vocals and original lyrics with jazz piano voicings and heavy eight-string guitar arrangements.',
   },
 ];
 
@@ -68,11 +77,13 @@ export default function InteractiveStory({ text }: { text: SiteText }) {
           </div>
 
           <h2 className="h2 display" data-scrub="up">
-            {text.aboutHeading && text.aboutHeading !== 'One kid. Twenty instruments. Zero compromises.' ? (
+            {text.aboutHeading &&
+            text.aboutHeading !== 'One kid. Twenty instruments. Zero compromises.' &&
+            text.aboutHeading !== 'One artist. Twenty instruments. Zero compromises.' ? (
               text.aboutHeading
             ) : (
               <>
-                Where raw emotion meets <em>musical fearlessness</em>
+                Redefining <em>alternative metal</em> out of India
               </>
             )}
           </h2>
@@ -95,11 +106,20 @@ export default function InteractiveStory({ text }: { text: SiteText }) {
           <div className="story-interactive-grid">
             <div className="story-visual-card">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={ch.photo} alt={ch.title} />
+              <img src={ch.photo} alt={`Shaan Belchada — ${ch.label}: ${ch.title}`} />
               <div className="story-visual-cap">
                 <span className="sv-num">{ch.num}</span>
                 <h3 className="display sv-title">{ch.title}</h3>
                 <p>{ch.copy}</p>
+                {'listenHref' in ch && ch.listenHref && (
+                  <a
+                    className="story-listen-chip"
+                    href="#monster-inside"
+                    data-cursor="PLAY"
+                  >
+                    ▶ Listen to “Monster Inside” ↓
+                  </a>
+                )}
               </div>
             </div>
 
@@ -110,39 +130,57 @@ export default function InteractiveStory({ text }: { text: SiteText }) {
                 ) : (
                   <>
                     <p>
-                      Shaan Belchada sat down at a drum kit at the <strong>age of three</strong> — and never really stood up.
-                      That first rhythmic obsession has grown into command of <span className="hl">more than twenty instruments</span>,
-                      most of them self-taught through pure curiosity.
+                      Shaan Belchada is <span className="hl">redefining the alternative metal scene pouring out of India</span>.
+                      Having started music behind a drum kit at the <strong>age of three</strong>, now at{' '}
+                      <strong>14 years old</strong> he commands <strong>more than twenty instruments</strong> — his
+                      arrangements staying unapologetically heavy with <strong>crushing eight-string guitar work</strong>{' '}
+                      while weaving in <span className="hl">smooth, soaring vocals</span> and{' '}
+                      <strong>jazz-inflected piano passages</strong> rarely heard in modern metal.
                     </p>
                     <p>
-                      Trained in <strong>Western classical piano and drums</strong>, with roots in{' '}
-                      <strong>Hindustani classical music</strong>, he is a{' '}
-                      <span className="hl">national solo-instrumentalist champion</span> writing, performing, and producing
-                      every part of his records himself.
+                      Trained in <strong>Western classical piano and drums</strong> with roots in{' '}
+                      <strong>Hindustani classical music</strong>, he is both a{' '}
+                      <span className="hl">national solo-instrumentalist champion</span> and winner of{' '}
+                      <span className="hl">Track of the Year (Rock) at the IFP Festival</span> for{' '}
+                      <a href="#monster-inside" style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>
+                        <em>&ldquo;Monster Inside.&rdquo;</em>
+                      </a>{' '}
+                      Watch out for his upcoming{' '}
+                      <strong>concept album <em>Words on a Paper</em></strong>, releasing in{' '}
+                      <strong>January 2027 under Merchant Records</strong> — marking his singing debut as a singer-songwriter,
+                      written, performed, and produced entirely solo.
                     </p>
                   </>
                 )}
                 <div className="pull">&ldquo;{text.quote}&rdquo;</div>
               </div>
-
-              <aside className="facts" data-scrub="pop">
-                <div className="facts-title">Quick Reference</div>
-                {[
-                  ['Full Name', artist.fullName],
-                  ['Age', String(artist.age)],
-                  ['Based In', artist.city],
-                  ['Playing Since', `Age ${artist.startedAge}`],
-                  ['Instruments', `${artist.instrumentsCount} and counting`],
-                  ['Recognition', 'National solo-instrumentalist champion'],
-                ].map(([k, v]) => (
-                  <div className="f-row" key={k}>
-                    <span className="f-key">{k}</span>
-                    <span className="f-val">{v}</span>
-                  </div>
-                ))}
-              </aside>
             </div>
           </div>
+
+          <aside className="facts facts-bento" data-scrub="up">
+            <div className="facts-head">
+              <span className="facts-title" style={{ marginBottom: 0 }}>Quick Reference</span>
+              <span className="facts-sub">Artist Snapshot &amp; Milestones</span>
+            </div>
+            <div className="facts-grid">
+              {[
+                ['Artist', artist.fullName],
+                ['Age & Journey', `${artist.age} years old · Started music at age ${artist.startedAge}`],
+                ['Based In', artist.city],
+                ['Signature Sound', 'Heavy 8-String Metal · Smooth Vocals · Jazz Piano'],
+                ['Instruments', `${artist.instrumentsCount} (written, played & produced solo)`],
+                ['Recognition', 'National Solo Champion · Award-Winning Composer'],
+                ['IFP Festival Award', 'Track of the Year (Rock) — "Monster Inside"'],
+                ['Label', 'Merchant Records (Upcoming Release)'],
+                ['Watch Out For', 'Words on a Paper — Vocal Debut Concept Album (Jan 2027)'],
+              ].map(([k, v]) => (
+                <div className="f-cell" key={k}>
+                  <span className="f-key">{k}</span>
+                  <span className="f-val">{v}</span>
+                </div>
+              ))}
+            </div>
+          </aside>
         </div>
       </section>
 
@@ -178,7 +216,7 @@ export default function InteractiveStory({ text }: { text: SiteText }) {
               <div className="hs-feature">
                 <div className="hs-photo-wrap">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={instPhoto} alt={inst.name} />
+                  <img src={instPhoto} alt={`Shaan Belchada playing ${inst.name} — ${inst.sub}`} />
                 </div>
                 <div className="hs-copy-wrap">
                   <div className="hs-kicker">{inst.idx} · {inst.sub}</div>

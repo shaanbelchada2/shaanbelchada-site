@@ -17,7 +17,10 @@ import {
 } from './content';
 import {
   ALL_SECTIONS,
+  DEFAULT_HERO_MOTION,
+  DEFAULT_SEO,
   THEME_PRESETS,
+  type HeroMotionStyle,
   type Overrides,
   type SectionId,
   type SiteContact,
@@ -37,20 +40,24 @@ const DEFAULTS: SiteContent = {
     preset: 'obsidian',
     ...THEME_PRESETS.obsidian,
   },
+  heroMotion: {
+    ...DEFAULT_HERO_MOTION,
+  },
   layout: {
-    order: ['about', 'music', 'videos', 'instruments', 'identity', 'instagram', 'press', 'connect', 'contact'],
+    order: ['about', 'music', 'videos', 'instruments', 'identity', 'press', 'instagram', 'connect', 'contact'],
     hidden: [],
   },
   text: {
-    heroEyebrow: 'Bengaluru, India · Age 14',
+    heroEyebrow: 'Bengaluru, India · Redefining Alternative Metal',
     heroFirst: 'Shaan',
     heroLast: 'Belchada',
     tagline: site.tagline,
     heroCtaPrimary: 'Stream on Spotify',
     heroCtaSecondary: 'Watch',
     heroCtaPress: 'Press Kit',
-    aboutHeading: 'One kid. Twenty instruments. Zero compromises.',
-    quote: 'At fourteen, he plays more than twenty instruments, writes his own songs, and sounds like no one else.',
+    aboutHeading: 'One artist. Twenty instruments. Zero compromises.',
+    quote:
+      'Smooth vocals gliding over heavy eight-string guitar arrangements and jazz-inflected piano — redefining the alternative metal sound pouring out of India.',
     bioShort: bios.short,
     bioFull: bios.full,
     bioCaption: bios.caption,
@@ -60,7 +67,7 @@ const DEFAULTS: SiteContent = {
     musicHeading: 'The music so far',
     instrumentsHeading: 'One player, twenty voices',
     instrumentsIntro:
-      'It began with drums at three. A decade on, Shaan moves between the kit, the keys, six strings and the studio with the same fluency — writing and performing every part of his records himself.',
+      'Commanding over twenty instruments, Shaan builds every arrangement himself — pairing unapologetically heavy eight-string guitar riffs with jazz-inflected piano voicings and smooth, expressive vocals.',
     identityHeading: 'Three pillars. One voice.',
     pressHeading: 'Everything you need, ready to run',
     connectHeading: 'Follow the music',
@@ -68,17 +75,36 @@ const DEFAULTS: SiteContent = {
     footerNote: 'Official Website & Electronic Press Kit · Bengaluru, India',
   },
   images: {
+    heroSlide1: '/images/shoot/hero-1.jpg',
+    heroSlide2: '/images/shoot/hero-2.jpg',
+    heroSlide3: '/images/shoot/hero-3.jpg',
+    heroSlide4: '/images/shoot/hero-4.jpg',
     heroVocals: '/images/hero-vocals.jpg',
     heroKeys: '/images/hero-keys.jpg',
     heroDrums: '/images/hero-drums.jpg',
     coverEchoes: '/images/cover-echoes.jpg',
     coverHarrowing: '/images/cover-harrowing.jpg',
-    coverWordsOnPaper: '',
+    coverWordsOnPaper: '/images/cover-words-on-a-paper.jpg',
     pressPhoto: '/press/shaan-belchada-press-photo.png',
   },
   imageFrames: {},
   releases: releaseDefaults,
   photoCategories: [
+    {
+      id: 'solo',
+      title: 'Solo & Portraits',
+      description: 'Official artist portraits and stage silhouettes.',
+      photos: [
+        { id: 'sl-1', url: '/images/gallery/mv-stage-silhouette.jpg', caption: 'Stage Silhouette' },
+        { id: 'sl-2', url: '/images/gallery/mr-solo-01.jpg', caption: 'Portrait I' },
+        { id: 'sl-3', url: '/images/gallery/mr-solo-02.jpg', caption: 'Portrait II' },
+        { id: 'sl-4', url: '/images/gallery/mr-solo-03.jpg', caption: 'Portrait III' },
+        { id: 'sl-5', url: '/images/gallery/mr-solo-04.jpg', caption: 'Portrait IV' },
+        { id: 'sl-6', url: '/images/gallery/mr-solo-05.jpg', caption: 'Portrait V' },
+        { id: 'sl-7', url: '/images/gallery/mr-solo-06.jpg', caption: 'Portrait VI' },
+        { id: 'sl-8', url: '/images/gallery/mr-solo-07.jpg', caption: 'Portrait VII' },
+      ],
+    },
     {
       id: 'drums',
       title: 'Drums',
@@ -147,21 +173,6 @@ const DEFAULTS: SiteContent = {
         { id: 'vl-3', url: '/images/gallery/mr-violin-03.jpg', caption: 'Violin — Studio III' },
       ],
     },
-    {
-      id: 'solo',
-      title: 'Solo & Portraits',
-      description: 'Official artist portraits and stage silhouettes.',
-      photos: [
-        { id: 'sl-1', url: '/images/gallery/mv-stage-silhouette.jpg', caption: 'Stage Silhouette' },
-        { id: 'sl-2', url: '/images/gallery/mr-solo-01.jpg', caption: 'Portrait I' },
-        { id: 'sl-3', url: '/images/gallery/mr-solo-02.jpg', caption: 'Portrait II' },
-        { id: 'sl-4', url: '/images/gallery/mr-solo-03.jpg', caption: 'Portrait III' },
-        { id: 'sl-5', url: '/images/gallery/mr-solo-04.jpg', caption: 'Portrait IV' },
-        { id: 'sl-6', url: '/images/gallery/mr-solo-05.jpg', caption: 'Portrait V' },
-        { id: 'sl-7', url: '/images/gallery/mr-solo-06.jpg', caption: 'Portrait VI' },
-        { id: 'sl-8', url: '/images/gallery/mr-solo-07.jpg', caption: 'Portrait VII' },
-      ],
-    },
   ],
   reels: instagram.reels,
   contact: {
@@ -170,6 +181,7 @@ const DEFAULTS: SiteContent = {
     email: contactDefaults.email,
   },
   links: { ...linkDefaults },
+  seo: { ...DEFAULT_SEO },
   updatedAt: null,
 };
 
@@ -227,14 +239,33 @@ export async function getContent(): Promise<SiteContent> {
     : [];
   const missingSections = ALL_SECTIONS.map((s) => s.id).filter((id) => !validOrder.includes(id));
 
+  const validMotionStyles: HeroMotionStyle[] = ['ken-burns', 'zoom-pulse', 'pan-drift', 'none'];
+  const hm = o.heroMotion;
+  const clampNum = (val: unknown, min: number, max: number, fallback: number) =>
+    typeof val === 'number' && Number.isFinite(val) ? Math.min(max, Math.max(min, val)) : fallback;
+
   return {
     theme: {
       ...DEFAULTS.theme,
       ...cleanStrings<SiteTheme>(o.theme),
       radius: o.theme?.radius === 'apple' || o.theme?.radius === 'sharp' ? o.theme.radius : DEFAULTS.theme.radius,
     },
+    heroMotion: {
+      style: hm?.style && validMotionStyles.includes(hm.style) ? hm.style : DEFAULTS.heroMotion.style,
+      zoomAmount: clampNum(hm?.zoomAmount, 0, 25, DEFAULTS.heroMotion.zoomAmount),
+      panAmount: clampNum(hm?.panAmount, 0, 50, DEFAULTS.heroMotion.panAmount),
+      cycleSec: clampNum(hm?.cycleSec, 3, 30, DEFAULTS.heroMotion.cycleSec),
+      slideIntervalSec: clampNum(hm?.slideIntervalSec, 2.5, 20, DEFAULTS.heroMotion.slideIntervalSec),
+    },
     layout: {
-      order: validOrder.length ? [...validOrder, ...missingSections] : DEFAULTS.layout.order,
+      order: (() => {
+        if (!validOrder.length) return DEFAULTS.layout.order;
+        const joined = validOrder.join(',');
+        if (joined === 'about,music,videos,instruments,identity,instagram,press,connect,contact') {
+          return DEFAULTS.layout.order;
+        }
+        return [...validOrder, ...missingSections];
+      })(),
       hidden: Array.isArray(o.layout?.hidden)
         ? o.layout!.hidden.filter((id): id is SectionId => ALL_SECTIONS.some((s) => s.id === id))
         : DEFAULTS.layout.hidden,
@@ -249,14 +280,57 @@ export async function getContent(): Promise<SiteContent> {
     images: {
       ...DEFAULTS.images,
       ...cleanStrings<SiteImages>(o.images),
-      coverWordsOnPaper: o.images?.coverWordsOnPaper ?? DEFAULTS.images.coverWordsOnPaper,
     },
     imageFrames: o.imageFrames ?? {},
-    releases: Array.isArray(o.releases) && o.releases.length > 0 ? o.releases : DEFAULTS.releases,
-    photoCategories: Array.isArray(o.photoCategories) ? o.photoCategories : DEFAULTS.photoCategories,
+    releases: (() => {
+      if (!Array.isArray(o.releases) || o.releases.length === 0) return DEFAULTS.releases;
+      const defaultWop = DEFAULTS.releases.find((r) => r.slug === 'words-on-a-paper');
+      const isPreVocalDebutCopy = !o.updatedAt || new Date(o.updatedAt).getTime() < Date.parse('2026-12-04T15:30:00Z');
+      return o.releases.map((r) => {
+        if (r.slug !== 'words-on-a-paper' || !defaultWop) return r;
+        return {
+          ...r,
+          cover: r.cover || defaultWop.cover,
+          ...(isPreVocalDebutCopy
+            ? { kind: defaultWop.kind, badge: defaultWop.badge, desc: defaultWop.desc }
+            : {}),
+        };
+      });
+    })(),
+    photoCategories: (() => {
+      if (!Array.isArray(o.photoCategories)) return DEFAULTS.photoCategories;
+      const legacyOrder = 'drums,guitar,bass,keys,vocals,violin,solo';
+      if (o.photoCategories.map((c) => c.id).join(',') === legacyOrder) {
+        const preferred = ['solo', 'drums', 'guitar', 'bass', 'keys', 'vocals', 'violin'];
+        const byId = new Map(o.photoCategories.map((c) => [c.id, c]));
+        return preferred.map((id) => byId.get(id)!).filter(Boolean);
+      }
+      return o.photoCategories;
+    })(),
     reels: Array.isArray(o.reels) ? o.reels.filter((r) => typeof r === 'string' && r.includes('instagram.com')) : DEFAULTS.reels,
-    contact: { ...DEFAULTS.contact, ...cleanStrings<SiteContact>(o.contact) },
+    contact: (() => {
+      const merged = { ...DEFAULTS.contact, ...cleanStrings<SiteContact>(o.contact) };
+      if (merged.email === 'sonal.belchada@gmail.com') {
+        merged.email = DEFAULTS.contact.email;
+      }
+      return merged;
+    })(),
     links: { ...DEFAULTS.links, ...cleanStrings<SiteLinks>(o.links) },
+    seo: {
+      ...DEFAULTS.seo,
+      ...(cleanStrings(o.seo as Record<string, unknown> | undefined) as Partial<typeof DEFAULTS.seo>),
+      googleSiteVerification:
+        typeof o.seo?.googleSiteVerification === 'string'
+          ? o.seo.googleSiteVerification.trim()
+          : DEFAULTS.seo.googleSiteVerification,
+      bingSiteVerification:
+        typeof o.seo?.bingSiteVerification === 'string'
+          ? o.seo.bingSiteVerification.trim()
+          : DEFAULTS.seo.bingSiteVerification,
+      indexNowEnabled:
+        typeof o.seo?.indexNowEnabled === 'boolean' ? o.seo.indexNowEnabled : DEFAULTS.seo.indexNowEnabled,
+      refreshIntervalHours: clampNum(o.seo?.refreshIntervalHours, 1, 168, DEFAULTS.seo.refreshIntervalHours),
+    },
     updatedAt: o.updatedAt ?? null,
   };
 }
