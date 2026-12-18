@@ -8,7 +8,7 @@ export default function Footer({ links }: { links: SiteLinks }) {
     <footer className="footer">
       <div className="footer-inner">
         <div className="footer-brand">
-          <Image src="/images/sb-monogram-white.png" alt="Shaan Belchada official monogram" width={30} height={30} />
+          <Image src="/images/sb-monogram-white.png" alt="Shaan Belchada official monogram" width={30} height={30} unoptimized />
           <span>Shaan Belchada</span>
         </div>
         <nav className="footer-links" aria-label="Footer navigation">

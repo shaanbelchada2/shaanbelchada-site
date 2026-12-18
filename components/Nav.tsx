@@ -20,7 +20,7 @@ export default function Nav({ alwaysShow = false }: { alwaysShow?: boolean }) {
     <nav className={`nav${alwaysShow ? ' show' : ''}${menuOpen ? ' menu-open' : ''}`} id="nav">
       <div className="nav-inner">
         <Link className="nav-brand" href="/" onClick={() => setMenuOpen(false)}>
-          <Image src="/images/sb-monogram-white.png" alt="Shaan Belchada monogram" width={34} height={34} />
+          <Image src="/images/sb-monogram-white.png" alt="Shaan Belchada monogram" width={34} height={34} unoptimized />
           <span>Shaan Belchada</span>
         </Link>
 

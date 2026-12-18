@@ -24,7 +24,7 @@ export default async function AdminDashboard() {
     <div className="adm site-theme-root" data-preset={theme.preset} data-radius={theme.radius} style={themeVars}>
       <header className="adm-top">
         <div className="adm-brand">
-          <Image src="/images/sb-monogram-white.png" alt="" width={30} height={30} />
+          <Image src="/images/sb-monogram-white.png" alt="" width={30} height={30} unoptimized />
           <span className="display">Shaan Belchada · Team Admin</span>
           {isDev && (
             <span

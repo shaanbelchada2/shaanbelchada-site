@@ -1,0 +1,970 @@
+{
+  "theme": {
+    "preset": "crimson",
+    "bg": "#0a0708",
+    "bg2": "#120b0d",
+    "panel": "#170e10",
+    "accent": "#c81e2b",
+    "accentHot": "#e8323f",
+    "text": "#f0e9e2",
+    "muted": "#9b8f8a",
+    "pressBandStyle": "contrast-light",
+    "headingFont": "anton",
+    "cornerStyle": "sharp",
+    "grainOpacity": 0.05,
+    "showHeroFrame": true,
+    "heroOverlayStrength": 0.62
+  },
+  "announcement": {
+    "enabled": false,
+    "badge": "NEW",
+    "text": "New singer-songwriter album \"Words on a Paper\" arriving 2026",
+    "ctaLabel": "Explore Music →",
+    "ctaHref": "#music",
+    "style": "accent"
+  },
+  "layout": {
+    "sectionOrder": [
+      "marquee",
+      "about",
+      "music",
+      "videos",
+      "photos",
+      "instruments",
+      "identity",
+      "instagram",
+      "press",
+      "connect",
+      "contact"
+    ],
+    "hiddenSections": [],
+    "navLinks": [
+      {
+        "id": "nav-about",
+        "label": "About",
+        "href": "/#about"
+      },
+      {
+        "id": "nav-music",
+        "label": "Music",
+        "href": "/#music"
+      },
+      {
+        "id": "nav-videos",
+        "label": "Videos",
+        "href": "/#videos"
+      },
+      {
+        "id": "nav-gallery",
+        "label": "Gallery",
+        "href": "/#gallery"
+      },
+      {
+        "id": "nav-latest",
+        "label": "Latest",
+        "href": "/#latest"
+      },
+      {
+        "id": "nav-contact",
+        "label": "Contact",
+        "href": "/#contact"
+      }
+    ],
+    "navCtaLabel": "Press Kit ↓",
+    "navCtaHref": "/press-kit",
+    "footerCopyright": "© 2025–2026 · Sansona Music · All rights reserved",
+    "photosPageLayout": "masonry"
+  },
+  "artist": {
+    "firstName": "Shaan",
+    "lastName": "Belchada",
+    "fullName": "Shaan Belchada",
+    "age": 13,
+    "pressKitYear": "2025–2026",
+    "city": "Bengaluru, India",
+    "label": "Sansona Music",
+    "roles": [
+      "Singer-Songwriter",
+      "Composer",
+      "Producer",
+      "Multi-Instrumentalist"
+    ],
+    "instrumentsCount": "20+",
+    "yearsPlaying": 10,
+    "startedAge": 3,
+    "quickFacts": [
+      {
+        "id": "qf-1",
+        "key": "Full Name",
+        "value": "Shaan Belchada"
+      },
+      {
+        "id": "qf-2",
+        "key": "Age",
+        "value": "13"
+      },
+      {
+        "id": "qf-3",
+        "key": "Based In",
+        "value": "Bengaluru, India"
+      },
+      {
+        "id": "qf-4",
+        "key": "Playing Since",
+        "value": "Age 3"
+      },
+      {
+        "id": "qf-5",
+        "key": "Instruments",
+        "value": "20+ and counting"
+      },
+      {
+        "id": "qf-6",
+        "key": "Training",
+        "value": "Western Classical (Piano & Drums) · Hindustani Classical · Self-taught"
+      },
+      {
+        "id": "qf-7",
+        "key": "Role",
+        "value": "Singer-Songwriter · Composer · Producer"
+      },
+      {
+        "id": "qf-8",
+        "key": "Label",
+        "value": "Sansona Music"
+      },
+      {
+        "id": "qf-9",
+        "key": "Accolades",
+        "value": "Top conservatoire honours · National solo champion"
+      },
+      {
+        "id": "qf-10",
+        "key": "Releases",
+        "value": "1 Album · 1 EP · Next album 2026"
+      }
+    ]
+  },
+  "hero": {
+    "eyebrowOverride": "",
+    "primaryCtaLabel": "▶  Stream on Spotify",
+    "primaryCtaHref": "",
+    "secondaryCtaLabel": "Watch",
+    "secondaryCtaHref": "#videos",
+    "tertiaryCtaLabel": "Photos",
+    "tertiaryCtaHref": "/photos",
+    "cycleMs": 3800,
+    "stats": [
+      {
+        "id": "st-1",
+        "n": "20+",
+        "l": "Instruments",
+        "tip": "Drums, piano, guitar, bass, synths, vocals — and 14 more"
+      },
+      {
+        "id": "st-2",
+        "n": "10",
+        "l": "Years Playing",
+        "tip": "A decade at the kit, and counting"
+      },
+      {
+        "id": "st-3",
+        "n": "🎓",
+        "l": "Conservatoire · Top Honours",
+        "tip": "Completed the highest conservatoire performance grade with top honours"
+      },
+      {
+        "id": "st-4",
+        "n": "🏆",
+        "l": "National Solo Champion",
+        "tip": "First place in a national solo-instrumentalist competition"
+      }
+    ],
+    "panels": [
+      {
+        "id": "hp-vocals",
+        "key": "vocals",
+        "img": "/images/hero-vocals.jpg",
+        "pos": "50% 12%",
+        "posOn": "12% 8%",
+        "emoji": "🎤",
+        "label": "Vocals",
+        "cap": "Every word his own"
+      },
+      {
+        "id": "hp-keys",
+        "key": "keys",
+        "img": "/images/hero-keys.jpg",
+        "pos": "42% 18%",
+        "posOn": "46% 14%",
+        "emoji": "🎹",
+        "label": "Piano & Keys",
+        "cap": "Conservatoire-trained, top honours"
+      },
+      {
+        "id": "hp-drums",
+        "key": "drums",
+        "img": "/images/hero-drums.jpg",
+        "pos": "52% 14%",
+        "posOn": "60% 10%",
+        "emoji": "🥁",
+        "label": "Drums",
+        "cap": "Where it began — age 3"
+      }
+    ]
+  },
+  "marquee": {
+    "items": [
+      "Alternative Rock",
+      "Jazz",
+      "Progressive Metal",
+      "Singer-Songwriter",
+      "Words on a Paper — 2026"
+    ],
+    "separator": "✦",
+    "speedSeconds": 28
+  },
+  "headings": {
+    "about": {
+      "eyebrow": "About",
+      "titlePlain": "Where raw emotion meets",
+      "titleItalic": "musical fearlessness"
+    },
+    "music": {
+      "eyebrow": "Discography",
+      "titlePlain": "The music",
+      "titleItalic": "so far"
+    },
+    "videos": {
+      "eyebrow": "Videos",
+      "titlePlain": "Watch",
+      "titleItalic": "Shaan play"
+    },
+    "photos": {
+      "eyebrow": "Gallery",
+      "titlePlain": "Moments in",
+      "titleItalic": "sound & light",
+      "subtitle": "Studio sessions, live performance frames, and official photography."
+    },
+    "instruments": {
+      "eyebrow": "Multi-Instrumentalist",
+      "titlePlain": "One player,",
+      "titleItalic": "twenty voices",
+      "subtitle": "It began with drums at three. A decade on, Shaan moves between the kit, the keys, six strings and the studio with the same fluency — writing and performing every part of his records himself."
+    },
+    "identity": {
+      "eyebrow": "Artistic Identity",
+      "titlePlain": "Three worlds,",
+      "titleItalic": "one complete artist"
+    },
+    "instagram": {
+      "eyebrow": "Latest · Instagram",
+      "titlePlain": "From the",
+      "titleItalic": "feed"
+    },
+    "press": {
+      "eyebrow": "For Press & Media",
+      "titlePlain": "The full",
+      "titleItalic": "press kit",
+      "subtitle": "Biography, discography with track lists, quick facts, approved photos & logos, streaming links and management contact — as a web page or a print-ready PDF."
+    },
+    "connect": {
+      "eyebrow": "Find Shaan Online",
+      "titlePlain": "Follow &",
+      "titleItalic": "stream"
+    },
+    "contact": {
+      "eyebrow": "Get In Touch",
+      "titlePlain": "Bookings, collabs &",
+      "titleItalic": "press enquiries",
+      "subtitle": "Based in Bengaluru, India — available for global projects, sessions, features and media. All enquiries go through artist management."
+    },
+    "photosPage": {
+      "eyebrow": "Photography & Press Gallery",
+      "titlePlain": "Moments in",
+      "titleItalic": "sound & light",
+      "subtitle": "Filter by category, inspect full-frame stills, or download approved high-resolution press photographs."
+    }
+  },
+  "text": {
+    "tagline": "Every lyric. Every riff. Every beat. One artist.",
+    "quote": "At thirteen, he plays more than twenty instruments, writes his own songs, and sounds like no one else.",
+    "bioShort": "Shaan Belchada is a 13-year-old singer-songwriter, composer and multi-instrumentalist from Bengaluru, India, fusing alternative rock, jazz and progressive metal across two self-produced releases — with a third album, Words on a Paper, arriving in 2026.",
+    "bioFull": "Shaan Belchada is a singer-songwriter, composer and multi-instrumentalist from Bengaluru, India, who began playing drums at the age of three and has since taught himself more than twenty instruments. Conservatoire-certified at the highest performance grade with top honours, and a national solo-instrumentalist champion, he writes, performs and produces his own music — a fusion of alternative rock, jazz and progressive metal. His debut album Echoes of the Undiscovered Earth and solo-piano EP The Harrowing (both 2025) established a cinematic instrumental voice; his 2026 album Words on a Paper marks his arrival as a fully self-contained singer-songwriter. He records for Sansona Music.",
+    "bioCaption": "Shaan Belchada — 13-year-old singer-songwriter and multi-instrumentalist from Bengaluru. Alternative rock × jazz × progressive metal, every note written, performed and produced by one artist. Conservatoire-certified with top honours · National solo champion. New album Words on a Paper coming 2026.",
+    "about1": "",
+    "about2": "",
+    "about3": ""
+  },
+  "customBios": [],
+  "images": {
+    "heroVocals": "/images/hero-vocals.jpg",
+    "heroKeys": "/images/hero-keys.jpg",
+    "heroDrums": "/images/hero-drums.jpg",
+    "coverEchoes": "/images/cover-echoes.jpg",
+    "coverHarrowing": "/images/cover-harrowing.jpg",
+    "pressPhoto": "/press/shaan-belchada-press-photo.png",
+    "pressKitCover": "/images/shaan-hero.jpg",
+    "logoWhite": "/images/sb-monogram-white.png",
+    "logoBlack": "/images/sb-monogram-black.png",
+    "ogImage": "https://shaanbelchada.vercel.app/og.jpg"
+  },
+  "releases": [
+    {
+      "title": "Echoes of the Undiscovered Earth",
+      "slug": "echoes-of-the-undiscovered-earth",
+      "kind": "Debut Album",
+      "year": "2025",
+      "date": "July 2025",
+      "status": "out",
+      "trackCount": 7,
+      "cover": "/images/cover-echoes.jpg",
+      "desc": "A bold instrumental debut — cinematic, emotionally vast and technically uncompromising. Every note written, composed and performed by Shaan.",
+      "tracks": [
+        "Rage of the Storm",
+        "Slow Roads to Somewhere",
+        "Funky Visions",
+        "3am",
+        "Ashes of the Colossus",
+        "Acid Breakdown",
+        "Fractured Orbit"
+      ],
+      "spotify": "https://open.spotify.com/album/5D5aIfmEcZxR6HYvujWNBU",
+      "spotifyEmbed": "5D5aIfmEcZxR6HYvujWNBU"
+    },
+    {
+      "title": "The Harrowing",
+      "slug": "the-harrowing",
+      "kind": "Piano Solo EP",
+      "year": "2025",
+      "date": "October 2025",
+      "status": "out",
+      "trackCount": 5,
+      "cover": "/images/cover-harrowing.jpg",
+      "badge": "Piano Solo",
+      "desc": "A solo-piano EP — intimate, unadorned and deeply expressive. Shaan alone at the keys: no filters, no features, pure emotion.",
+      "tracks": [
+        "Joy of Peace",
+        "The Harrowing",
+        "Try to Keep It",
+        "How Could You",
+        "Anguish of Conflict"
+      ],
+      "spotify": "https://open.spotify.com/album/7ctEg7bWlJ1idF6YN9Ptqa",
+      "spotifyEmbed": "7ctEg7bWlJ1idF6YN9Ptqa"
+    },
+    {
+      "title": "Words on a Paper",
+      "slug": "words-on-a-paper",
+      "kind": "Second Album",
+      "year": "2026",
+      "date": "Coming 2026",
+      "status": "coming",
+      "badge": "Coming 2026",
+      "desc": "Shaan's most personal record yet, and his first as a singer-songwriter — every lyric, melody, riff, beat and vocal written and performed entirely by him. A complete artist statement at thirteen. One artist. One vision. No compromises."
+    }
+  ],
+  "instruments": [
+    {
+      "idx": "Where it began",
+      "name": "Drums",
+      "sub": "Since age 3",
+      "hot": true,
+      "tip": "His first and forever instrument — sat down at the kit at age 3 and never stood up.",
+      "id": "inst-1"
+    },
+    {
+      "idx": "02",
+      "name": "Piano & Keys",
+      "sub": "Top honours",
+      "tip": "Formally trained in Western classical piano — highest conservatoire grade, completed with top honours.",
+      "id": "inst-2"
+    },
+    {
+      "idx": "03",
+      "name": "Guitar",
+      "sub": "Riffs & leads",
+      "tip": "Rhythm and lead — riffs with a progressive-metal edge.",
+      "id": "inst-3"
+    },
+    {
+      "idx": "04",
+      "name": "Bass",
+      "sub": "Low end",
+      "tip": "Locks the low end to the drums he grew up playing.",
+      "id": "inst-4"
+    },
+    {
+      "idx": "05",
+      "name": "Synthesizers",
+      "sub": "Sound design",
+      "tip": "Texture and sound design — the studio itself as an instrument.",
+      "id": "inst-5"
+    },
+    {
+      "idx": "06",
+      "name": "Vocals",
+      "sub": "Lead & harmony",
+      "tip": "Lead and harmony — the voice of Words on a Paper.",
+      "id": "inst-6"
+    },
+    {
+      "idx": "07",
+      "name": "Production",
+      "sub": "Writer · Producer",
+      "tip": "Writes, performs and produces every part himself — one artist, start to finish.",
+      "id": "inst-7"
+    },
+    {
+      "idx": "The rest",
+      "name": "& 14 more",
+      "sub": "Self-taught · counting",
+      "hot": true,
+      "tip": "Self-taught by ear through pure curiosity — and the count keeps climbing.",
+      "id": "inst-8"
+    }
+  ],
+  "pillars": [
+    {
+      "n": "I.",
+      "t": "Alternative Rock",
+      "s": "the nerve",
+      "p": "The emotional gut-punch — raw, direct and unguarded. The voice of the songs and the spirit of the writing.",
+      "id": "pil-1"
+    },
+    {
+      "n": "II.",
+      "t": "Jazz",
+      "s": "the brain",
+      "p": "Harmonic intelligence — dense chords, adventurous changes and a taste for tension and release learned at the piano.",
+      "id": "pil-2"
+    },
+    {
+      "n": "III.",
+      "t": "Progressive Metal",
+      "s": "the engine",
+      "p": "Technical ferocity and precision — a drummer's soul at the centre of it all, driving arrangements that never sit still.",
+      "id": "pil-3"
+    }
+  ],
+  "genreTags": [
+    {
+      "t": "Alternative Rock",
+      "hot": true,
+      "id": "gt-1"
+    },
+    {
+      "t": "Jazz",
+      "hot": true,
+      "id": "gt-2"
+    },
+    {
+      "t": "Progressive Metal",
+      "hot": true,
+      "id": "gt-3"
+    },
+    {
+      "t": "Singer-Songwriter",
+      "id": "gt-4"
+    },
+    {
+      "t": "Indie Rock",
+      "id": "gt-5"
+    },
+    {
+      "t": "Art Rock",
+      "id": "gt-6"
+    },
+    {
+      "t": "Western Classical",
+      "id": "gt-7"
+    },
+    {
+      "t": "Hindustani Classical",
+      "id": "gt-8"
+    }
+  ],
+  "photoCategories": [
+    {
+      "id": "portraits",
+      "name": "Press Portraits",
+      "description": "Approved high-resolution editorial & studio portraits"
+    },
+    {
+      "id": "live",
+      "name": "Performance & Stage",
+      "description": "Vocals, keys, and drums in action"
+    },
+    {
+      "id": "studio",
+      "name": "Studio & Sessions",
+      "description": "Writing, recording, and producing behind the scenes"
+    },
+    {
+      "id": "artwork",
+      "name": "Album & Release Art",
+      "description": "Official cover artwork and visual identity"
+    }
+  ],
+  "photos": [
+    {
+      "id": "ph-mwgemrve-hz4b",
+      "url": "/uploads/gallery/1-1794660680023-g243.jpg",
+      "title": "1",
+      "categoryId": "portraits",
+      "caption": "",
+      "credit": "Courtesy of Sansona Music",
+      "spec": "4000 × 6000 · JPG",
+      "objectPosition": "50% 18%",
+      "showInGallery": true,
+      "featuredOnHome": true,
+      "inPressKit": true
+    },
+    {
+      "id": "ph-mwgemrve-o0vv",
+      "url": "/uploads/gallery/2-1794660680079-pj4x.jpg",
+      "title": "2",
+      "categoryId": "portraits",
+      "caption": "",
+      "credit": "Courtesy of Sansona Music",
+      "spec": "4000 × 6000 · JPG",
+      "objectPosition": "50% 18%",
+      "showInGallery": true,
+      "featuredOnHome": true,
+      "inPressKit": true
+    },
+    {
+      "id": "ph-mwgemrve-m8nk",
+      "url": "/uploads/gallery/3-1794660680118-7la0.jpg",
+      "title": "3",
+      "categoryId": "portraits",
+      "caption": "",
+      "credit": "Courtesy of Sansona Music",
+      "spec": "3300 × 4949 · JPG",
+      "objectPosition": "50% 18%",
+      "showInGallery": true,
+      "featuredOnHome": true,
+      "inPressKit": true
+    },
+    {
+      "id": "ph-mwgemrve-33u2",
+      "url": "/uploads/gallery/4-1794660680169-9oo1.jpg",
+      "title": "4",
+      "categoryId": "portraits",
+      "caption": "",
+      "credit": "Courtesy of Sansona Music",
+      "spec": "4000 × 6000 · JPG",
+      "objectPosition": "50% 18%",
+      "showInGallery": true,
+      "featuredOnHome": true,
+      "inPressKit": true
+    },
+    {
+      "id": "ph-mwgemrve-tq8y",
+      "url": "/uploads/gallery/5-1794660680229-xnhk.jpg",
+      "title": "5",
+      "categoryId": "portraits",
+      "caption": "",
+      "credit": "Courtesy of Sansona Music",
+      "spec": "4000 × 6000 · JPG",
+      "objectPosition": "50% 18%",
+      "showInGallery": true,
+      "featuredOnHome": true,
+      "inPressKit": true
+    },
+    {
+      "id": "ph-mwgemrve-uhrf",
+      "url": "/uploads/gallery/6-1794660680277-ab85.jpg",
+      "title": "6",
+      "categoryId": "portraits",
+      "caption": "",
+      "credit": "Courtesy of Sansona Music",
+      "spec": "4000 × 6000 · JPG",
+      "objectPosition": "50% 18%",
+      "showInGallery": true,
+      "featuredOnHome": true,
+      "inPressKit": true
+    },
+    {
+      "id": "ph-mwgemrve-e2hw",
+      "url": "/uploads/gallery/7-1794660680309-reio.jpg",
+      "title": "7",
+      "categoryId": "portraits",
+      "caption": "",
+      "credit": "Courtesy of Sansona Music",
+      "spec": "4000 × 6000 · JPG",
+      "objectPosition": "50% 18%",
+      "showInGallery": true,
+      "featuredOnHome": true,
+      "inPressKit": true
+    },
+    {
+      "id": "ph-mwgemrve-bs21",
+      "url": "/uploads/gallery/8-1794660680349-d7g7.jpg",
+      "title": "8",
+      "categoryId": "portraits",
+      "caption": "",
+      "credit": "Courtesy of Sansona Music",
+      "spec": "4000 × 6000 · JPG",
+      "objectPosition": "50% 18%",
+      "showInGallery": true,
+      "featuredOnHome": true,
+      "inPressKit": true
+    },
+    {
+      "id": "ph-mwgemrve-6rsv",
+      "url": "/uploads/gallery/9-1794660680374-iqc1.jpg",
+      "title": "9",
+      "categoryId": "portraits",
+      "caption": "",
+      "credit": "Courtesy of Sansona Music",
+      "spec": "4000 × 6000 · JPG",
+      "objectPosition": "50% 18%",
+      "showInGallery": true,
+      "featuredOnHome": true,
+      "inPressKit": true
+    },
+    {
+      "id": "ph-mwgemrve-d4om",
+      "url": "/uploads/gallery/10-1794660680417-oyr2.jpg",
+      "title": "10",
+      "categoryId": "portraits",
+      "caption": "",
+      "credit": "Courtesy of Sansona Music",
+      "spec": "4000 × 6000 · JPG",
+      "objectPosition": "50% 18%",
+      "showInGallery": true,
+      "featuredOnHome": true,
+      "inPressKit": true
+    },
+    {
+      "id": "ph-mwgemrve-mu3d",
+      "url": "/uploads/gallery/11-1794660680441-9e2i.jpg",
+      "title": "11",
+      "categoryId": "portraits",
+      "caption": "",
+      "credit": "Courtesy of Sansona Music",
+      "spec": "4000 × 6000 · JPG",
+      "objectPosition": "50% 18%",
+      "showInGallery": true,
+      "featuredOnHome": true,
+      "inPressKit": true
+    },
+    {
+      "id": "ph-mwgemrve-zrwg",
+      "url": "/uploads/gallery/12-1794660680476-u0x7.jpg",
+      "title": "12",
+      "categoryId": "portraits",
+      "caption": "",
+      "credit": "Courtesy of Sansona Music",
+      "spec": "3300 × 4949 · JPG",
+      "objectPosition": "50% 18%",
+      "showInGallery": true,
+      "featuredOnHome": true,
+      "inPressKit": true
+    },
+    {
+      "id": "ph-mwgemrve-xaq8",
+      "url": "/uploads/gallery/13-1794660680500-qe56.jpg",
+      "title": "13",
+      "categoryId": "portraits",
+      "caption": "",
+      "credit": "Courtesy of Sansona Music",
+      "spec": "3300 × 4949 · JPG",
+      "objectPosition": "50% 18%",
+      "showInGallery": true,
+      "featuredOnHome": true,
+      "inPressKit": true
+    },
+    {
+      "id": "ph-mwgemrve-l3nl",
+      "url": "/uploads/gallery/14-1794660680523-xb22.jpg",
+      "title": "14",
+      "categoryId": "portraits",
+      "caption": "",
+      "credit": "Courtesy of Sansona Music",
+      "spec": "4000 × 6000 · JPG",
+      "objectPosition": "50% 18%",
+      "showInGallery": true,
+      "featuredOnHome": true,
+      "inPressKit": true
+    },
+    {
+      "id": "ph-mwgemrve-0oov",
+      "url": "/uploads/gallery/15-1794660680553-3ex1.jpg",
+      "title": "15",
+      "categoryId": "portraits",
+      "caption": "",
+      "credit": "Courtesy of Sansona Music",
+      "spec": "3300 × 4949 · JPG",
+      "objectPosition": "50% 18%",
+      "showInGallery": true,
+      "featuredOnHome": true,
+      "inPressKit": true
+    },
+    {
+      "id": "ph-mwgemrve-b7ky",
+      "url": "/uploads/gallery/16-1794660680582-kndl.jpg",
+      "title": "16",
+      "categoryId": "portraits",
+      "caption": "",
+      "credit": "Courtesy of Sansona Music",
+      "spec": "4000 × 6000 · JPG",
+      "objectPosition": "50% 18%",
+      "showInGallery": true,
+      "featuredOnHome": true,
+      "inPressKit": true
+    },
+    {
+      "id": "ph-mwgemrve-ukd3",
+      "url": "/uploads/gallery/17-1794660680602-oyx6.jpg",
+      "title": "17",
+      "categoryId": "portraits",
+      "caption": "",
+      "credit": "Courtesy of Sansona Music",
+      "spec": "4000 × 6000 · JPG",
+      "objectPosition": "50% 18%",
+      "showInGallery": true,
+      "featuredOnHome": true,
+      "inPressKit": true
+    },
+    {
+      "id": "ph-mwgemrve-w8hi",
+      "url": "/uploads/gallery/18-1794660680630-p70f.jpg",
+      "title": "18",
+      "categoryId": "portraits",
+      "caption": "",
+      "credit": "Courtesy of Sansona Music",
+      "spec": "3300 × 4949 · JPG",
+      "objectPosition": "50% 18%",
+      "showInGallery": true,
+      "featuredOnHome": true,
+      "inPressKit": true
+    },
+    {
+      "id": "ph-mwgemrve-jhi5",
+      "url": "/uploads/gallery/19-1794660680662-qieu.jpg",
+      "title": "19",
+      "categoryId": "portraits",
+      "caption": "",
+      "credit": "Courtesy of Sansona Music",
+      "spec": "4000 × 6000 · JPG",
+      "objectPosition": "50% 18%",
+      "showInGallery": true,
+      "featuredOnHome": true,
+      "inPressKit": true
+    },
+    {
+      "id": "ph-mwgemrve-dfsm",
+      "url": "/uploads/gallery/20-1794660680690-23g5.jpg",
+      "title": "20",
+      "categoryId": "portraits",
+      "caption": "",
+      "credit": "Courtesy of Sansona Music",
+      "spec": "4000 × 6000 · JPG",
+      "objectPosition": "50% 18%",
+      "showInGallery": true,
+      "featuredOnHome": true,
+      "inPressKit": true
+    },
+    {
+      "id": "ph-mwgemrve-nfnm",
+      "url": "/uploads/gallery/21-1794660680731-lhqs.jpg",
+      "title": "21",
+      "categoryId": "portraits",
+      "caption": "",
+      "credit": "Courtesy of Sansona Music",
+      "spec": "4000 × 6000 · JPG",
+      "objectPosition": "50% 18%",
+      "showInGallery": true,
+      "featuredOnHome": true,
+      "inPressKit": true
+    },
+    {
+      "id": "ph-mwgemrve-cf4x",
+      "url": "/uploads/gallery/22-1794660680749-zf90.jpg",
+      "title": "22",
+      "categoryId": "portraits",
+      "caption": "",
+      "credit": "Courtesy of Sansona Music",
+      "spec": "3426 × 5139 · JPG",
+      "objectPosition": "50% 18%",
+      "showInGallery": true,
+      "featuredOnHome": true,
+      "inPressKit": true
+    },
+    {
+      "id": "ph-mwgemrve-jhd9",
+      "url": "/uploads/gallery/23-1794660680771-jf0e.jpg",
+      "title": "23",
+      "categoryId": "portraits",
+      "caption": "",
+      "credit": "Courtesy of Sansona Music",
+      "spec": "3426 × 5139 · JPG",
+      "objectPosition": "50% 18%",
+      "showInGallery": true,
+      "featuredOnHome": true,
+      "inPressKit": true
+    },
+    {
+      "id": "ph-mwgemrve-z4ij",
+      "url": "/uploads/gallery/24-1794660680802-8pcl.jpg",
+      "title": "24",
+      "categoryId": "portraits",
+      "caption": "",
+      "credit": "Courtesy of Sansona Music",
+      "spec": "4000 × 6000 · JPG",
+      "objectPosition": "50% 18%",
+      "showInGallery": true,
+      "featuredOnHome": true,
+      "inPressKit": true
+    },
+    {
+      "id": "ph-mwgemrve-plsx",
+      "url": "/uploads/gallery/25-1794660680844-y09o.jpg",
+      "title": "25",
+      "categoryId": "portraits",
+      "caption": "",
+      "credit": "Courtesy of Sansona Music",
+      "spec": "4000 × 6000 · JPG",
+      "objectPosition": "50% 18%",
+      "showInGallery": true,
+      "featuredOnHome": true,
+      "inPressKit": true
+    },
+    {
+      "id": "ph-vocals",
+      "url": "/images/hero-vocals.jpg",
+      "title": "Lead Vocals Session",
+      "categoryId": "live",
+      "caption": "Recording vocals for Words on a Paper.",
+      "credit": "Courtesy of Sansona Music",
+      "spec": "Portrait · JPG",
+      "objectPosition": "50% 15%",
+      "featuredOnHome": true,
+      "inPressKit": false
+    },
+    {
+      "id": "ph-keys",
+      "url": "/images/hero-keys.jpg",
+      "title": "At the Piano & Keys",
+      "categoryId": "live",
+      "caption": "Conservatoire-trained classical & jazz keys.",
+      "credit": "Courtesy of Sansona Music",
+      "spec": "Portrait · JPG",
+      "objectPosition": "46% 16%",
+      "featuredOnHome": true,
+      "inPressKit": false
+    },
+    {
+      "id": "ph-drums",
+      "url": "/images/hero-drums.jpg",
+      "title": "Behind the Kit",
+      "categoryId": "live",
+      "caption": "Where it all started at age three.",
+      "credit": "Courtesy of Sansona Music",
+      "spec": "Portrait · JPG",
+      "objectPosition": "52% 14%",
+      "featuredOnHome": true,
+      "inPressKit": false
+    },
+    {
+      "id": "ph-echoes-art",
+      "url": "/press/cover-echoes-undiscovered-earth.png",
+      "title": "Echoes of the Undiscovered Earth — Cover Art",
+      "categoryId": "artwork",
+      "caption": "Official debut album cover art (2025).",
+      "credit": "Sansona Music",
+      "spec": "470 × 470 · PNG",
+      "objectPosition": "50% 50%",
+      "featuredOnHome": false,
+      "inPressKit": false
+    },
+    {
+      "id": "ph-harrowing-art",
+      "url": "/press/cover-the-harrowing.png",
+      "title": "The Harrowing — EP Cover Art",
+      "categoryId": "artwork",
+      "caption": "Official solo-piano EP cover art (2025).",
+      "credit": "Sansona Music",
+      "spec": "470 × 470 · PNG",
+      "objectPosition": "50% 50%",
+      "featuredOnHome": false,
+      "inPressKit": false
+    }
+  ],
+  "pressAssets": [
+    {
+      "id": "pa-logo-white",
+      "name": "SB Monogram — White",
+      "file": "/press/sb-monogram-white.png",
+      "previewImg": "/images/sb-monogram-white.png",
+      "spec": "500 × 500 · PNG · transparent",
+      "note": "For dark backgrounds.",
+      "fitContain": true
+    },
+    {
+      "id": "pa-logo-black",
+      "name": "SB Monogram — Black",
+      "file": "/press/sb-monogram-black.png",
+      "previewImg": "/images/sb-monogram-black.png",
+      "spec": "500 × 500 · PNG · transparent",
+      "note": "For light backgrounds.",
+      "onLightBg": true,
+      "fitContain": true
+    },
+    {
+      "id": "pa-echoes",
+      "name": "Echoes — Album Art",
+      "file": "/press/cover-echoes-undiscovered-earth.png",
+      "previewImg": "/images/cover-echoes.jpg",
+      "spec": "470 × 470 · PNG",
+      "note": "Use uncropped."
+    },
+    {
+      "id": "pa-harrowing",
+      "name": "The Harrowing — EP Art",
+      "file": "/press/cover-the-harrowing.png",
+      "previewImg": "/images/cover-harrowing.jpg",
+      "spec": "470 × 470 · PNG",
+      "note": "Use uncropped."
+    },
+    {
+      "id": "pa-pdf",
+      "name": "Full Press Kit (PDF)",
+      "file": "/press/Shaan-Belchada-Press-Kit.pdf",
+      "spec": "PDF · print-ready",
+      "note": "Complete EPK document.",
+      "isPdf": true
+    }
+  ],
+  "pressUsage": "Credit photos to “Courtesy of Sansona Music”. Always spell the artist name Shaan Belchada. Logos and artwork must not be stretched, recoloured, cropped or placed over busy imagery. For anything beyond editorial use, clear it with management first.",
+  "reels": [],
+  "youtube": {
+    "handle": "@ShaanBelchada",
+    "channelId": "UC4chuccCzMyvJhVg93zgY8w",
+    "channelUrl": "https://www.youtube.com/@ShaanBelchada",
+    "pinnedVideos": []
+  },
+  "contact": {
+    "managerName": "Sonal",
+    "managerRole": "Artist Manager",
+    "phone": "+91 97426 27776",
+    "email": "sonal.belchada@gmail.com",
+    "instagramDm": "@shaanbelchada.official",
+    "scope": "Bookings · Press · Collaborations · Licensing"
+  },
+  "links": {
+    "spotify": "https://open.spotify.com/artist/7kxoDGJDPGkzY9UARliB0R",
+    "appleMusic": "https://music.apple.com/in/artist/shaan-belchada/1824775401",
+    "youtube": "https://www.youtube.com/@ShaanBelchada",
+    "instagram": "https://www.instagram.com/shaanbelchada.official/",
+    "facebook": "https://www.facebook.com/shaanbelchada.official",
+    "linktree": "https://linktr.ee/ShaanBelchada"
+  },
+  "seo": {
+    "siteTitle": "Shaan Belchada — Singer-Songwriter · Composer · Multi-Instrumentalist",
+    "metaDescription": "Official website of Shaan Belchada — a 13-year-old singer-songwriter, composer, producer and multi-instrumentalist from Bengaluru, India. Alternative rock, jazz and progressive metal, every note by one artist."
+  },
+  "updatedAt": "2026-11-14T13:09:40.918Z"
+}
