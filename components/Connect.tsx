@@ -14,7 +14,7 @@ export default function Connect({ links }: { links: SiteLinks }) {
     <section id="connect">
       <div className="wrap">
         <div className="chapter rv">
-          <span className="chapter-n">08</span>
+          <span className="chapter-n">07</span>
           <span className="chapter-l">Find Shaan Online</span>
         </div>
         <h2 className="h2 display rv">

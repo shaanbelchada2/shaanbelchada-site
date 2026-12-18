@@ -1,27 +1,48 @@
-import type { CSSProperties } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { artist, site, stats, instruments, pillars, genreTags, pressAssets, contact } from '@/lib/content';
+import { artist, awardTrack, site, stats, instruments, pillars, genreTags, contact } from '@/lib/content';
 import CopyButton from '@/components/CopyButton';
-import { getContent } from '@/lib/cms';
+import PressAssetsGrid from '@/components/PressAssetsGrid';
+import { getContent, getThemeStyle } from '@/lib/cms';
+import { buildPressKitJsonLd, getBaseHost, getOgImageUrl } from '@/lib/seo';
 import PrintButton from '@/components/PrintButton';
 import ClientFX from '@/components/ClientFX';
 
-export const metadata: Metadata = {
-  title: 'Electronic Press Kit',
-  description:
-    'Official electronic press kit for Shaan Belchada — biography, discography, approved bios, press photos, logos and contact. Bengaluru singer-songwriter, composer & multi-instrumentalist.',
-  alternates: { canonical: '/press-kit' },
-  openGraph: {
-    type: 'profile',
-    title: 'Shaan Belchada — Electronic Press Kit',
-    description: 'Biography, discography, approved bios, press photos, logos and contact for Shaan Belchada.',
-    url: 'https://shaanbelchada.com/press-kit',
-    siteName: 'Shaan Belchada',
-    images: [{ url: `${site.shareBase}/og.jpg`, width: 1200, height: 630, alt: 'Shaan Belchada — Electronic Press Kit' }],
-    locale: 'en_IN',
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const baseHost = getBaseHost();
+  const content = await getContent();
+  const ogImageUrl = getOgImageUrl(content, baseHost);
+
+  return {
+    title: content.seo.pressKitTitle,
+    description: content.seo.pressKitDescription,
+    alternates: { canonical: '/press-kit' },
+    openGraph: {
+      type: 'website',
+      title: `${content.seo.pressKitTitle} | Shaan Belchada`,
+      description: content.seo.pressKitDescription,
+      url: `${baseHost}/press-kit`,
+      siteName: 'Shaan Belchada',
+      images: [
+        {
+          url: ogImageUrl,
+          secureUrl: ogImageUrl,
+          type: 'image/jpeg',
+          width: 1200,
+          height: 630,
+          alt: 'Shaan Belchada — Official Electronic Press Kit',
+        },
+      ],
+      locale: 'en_IN',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${content.seo.pressKitTitle} | Shaan Belchada`,
+      description: content.seo.pressKitDescription,
+      images: [ogImageUrl],
+    },
+  };
+}
 
 const stripScheme = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
@@ -30,15 +51,8 @@ export const revalidate = 3600;
 export default async function PressKit() {
   const c = await getContent();
   const { theme } = c;
-  const themeVars = {
-    '--bg': theme.bg,
-    '--bg-2': theme.bg2,
-    '--panel': theme.panel,
-    '--red': theme.accent,
-    '--red-hot': theme.accentHot,
-    '--cream': theme.ink,
-    '--ash': theme.muted,
-  } as CSSProperties;
+  const themeVars = getThemeStyle(theme);
+  const jsonLd = buildPressKitJsonLd(c, getBaseHost());
 
   const linkRows = [
     { p: 'Official Website', href: site.url },
@@ -51,7 +65,8 @@ export default async function PressKit() {
   ].map((r) => ({ ...r, u: stripScheme(r.href) }));
 
   return (
-    <div className="site-theme-root epk-modern" data-radius={theme.radius} style={themeVars}>
+    <div className="site-theme-root epk-modern" data-preset={theme.preset} data-radius={theme.radius} style={themeVars}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="pk-toolbar">
         <Link className="pk-brand" href="/">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -94,17 +109,19 @@ export default async function PressKit() {
         </div>
         <div className="pk-cover-body">
           <div className="pk-cover-eyebrow">
-            {artist.city} · Age {artist.age}
+            {artist.city} · Redefining Alternative Metal
           </div>
           <h1 className="hero-name display pk-hero-title">
             Shaan <span className="row2">Belchada</span>
           </h1>
           <p className="pk-cover-tag">
-            Singer-songwriter, composer, producer and multi-instrumentalist — eleven years behind the kit, twenty-plus
-            instruments, and a sound where alternative rock meets jazz and progressive metal.
+            Singer-songwriter, IFP award-winning composer, producer and multi-instrumentalist redefining the alternative
+            metal scene pouring out of India — pairing smooth vocals and jazz-inflected piano with heavy eight-string
+            guitar arrangements ahead of his upcoming concept album <em>Words on a Paper</em>, releasing in{' '}
+            <strong>January 2027 under Merchant Records</strong>.
           </p>
           <p className="pk-cover-roles">
-            Alternative Rock <em>·</em> Jazz <em>·</em> Progressive Metal
+            Alternative Metal <em>·</em> Jazz Piano Elements <em>·</em> 8-String Progressive Metal
           </p>
           <div className="pk-cover-stats">
             {stats.map((s) => (
@@ -120,16 +137,16 @@ export default async function PressKit() {
       <div className="pk-doc">
         <div className="pk-print-sheet">
           {/* PHOTO STRIP */}
-          <section className="pk-blk pk-strip-blk">
+          <div className="pk-blk pk-strip-blk">
             <div className="pk-photo-strip">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/gallery/mv-eight-string-halo.jpg" alt="Eight-string guitar" loading="eager" />
+              <img src="/images/gallery/mv-eight-string-halo.jpg" alt="Shaan Belchada performing on eight-string guitar" loading="eager" />
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/gallery/mv-drums-mono.jpg" alt="Drums" loading="eager" />
+              <img src="/images/gallery/mv-drums-mono.jpg" alt="Shaan Belchada performing behind the drum kit" loading="eager" />
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/gallery/mv-piano-keys.jpg" alt="Piano and keys" loading="eager" />
+              <img src="/images/gallery/mv-piano-keys.jpg" alt="Shaan Belchada performing jazz and progressive piano" loading="eager" />
             </div>
-          </section>
+          </div>
 
           {/* 01 BIOGRAPHY */}
           <section className="pk-blk">
@@ -138,40 +155,49 @@ export default async function PressKit() {
               <span className="pk-blk-l">Biography</span>
             </div>
             <h2 className="pk-h2 display">
-              Where raw emotion meets <em>musical fearlessness</em>
+              Redefining <em>alternative metal</em> out of India
             </h2>
             <div className="pk-two">
               <div className="pk-text">
                 <p>
-                  Shaan Belchada is a <span className="hl">14-year-old singer-songwriter, composer and multi-instrumentalist</span> from{' '}
-                  {artist.city}. He sat down at a drum kit at the <strong>age of three</strong> and never really stood up — that
-                  first rhythmic obsession has grown into command of <span className="hl">more than twenty instruments</span>,
-                  most of them self-taught through pure curiosity.
+                  Shaan Belchada is a Bengaluru-based <span className="hl">singer-songwriter, award-winning composer and multi-instrumentalist</span>{' '}
+                  who is <span className="hl">redefining the alternative metal scene pouring out of India</span>. Having started
+                  music behind a drum kit at the <strong>age of three</strong> — and now at <strong>14 years old</strong>{' '}
+                  commanding <strong>more than twenty instruments</strong> — his arrangements stay uncompromisingly heavy with{' '}
+                  <strong>eight-string guitar riffs</strong> while weaving in <strong>smooth, expressive vocals</strong> and{' '}
+                  <strong>jazz elements heard directly in his piano playing</strong>.
                 </p>
                 <p>
                   Trained in <strong>Western classical piano and drums</strong>, with roots in{' '}
                   <strong>Hindustani classical music</strong>, Shaan taught himself eight-string guitar, five-string bass,
-                  violin, synthesizers, and more by ear, and is a <span className="hl">national solo-instrumentalist champion</span>.
+                  violin, synthesizers, and more by ear. He is both a{' '}
+                  <span className="hl">national solo-instrumentalist champion</span> and winner of{' '}
+                  <span className="hl">Track of the Year (Rock) at the IFP (India Film Project) festival</span> — Asia&apos;s
+                  largest creativity and culture festival — for composing the original track <em>&ldquo;Monster Inside.&rdquo;</em>
                 </p>
                 <p>
-                  His debut album <em>Echoes of the Undiscovered Earth</em> and solo-piano EP <em>The Harrowing</em> introduced
-                  an instrumental voice already fully formed. His 2026 record, <em>Words on a Paper</em>, marks his arrival as a
-                  complete singer-songwriter — <strong>every lyric, melody and part written, performed and produced by Shaan alone.</strong>
+                  Following his debut album <em>Echoes of the Undiscovered Earth</em> and solo-piano EP <em>The Harrowing</em>,
+                  Shaan is <strong>an artist to watch closely</strong>. Releasing in{' '}
+                  <strong>January 2027 under Merchant Records</strong>, his upcoming record <em>Words on a Paper</em>{' '}
+                  unfolds as a boldly creative <strong>concept album</strong> emerging from India —{' '}
+                  <strong>every lyric, vocal, piano passage and heavy guitar arrangement written, performed and produced by Shaan alone.</strong>
                 </p>
                 <div className="pk-quote">&ldquo;{c.text.quote}&rdquo;</div>
               </div>
               <aside className="facts pk-facts">
                 <div className="facts-title">Quick Reference</div>
                 {[
-                  ['Full Name', artist.fullName],
-                  ['Age', `${artist.age} years old`],
+                  ['Artist', artist.fullName],
+                  ['Age & Journey', `${artist.age} years old · Started music at age ${artist.startedAge} (${artist.yearsPlaying} years)`],
                   ['Based In', artist.city],
-                  ['Playing Since', `Age ${artist.startedAge} (${artist.yearsPlaying} years)`],
+                  ['Signature Sound', 'Heavy 8-String Metal · Smooth Vocals · Jazz Piano'],
                   ['Instruments', `${artist.instrumentsCount} and counting`],
                   ['Training', 'Western Classical · Hindustani Classical · Self-taught'],
-                  ['Role', 'Singer-Songwriter · Composer · Producer'],
-                  ['Recognition', 'National solo-instrumentalist champion'],
-                  ['Releases', '1 Album · 1 EP · Next album 2026'],
+                  ['Role', 'Singer-Songwriter · Award-Winning Composer · Producer'],
+                  ['Recognition', 'National Solo Champion · Award-Winning Composer'],
+                  ['IFP Festival Award', 'Track of the Year (Rock) — "Monster Inside"'],
+                  ['Label', 'Merchant Records (Upcoming Release)'],
+                  ['Upcoming', 'Words on a Paper — Concept Album (January 2027)'],
                 ].map(([k, v]) => (
                   <div className="f-row" key={k}>
                     <span className="f-key">{k}</span>
@@ -219,6 +245,25 @@ export default async function PressKit() {
             <h2 className="pk-h2 display">
               The music <em>so far</em>
             </h2>
+            <div className="pk-award-single">
+              <div>
+                <div className="pk-disc-meta">★ IFP Festival Winner · {awardTrack.award}</div>
+                <h3 className="pk-disc-title display">{awardTrack.title}</h3>
+                <p className="pk-disc-desc" style={{ marginBottom: 8 }}>{awardTrack.desc}</p>
+                <a className="pk-disc-link" href={awardTrack.spotifyUrl} target="_blank" rel="noopener">
+                  Listen to &ldquo;{awardTrack.title}&rdquo; on Spotify →
+                </a>
+              </div>
+              <div className="pk-award-embed">
+                <iframe
+                  src={`https://open.spotify.com/embed/track/${awardTrack.spotifyTrackId}?utm_source=generator&theme=0`}
+                  height={80}
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                  loading="lazy"
+                  title={`${awardTrack.title} on Spotify`}
+                />
+              </div>
+            </div>
             {c.releases.map((r) => {
               const cover =
                 r.slug === 'echoes-of-the-undiscovered-earth'
@@ -317,17 +362,7 @@ export default async function PressKit() {
             <h2 className="pk-h2 display">
               Photos, logos &amp; <em>artwork</em>
             </h2>
-            <div className="pk-assets">
-              {pressAssets.map((a) => (
-                <a className="epk-dl-chip" key={a.name} href={a.file} download>
-                  <div>
-                    <b>{a.name}</b>
-                    <span>{a.spec}</span>
-                  </div>
-                  <i>↓</i>
-                </a>
-              ))}
-            </div>
+            <PressAssetsGrid className="pk-assets" />
             <div className="pk-usage">
               <b>Usage Guidelines</b>Credit photos to &ldquo;Courtesy of Shaan Belchada&rdquo;. Always spell the artist name{' '}
               <strong style={{ color: 'var(--cream)' }}>Shaan Belchada</strong>. Logos and artwork must not be stretched,
@@ -378,9 +413,16 @@ export default async function PressKit() {
                   </span>
                 </div>
                 <div className="mgr-row">
-                  <span className="mgr-k">Email</span>
+                  <span className="mgr-k">Management Email</span>
                   <span className="mgr-v">
                     <a href={`mailto:${c.contact.email}`}>{c.contact.email}</a>
+                  </span>
+                </div>
+                <div className="mgr-row">
+                  <span className="mgr-k">Bookings &amp; General</span>
+                  <span className="mgr-v mgr-v-multi">
+                    <a href={`mailto:${contact.bookingsEmail}`}>{contact.bookingsEmail}</a>
+                    <a href={`mailto:${contact.generalEmail}`}>{contact.generalEmail}</a>
                   </span>
                 </div>
                 <div className="mgr-scope">{contact.scope}</div>

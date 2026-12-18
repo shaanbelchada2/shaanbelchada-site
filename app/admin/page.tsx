@@ -1,10 +1,10 @@
-import type { CSSProperties } from 'react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { pressAssets } from '@/lib/content';
-import { getContent } from '@/lib/cms';
+import { getContent, getThemeStyle } from '@/lib/cms';
+import { getSeoStatus } from '@/lib/seo';
 import AdminPanel from '@/components/AdminPanel';
+import PromoteButton from '@/components/PromoteButton';
 
 export const metadata: Metadata = {
   title: 'Team Admin',
@@ -15,31 +15,42 @@ export const metadata: Metadata = {
 export const dynamic = 'force-dynamic';
 
 export default async function AdminDashboard() {
-  const content = await getContent();
+  const [content, seoStatus] = await Promise.all([getContent(), getSeoStatus()]);
   const { theme } = content;
-  const themeVars = {
-    '--bg': theme.bg,
-    '--bg-2': theme.bg2,
-    '--panel': theme.panel,
-    '--red': theme.accent,
-    '--red-hot': theme.accentHot,
-    '--cream': theme.ink,
-    '--ash': theme.muted,
-  } as CSSProperties;
+  const themeVars = getThemeStyle(theme);
+  const isDev = process.env['APP_ENV'] === 'development';
 
   return (
-    <div className="adm site-theme-root" data-radius={theme.radius} style={themeVars}>
+    <div className="adm site-theme-root" data-preset={theme.preset} data-radius={theme.radius} style={themeVars}>
       <header className="adm-top">
         <div className="adm-brand">
           <Image src="/images/sb-monogram-white.png" alt="" width={30} height={30} />
           <span className="display">Shaan Belchada · Team Admin</span>
+          {isDev && (
+            <span
+              style={{
+                fontSize: 10,
+                fontWeight: 700,
+                letterSpacing: '0.18em',
+                textTransform: 'uppercase',
+                padding: '4px 10px',
+                borderRadius: 9999,
+                background: 'rgba(245, 158, 11, 0.16)',
+                border: '1px solid rgba(245, 158, 11, 0.55)',
+                color: '#fbbf24',
+              }}
+            >
+              Dev / Staging
+            </span>
+          )}
         </div>
         <div className="adm-top-actions">
           {content.updatedAt && (
             <span className="adm-updated">Last update: {new Date(content.updatedAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</span>
           )}
+          {isDev && <PromoteButton />}
           <Link className="pk-btn" href="/">
-            ← Public site
+            ← {isDev ? 'Dev site' : 'Public site'}
           </Link>
           <form method="post" action="/api/admin/logout" style={{ display: 'inline' }}>
             <button className="pk-btn red" type="submit">
@@ -50,31 +61,12 @@ export default async function AdminDashboard() {
       </header>
 
       <div className="adm-wrap">
-        <AdminPanel content={content} />
+        <AdminPanel content={content} initialSeoStatus={seoStatus} />
 
-        {/* 06 — DOWNLOADS */}
+        {/* 09 — QUICK LINKS */}
         <section className="adm-blk">
           <div className="pk-blk-head">
-            <span className="pk-blk-n">07</span>
-            <span className="pk-blk-l">Press Assets · downloads</span>
-          </div>
-          <div className="adm-assets">
-            {pressAssets.map((a) => (
-              <a className="epk-dl-chip" key={a.name} href={a.file} download>
-                <div>
-                  <b>{a.name}</b>
-                  <span>{a.spec}</span>
-                </div>
-                <i>↓</i>
-              </a>
-            ))}
-          </div>
-        </section>
-
-        {/* 07 — QUICK LINKS */}
-        <section className="adm-blk">
-          <div className="pk-blk-head">
-            <span className="pk-blk-n">08</span>
+            <span className="pk-blk-n">09</span>
             <span className="pk-blk-l">Quick links</span>
           </div>
           <div className="adm-links">
@@ -83,6 +75,12 @@ export default async function AdminDashboard() {
             </Link>
             <a className="pk-btn" href="/press/Shaan-Belchada-Press-Kit.pdf" download>
               Press Kit PDF ↓
+            </a>
+            <a className="pk-btn" href="/sitemap.xml" target="_blank" rel="noopener">
+              XML Sitemap ↗
+            </a>
+            <a className="pk-btn" href="/robots.txt" target="_blank" rel="noopener">
+              Robots.txt ↗
             </a>
             <a className="pk-btn" href={content.links.spotify} target="_blank" rel="noopener">
               Spotify

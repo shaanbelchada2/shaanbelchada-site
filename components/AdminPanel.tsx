@@ -4,20 +4,25 @@ import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import type {
   EditableRelease,
+  HeroMotion,
+  HeroMotionStyle,
   ImageFrame,
   PhotoCategory,
   SectionId,
+  SeoStatusSnapshot,
   SiteContent,
   SiteImages,
   SiteLayout,
   SiteLinks,
+  SiteSeo,
   SiteTheme,
 } from '@/lib/cmsTypes';
-import { ALL_SECTIONS, DEFAULT_FRAME, IMAGE_SLOTS, LINK_FIELDS, THEME_PRESETS } from '@/lib/cmsTypes';
+import { ALL_SECTIONS, DEFAULT_FRAME, DEFAULT_HERO_MOTION, DEFAULT_SEO, IMAGE_SLOTS, LINK_FIELDS, THEME_PRESETS } from '@/lib/cmsTypes';
 import CopyButton from './CopyButton';
+import SeoAdminTab from './SeoAdminTab';
 
 type Status = { kind: 'idle' | 'saving' | 'ok' | 'err'; msg?: string };
-type TabId = 'theme' | 'layout' | 'copy' | 'albums' | 'photos' | 'images' | 'social' | 'press';
+type TabId = 'theme' | 'layout' | 'copy' | 'albums' | 'photos' | 'images' | 'social' | 'press' | 'seo';
 
 function StatusChip({ s }: { s: Status }) {
   if (s.kind === 'idle') return null;
@@ -68,25 +73,128 @@ function FrameControls({
   );
 }
 
+const MOTION_STYLES: { id: HeroMotionStyle; label: string }[] = [
+  { id: 'ken-burns', label: 'Zoom & Gentle Pan' },
+  { id: 'zoom-pulse', label: 'Zoom In / Out' },
+  { id: 'pan-drift', label: 'Floating Drift' },
+  { id: 'none', label: 'Static (Off)' },
+];
+
+function HeroMotionControls({
+  motion,
+  onChange,
+}: {
+  motion: HeroMotion;
+  onChange: (next: HeroMotion) => void;
+}) {
+  return (
+    <div className="adm-frame-box" style={{ marginTop: 10, padding: '14px 16px', background: 'var(--panel)', borderRadius: 12, border: '1px solid var(--line)' }}>
+      <div className="adm-label-row" style={{ marginBottom: 6 }}>
+        <span className="adm-label" style={{ margin: 0 }}>Hero Image Animation (Zoom &amp; Movement)</span>
+        <button
+          type="button"
+          className="pk-btn"
+          style={{ padding: '4px 10px', fontSize: 9.5 }}
+          onClick={() => onChange({ ...DEFAULT_HERO_MOTION })}
+        >
+          Reset Default
+        </button>
+      </div>
+      <div className="adm-actions" style={{ marginTop: 4, marginBottom: 10, gap: 8 }}>
+        {MOTION_STYLES.map((m) => (
+          <button
+            key={m.id}
+            type="button"
+            className={`pk-btn${motion.style === m.id ? ' red' : ''}`}
+            onClick={() => onChange({ ...motion, style: m.id })}
+          >
+            {m.label}
+          </button>
+        ))}
+      </div>
+      {motion.style !== 'none' && (
+        <div className="adm-two-col" style={{ gap: 12 }}>
+          <label className="adm-color-item">
+            <span>Zoom In / Out ({motion.zoomAmount}%)</span>
+            <input
+              type="range"
+              min={2}
+              max={18}
+              step={1}
+              value={motion.zoomAmount}
+              style={{ accentColor: 'var(--red-hot)' }}
+              onChange={(e) => onChange({ ...motion, zoomAmount: Number(e.target.value) })}
+            />
+          </label>
+          <label className="adm-color-item">
+            <span>Movement Drift ({motion.panAmount}px)</span>
+            <input
+              type="range"
+              min={0}
+              max={36}
+              step={2}
+              value={motion.panAmount}
+              style={{ accentColor: 'var(--red-hot)' }}
+              onChange={(e) => onChange({ ...motion, panAmount: Number(e.target.value) })}
+            />
+          </label>
+          <label className="adm-color-item">
+            <span>Zoom / Drift Speed ({motion.cycleSec}s)</span>
+            <input
+              type="range"
+              min={5}
+              max={22}
+              step={1}
+              value={motion.cycleSec}
+              style={{ accentColor: 'var(--red-hot)' }}
+              onChange={(e) => onChange({ ...motion, cycleSec: Number(e.target.value) })}
+            />
+          </label>
+          <label className="adm-color-item">
+            <span>Slide Change Every ({motion.slideIntervalSec}s)</span>
+            <input
+              type="range"
+              min={3}
+              max={12}
+              step={0.5}
+              value={motion.slideIntervalSec}
+              style={{ accentColor: 'var(--red-hot)' }}
+              onChange={(e) => onChange({ ...motion, slideIntervalSec: Number(e.target.value) })}
+            />
+          </label>
+        </div>
+      )}
+    </div>
+  );
+}
+
 const TABS: { id: TabId; label: string }[] = [
   { id: 'theme', label: 'Theme & Colors' },
   { id: 'layout', label: 'Layout & Sections' },
   { id: 'copy', label: 'All Text' },
   { id: 'albums', label: 'Albums & Covers' },
   { id: 'photos', label: 'Photo Gallery' },
-  { id: 'images', label: 'Site Images' },
+  { id: 'images', label: 'Hero & Images' },
   { id: 'social', label: 'Reels & Links' },
   { id: 'press', label: 'Press & Contact' },
+  { id: 'seo', label: 'SEO & Search' },
 ];
 
-export default function AdminPanel({ content }: { content: SiteContent }) {
+export default function AdminPanel({
+  content,
+  initialSeoStatus,
+}: {
+  content: SiteContent;
+  initialSeoStatus: SeoStatusSnapshot;
+}) {
   const router = useRouter();
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const previewWrapRef = useRef<HTMLDivElement>(null);
   const [tab, setTab] = useState<TabId>('theme');
-  const [viewport, setViewport] = useState<'desktop' | 'mobile'>('desktop');
+  const [viewport, setViewport] = useState<'bigscreen' | 'laptop' | 'tablet' | 'mobile'>('laptop');
   const [scale, setScale] = useState(1);
   const [theme, setTheme] = useState<SiteTheme>(content.theme);
+  const [heroMotion, setHeroMotion] = useState<HeroMotion>(content.heroMotion ?? DEFAULT_HERO_MOTION);
   const [layout, setLayout] = useState<SiteLayout>(content.layout);
   const [text, setText] = useState(content.text);
   const [releases, setReleases] = useState<EditableRelease[]>(content.releases);
@@ -97,13 +205,25 @@ export default function AdminPanel({ content }: { content: SiteContent }) {
   const [reels, setReels] = useState<string[]>([...content.reels, '', '', '', '', '', ''].slice(0, 6));
   const [images, setImages] = useState(content.images);
   const [imageFrames, setImageFrames] = useState<Partial<Record<keyof SiteImages, ImageFrame>>>(content.imageFrames ?? {});
+  const [seo, setSeo] = useState<SiteSeo>(content.seo ?? DEFAULT_SEO);
+  const [seoStatus, setSeoStatus] = useState<SeoStatusSnapshot>(initialSeoStatus);
+  const [seoRefreshing, setSeoRefreshing] = useState(false);
   const [status, setStatus] = useState<Record<string, Status>>({});
+
+  const previewDims =
+    viewport === 'bigscreen'
+      ? { w: 1920, h: 1080, label: '1920 × 1080 (Big Screen)' }
+      : viewport === 'laptop'
+        ? { w: 1366, h: 768, label: '1366 × 768 (Laptop)' }
+        : viewport === 'tablet'
+          ? { w: 820, h: 1080, label: '820 × 1080 (Tablet)' }
+          : { w: 390, h: 844, label: '390 × 844 (Phone)' };
 
   useEffect(() => {
     const el = previewWrapRef.current;
     if (!el) return;
-    const targetW = viewport === 'desktop' ? 1440 : 390;
-    const targetH = viewport === 'desktop' ? 900 : 844;
+    const targetW = previewDims.w;
+    const targetH = previewDims.h;
     const update = () => {
       const availW = Math.max(240, el.clientWidth - 28);
       const availH = Math.max(320, window.innerHeight * 0.72);
@@ -117,7 +237,7 @@ export default function AdminPanel({ content }: { content: SiteContent }) {
       ro.disconnect();
       window.removeEventListener('resize', update);
     };
-  }, [viewport]);
+  }, [previewDims.w, previewDims.h]);
 
   function setS(section: string, s: Status) {
     setStatus((prev) => ({ ...prev, [section]: s }));
@@ -139,12 +259,27 @@ export default function AdminPanel({ content }: { content: SiteContent }) {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || res.statusText);
+      if (data.seo) setSeoStatus(data.seo);
       setS(section, { kind: 'ok' });
       router.refresh();
       refreshPreview();
       setTimeout(() => setS(section, { kind: 'idle' }), 3500);
     } catch (e) {
       setS(section, { kind: 'err', msg: e instanceof Error ? e.message : 'failed' });
+    }
+  }
+
+  async function refreshSeoAudit() {
+    setSeoRefreshing(true);
+    try {
+      const res = await fetch('/api/admin/seo', { method: 'POST' });
+      const data = await res.json();
+      if (res.ok && data && typeof data.score === 'number') {
+        setSeoStatus(data);
+      }
+      router.refresh();
+    } finally {
+      setSeoRefreshing(false);
     }
   }
 
@@ -213,6 +348,16 @@ export default function AdminPanel({ content }: { content: SiteContent }) {
 
   function removePhotoCategory(catId: string) {
     setPhotoCategories((prev) => prev.filter((c) => c.id !== catId));
+  }
+
+  function movePhotoCategory(index: number, dir: -1 | 1) {
+    setPhotoCategories((prev) => {
+      const next = [...prev];
+      const target = index + dir;
+      if (target < 0 || target >= next.length) return prev;
+      [next[index], next[target]] = [next[target], next[index]];
+      return next;
+    });
   }
 
   function updatePhotoCategory(catId: string, patch: Partial<PhotoCategory>) {
@@ -286,7 +431,7 @@ export default function AdminPanel({ content }: { content: SiteContent }) {
               className={`adm-tab${tab === t.id ? ' on' : ''}`}
               onClick={() => setTab(t.id)}
             >
-              {t.label}
+              {t.id === 'seo' ? `SEO (${seoStatus.score})` : t.label}
             </button>
           ))}
         </div>
@@ -362,9 +507,13 @@ export default function AdminPanel({ content }: { content: SiteContent }) {
                 </button>
               </div>
 
+              <div style={{ marginTop: 18 }}>
+                <HeroMotionControls motion={heroMotion} onChange={setHeroMotion} />
+              </div>
+
               <div className="adm-actions">
-                <button className="btn btn-red" onClick={() => save('theme', { theme })} type="button">
-                  Publish Theme
+                <button className="btn btn-red" onClick={() => save('theme', { theme, heroMotion })} type="button">
+                  Publish Theme &amp; Motion
                 </button>
                 <StatusChip s={status.theme ?? { kind: 'idle' }} />
               </div>
@@ -590,13 +739,33 @@ export default function AdminPanel({ content }: { content: SiteContent }) {
                 </button>
               </div>
 
-              {photoCategories.map((cat) => (
+              {photoCategories.map((cat, idx) => (
                 <div className="adm-release-card" key={cat.id}>
                   <div className="adm-label-row" style={{ marginBottom: 8 }}>
                     <b className="display" style={{ fontSize: 16 }}>{cat.title}</b>
-                    <button type="button" className="pk-btn" onClick={() => removePhotoCategory(cat.id)}>
-                      Remove Type
-                    </button>
+                    <div className="adm-sec-btns">
+                      <button
+                        type="button"
+                        className="pk-btn"
+                        disabled={idx === 0}
+                        onClick={() => movePhotoCategory(idx, -1)}
+                        aria-label={`Move ${cat.title} up`}
+                      >
+                        ↑
+                      </button>
+                      <button
+                        type="button"
+                        className="pk-btn"
+                        disabled={idx === photoCategories.length - 1}
+                        onClick={() => movePhotoCategory(idx, 1)}
+                        aria-label={`Move ${cat.title} down`}
+                      >
+                        ↓
+                      </button>
+                      <button type="button" className="pk-btn" onClick={() => removePhotoCategory(cat.id)}>
+                        Remove Type
+                      </button>
+                    </div>
                   </div>
 
                   <label className="adm-label">Category Name</label>
@@ -680,8 +849,17 @@ export default function AdminPanel({ content }: { content: SiteContent }) {
             <section className="adm-blk">
               <div className="pk-blk-head">
                 <span className="pk-blk-n">05</span>
-                <span className="pk-blk-l">All Site Pictures · upload to replace</span>
+                <span className="pk-blk-l">Hero Motion &amp; Site Pictures</span>
               </div>
+
+              <HeroMotionControls motion={heroMotion} onChange={setHeroMotion} />
+              <div className="adm-actions" style={{ marginBottom: 22 }}>
+                <button className="btn btn-red" onClick={() => save('heroMotion', { heroMotion })} type="button">
+                  Save Hero Motion
+                </button>
+                <StatusChip s={status.heroMotion ?? { kind: 'idle' }} />
+              </div>
+
               <div className="adm-imgs">
                 {IMAGE_SLOTS.map((slot) => {
                   const fr = imageFrames[slot.key] ?? DEFAULT_FRAME;
@@ -837,22 +1015,46 @@ export default function AdminPanel({ content }: { content: SiteContent }) {
               </div>
             </section>
           )}
+
+          {tab === 'seo' && (
+            <SeoAdminTab
+              seo={seo}
+              onChange={setSeo}
+              onSave={() => save('seo', { seo })}
+              saveStatus={status.seo ?? { kind: 'idle' }}
+              seoStatus={seoStatus}
+              onRefreshAudit={refreshSeoAudit}
+              refreshing={seoRefreshing}
+            />
+          )}
         </div>
       </div>
 
       {/* RIGHT LIVE PREVIEW */}
       <div className="adm-preview">
         <div className="adm-preview-bar">
-          <span>
-            Live Preview · {viewport === 'desktop' ? '1440 × 900' : '390 × 844'}
-          </span>
+          <span>Live Preview · {previewDims.label}</span>
           <div className="adm-preview-btns">
             <button
               type="button"
-              className={`pk-btn${viewport === 'desktop' ? ' red' : ''}`}
-              onClick={() => setViewport('desktop')}
+              className={`pk-btn${viewport === 'bigscreen' ? ' red' : ''}`}
+              onClick={() => setViewport('bigscreen')}
             >
-              Computer
+              Big Screen
+            </button>
+            <button
+              type="button"
+              className={`pk-btn${viewport === 'laptop' ? ' red' : ''}`}
+              onClick={() => setViewport('laptop')}
+            >
+              Laptop
+            </button>
+            <button
+              type="button"
+              className={`pk-btn${viewport === 'tablet' ? ' red' : ''}`}
+              onClick={() => setViewport('tablet')}
+            >
+              Tablet
             </button>
             <button
               type="button"
@@ -870,15 +1072,15 @@ export default function AdminPanel({ content }: { content: SiteContent }) {
           <div
             className="adm-device-sizer"
             style={{
-              width: Math.round((viewport === 'desktop' ? 1440 : 390) * scale),
-              height: Math.round((viewport === 'desktop' ? 900 : 844) * scale),
+              width: Math.round(previewDims.w * scale),
+              height: Math.round(previewDims.h * scale),
             }}
           >
             <div
               className="adm-device-frame"
               style={{
-                width: viewport === 'desktop' ? 1440 : 390,
-                height: viewport === 'desktop' ? 900 : 844,
+                width: previewDims.w,
+                height: previewDims.h,
                 transform: `scale(${scale})`,
               }}
             >

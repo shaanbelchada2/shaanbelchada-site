@@ -1,19 +1,22 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import { getContent, getThemeStyle } from '@/lib/cms';
 
 export const metadata: Metadata = {
   title: 'Team Login',
   robots: { index: false, follow: false },
 };
 
+export const dynamic = 'force-dynamic';
+
 export default async function AdminLogin({
   searchParams,
 }: {
   searchParams: Promise<{ error?: string }>;
 }) {
-  const { error } = await searchParams;
+  const [{ error }, { theme }] = await Promise.all([searchParams, getContent()]);
   return (
-    <div className="adm-login">
+    <div className="adm-login site-theme-root" data-preset={theme.preset} data-radius={theme.radius} style={getThemeStyle(theme)}>
       <form className="adm-login-card" method="post" action="/api/admin/login">
         <Image src="/images/sb-monogram-white.png" alt="Shaan Belchada" width={64} height={64} />
         <h1 className="display">Team Access</h1>

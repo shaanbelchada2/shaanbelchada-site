@@ -11,11 +11,13 @@ export default function About({ text }: { text: SiteText }) {
           <span className="chapter-l">About</span>
         </div>
         <h2 className="h2 display" data-scrub="up">
-          {text.aboutHeading && text.aboutHeading !== 'One kid. Twenty instruments. Zero compromises.' ? (
+          {text.aboutHeading &&
+          text.aboutHeading !== 'One kid. Twenty instruments. Zero compromises.' &&
+          text.aboutHeading !== 'One artist. Twenty instruments. Zero compromises.' ? (
             text.aboutHeading
           ) : (
             <>
-              Where raw emotion meets <em>musical fearlessness</em>
+              Redefining <em>alternative metal</em> out of India
             </>
           )}
         </h2>
@@ -31,22 +33,24 @@ export default function About({ text }: { text: SiteText }) {
             ) : (
               <>
             <p>
-              Shaan Belchada sat down at a drum kit at the <strong>age of three</strong> — and never really stood up.
-              That first rhythmic obsession has grown into command of <span className="hl">more than twenty instruments</span>,
-              most of them self-taught through pure curiosity, and a sound that lands where alternative rock&apos;s raw nerve
-              meets the harmonic depth of jazz and the precision of progressive metal.
+              Shaan Belchada is <span className="hl">redefining the alternative metal scene pouring out of India</span>.
+              Having started music at the <strong>age of three</strong>, now at <strong>14 years old</strong> he commands{' '}
+              <strong>more than twenty instruments</strong> — staying unapologetically heavy with{' '}
+              <strong>eight-string guitar arrangements</strong> while introducing{' '}
+              <span className="hl">smooth, expressive vocals</span> and <strong>jazz elements through his piano playing</strong>.
             </p>
             <p>
               Formally trained in <strong>Western classical piano and drums</strong>, with roots in{' '}
-              <strong>Hindustani classical music</strong>, Shaan taught himself the rest by ear and instinct. He is a{' '}
-              <span className="hl">national solo-instrumentalist champion</span> — recognition that points as much to his
-              expressive maturity as to his technique.
+              <strong>Hindustani classical music</strong>, Shaan taught himself the rest by ear and instinct. He is both a{' '}
+              <span className="hl">national solo-instrumentalist champion</span> and an{' '}
+              <span className="hl">award-winning composer</span> — honoured at <strong>IFP (India Film Project)</strong>,
+              Asia&apos;s largest creativity and culture festival, for his original song <em>&ldquo;Monster Inside.&rdquo;</em>
             </p>
             <p>
-              His debut album <em>Echoes of the Undiscovered Earth</em> and solo-piano EP <em>The Harrowing</em> introduced
-              an instrumental voice already fully formed: cinematic, atmospheric and harmonically adventurous. His next
-              record, <em>Words on a Paper</em>, is the turn inward —{' '}
-              <strong>every lyric, melody and part written, performed and produced by Shaan alone.</strong>
+              Following his instrumental debut <em>Echoes of the Undiscovered Earth</em> and solo-piano EP <em>The Harrowing</em>,
+              Shaan is <strong>an artist to watch closely</strong> ahead of his upcoming concept album{' '}
+              <em>Words on a Paper</em>, releasing in <strong>January 2027 under Merchant Records</strong> —{' '}
+              <strong>written, performed and produced by him alone.</strong>
             </p>
               </>
             )}
@@ -56,15 +60,16 @@ export default function About({ text }: { text: SiteText }) {
           <aside className="facts" data-scrub="pop">
             <div className="facts-title">Quick Reference</div>
             {[
-              ['Full Name', artist.fullName],
-              ['Age', String(artist.age)],
+              ['Artist', artist.fullName],
+              ['Age & Journey', `${artist.age} years old · Started music at age ${artist.startedAge}`],
               ['Based In', artist.city],
-              ['Playing Since', `Age ${artist.startedAge}`],
+              ['Signature Sound', 'Heavy 8-String Metal · Smooth Vocals · Jazz Piano'],
               ['Instruments', `${artist.instrumentsCount} and counting`],
               ['Training', 'Western Classical (Piano & Drums) · Hindustani Classical · Self-taught'],
-              ['Role', 'Singer-Songwriter · Composer · Producer'],
-              ['Accolades', 'National solo champion'],
-              ['Releases', '1 Album · 1 EP · Next album 2026'],
+              ['Role', 'Singer-Songwriter · Award-Winning Composer · Producer'],
+              ['Accolades', 'National Solo Champion · IFP Winner ("Monster Inside")'],
+              ['Label', 'Merchant Records (Upcoming Release)'],
+              ['Upcoming', 'Words on a Paper — Concept Album (January 2027)'],
             ].map(([k, v]) => (
               <div className="f-row" key={k}>
                 <span className="f-key">{k}</span>

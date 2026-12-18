@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { getOverrides, saveOverrides, IMAGE_SLOTS, type Overrides, type SiteImages } from '@/lib/cms';
+import { runSeoRefreshAndAudit } from '@/lib/seo';
 
 const MAX_BYTES = 8 * 1024 * 1024; // 8 MB
 const TYPES: Record<string, string> = {
@@ -55,10 +56,13 @@ export async function POST(req: NextRequest) {
     };
     await saveOverrides(next);
 
+    revalidatePath('/', 'layout');
     revalidatePath('/');
     revalidatePath('/photos');
     revalidatePath('/press-kit');
+    revalidatePath('/sitemap.xml');
     revalidatePath('/admin');
+    await runSeoRefreshAndAudit('cms-save');
   }
 
   return NextResponse.json({ ok: true, url });
