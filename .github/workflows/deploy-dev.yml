@@ -1,0 +1,74 @@
+name: Deploy Development (dev.shaanbelchada.com)
+
+on:
+  push:
+    branches:
+      - development
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-shaanbelchada-development
+  cancel-in-progress: true
+
+jobs:
+  deploy-development:
+    name: Verify Build & Deploy to dev.shaanbelchada.com
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Verify Next.js TypeScript build before server sync
+        env:
+          APP_ENV: development
+        run: |
+          npm ci
+          npm run build
+
+      - name: Sync & deploy ONLY to Development (/var/www/shaanbelchada-development)
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_HOST_SECRET: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER_SECRET: ${{ secrets.DEPLOY_USER }}
+        run: |
+          set -e
+          HOST="${DEPLOY_HOST_SECRET:-13.233.72.171}"
+          USER_NAME="${DEPLOY_USER_SECRET:-ubuntu}"
+
+          if [ -z "$DEPLOY_SSH_KEY" ]; then
+            echo "::error::Missing DEPLOY_SSH_KEY repository secret under Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+          SSH_OPTS="-i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
+
+          echo "Syncing repository source ONLY to /var/www/shaanbelchada-development..."
+          rsync -az --delete \
+            -e "ssh $SSH_OPTS" \
+            --exclude '.git' \
+            --exclude '.github' \
+            --exclude 'node_modules' \
+            --exclude '.next' \
+            --exclude '.env.local' \
+            --exclude '.local-cms.json' \
+            --exclude '.local-seo-status.json' \
+            --exclude 'public/uploads' \
+            ./ "${USER_NAME}@${HOST}:/var/www/shaanbelchada-development/"
+
+          echo "Building & restarting shaanbelchada-development on ${HOST}..."
+          ssh $SSH_OPTS "${USER_NAME}@${HOST}" \
+            "cd /var/www/shaanbelchada-development && npm ci --prefer-offline --no-audit --no-fund && APP_ENV=development NODE_OPTIONS='--max-old-space-size=1536' npm run build && sudo systemctl restart shaanbelchada-development"
+
+          echo "Deployed successfully to https://dev.shaanbelchada.com (Production untouched)."

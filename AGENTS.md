@@ -3,7 +3,7 @@
 ## 🌿 Strict Dev-First & Promotion Rules
 1. **ALL Development Happens ONLY on Development (`https://dev.shaanbelchada.com`)**:
    - Primary local Git branch: `development`.
-   - Every code modification, UI change, theme update, or bug fix MUST be deployed **exclusively** to the **Development environment** (`/var/www/shaanbelchada-development`, systemd service `shaanbelchada-development` on port `3001` → **`https://dev.shaanbelchada.com`**) using `bash scripts/deploy_dev.sh`.
+   - Every code modification, UI change, theme update, or bug fix MUST be deployed **exclusively** to the **Development environment** (`/var/www/shaanbelchada-development`, systemd service `shaanbelchada-development` on port `3001` → **`https://dev.shaanbelchada.com`**) using `bash scripts/deploy_dev.sh` locally, **or** by committing directly to the `development` branch on GitHub (which automatically runs `.github/workflows/deploy-dev.yml` to verify the build and deploy to `https://dev.shaanbelchada.com`).
    - **NEVER** modify, rsync, rebuild, or restart Production (`/var/www/shaanbelchada`, systemd service `shaanbelchada` on port `3000` → **`https://www.shaanbelchada.com`**) during normal development.
    - Always preserve live `.env.local`, `.local-cms.json`, and `public/uploads/`.
 
